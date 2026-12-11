@@ -165,34 +165,12 @@
       from { opacity: 0; transform: translateY(-0.7em) rotate(-28deg) scale(0.3); }
       55% { opacity: 1; }
     }
-    .gn-explain { margin-top: 18px; font-size: 0.95rem; color: var(--ink-soft); overflow-wrap: anywhere; }
     .gn-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 20px; }
     .gn-actions .btn { padding: 10px 22px; font-size: 0.88rem; background: var(--card); box-shadow: 3px 3px 0 var(--ink); min-width: 7.2em; }
     .gn-actions .btn:hover { background: var(--amber); box-shadow: 5px 5px 0 var(--ink); }
     .gn-actions .btn.is-done { background: var(--green); color: var(--peach); }
     .gn-counter { margin-top: 18px; font-family: var(--font-script); font-size: 1.75rem; line-height: 1.1; color: var(--orange-ink); transform: rotate(-2deg); }
 
-    /* ---------- rules & tip ---------- */
-    .gn-note {
-      margin-top: 30px;
-      padding: 16px 18px;
-      background: #fdf1cf;
-      border-left: 5px solid var(--orange);
-      font-size: 0.93rem;
-      line-height: 1.65;
-      color: var(--ink);
-      overflow-wrap: anywhere;
-    }
-    .gn-note code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.86em;
-      padding: 1px 5px;
-      background: rgba(255, 253, 247, 0.9);
-      border: 1px solid rgba(38, 34, 28, 0.35);
-      border-radius: 4px;
-    }
-    .gn-tip { margin-top: 16px; font-size: 0.93rem; font-style: italic; color: var(--ink-soft); }
-    .gn-tip strong { color: var(--ink); }
 
     /* ---------- the dancer and his stickers ---------- */
     .gn-side { position: relative; align-self: center; min-height: 420px; }
@@ -289,7 +267,6 @@
         <div class="gn-out-box">
           <div class="gn-out" id="output"></div>
         </div>
-        <div class="gn-explain" id="explain"></div>
         <div class="gn-actions">
           <button class="btn" type="button" id="copy">Copy</button>
           <button class="btn" type="button" id="download">Download</button>
@@ -301,8 +278,6 @@
       <!-- Announces new names and copy feedback to screen readers -->
       <p class="sr-only" id="status" role="status" aria-live="polite" aria-atomic="true"></p>
 
-      <div class="gn-note">Rules: <strong>male</strong> =&gt; <code>prefix + "guy" + firstName + suffix</code>; <strong>female</strong> =&gt; <code>prefix + "girl" + firstName + suffix</code>; <strong>other</strong> =&gt; <code>prefix repeated twice + firstName + suffix</code>. Prefix uses first two letters or up to first vowel if no vowel in first two letters. If first name ends in a vowel, suffix is "yami"; otherwise "ami".</div>
-      <p class="gn-tip">Tip: Prefix comes from the <strong>first name</strong>. Short names use full name as prefix.</p>
     </div>
 
     <div class="gn-side" id="side" aria-hidden="true">
@@ -399,7 +374,6 @@
     var msg = $('msg');
     var outWrap = $('result');
     var out = $('output');
-    var explain = $('explain');
     var copyBtn = $('copy');
     var downloadBtn = $('download');
     var imgBtn = $('saveimg');
@@ -454,7 +428,6 @@
       current = null;
       outWrap.hidden = true;
       out.textContent = '';
-      explain.textContent = '';
     }
 
     /* ---------- cut-out letter tiles (same markup site.js makes) ---------- */
@@ -520,7 +493,6 @@
       clearError();
       current = result;
       renderTiles(result);
-      explain.textContent = '(prefix: "' + result.prefix + '" — rule: ' + g + ')';
       outWrap.hidden = false;
       bumpCounter();
       announce('Generated name: ' + result.text);
