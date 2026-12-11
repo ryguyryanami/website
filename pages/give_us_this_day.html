@@ -2,141 +2,438 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Give Us This Day - Visualizer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Give Us This Day | RyGuy Ryanami</title>
+    <meta property="og:title" content="Give Us This Day | RyGuy Ryanami">
+    <meta property="og:image" content="https://www.ryguyryanami.com/assets/images/og-image.jpg">
     <link rel="icon" type="image/png" href="../assets/images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cookie&family=Figtree:ital,wght@0,400..800;1,400..800&family=Fraunces:opsz,wght@9..144,500..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/site.css">
-    <link rel="stylesheet" href="../assets/css/tailwind.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400&display=swap');
+        /* ------------------------------------------------------------------
+           Give Us This Day: a prayer from dusk to dawn.
+           The night is the site's green/ink, and the cover's sun rises over
+           the horizon as the track plays. --p (0..1) is the track progress,
+           set from the script.
+           ------------------------------------------------------------------ */
+        .prayer {
+            --night-top: #0b1310;
+            --night-low: #1b2f25;
+            --water: #0a120f;
+            --cream: #fff3e0;
+            --p: 0;
+            --zone: clamp(84px, 23vh, 230px);    /* the strip of sky the sun rises in */
+            --pad: max(20px, calc(var(--frame-w, 6px) + 14px));
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            background: var(--night-top);
+            color: var(--cream);
+            font-family: var(--font-body, system-ui, sans-serif);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        .prayer *, .prayer *::before, .prayer *::after { box-sizing: border-box; }
 
-        body {
-            background-color: #050505;
-            color: #ffffff;
-            font-family: 'Lato', sans-serif;
-            overflow: hidden;
+        /* the cover's orange frame, around the whole viewport */
+        .prayer::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            border: var(--frame-w, 6px) solid var(--frame, #ff914d);
+            pointer-events: none;
+            z-index: 20;
         }
 
-        /* Custom glow effect for the text */
-        .text-glow {
-            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5), 0 0 20px rgba(100, 200, 255, 0.3);
+        .stage {
+            position: relative;
+            flex: 1 0 auto;
+            display: flex;
+            flex-direction: column;
+            isolation: isolate;
+            background: linear-gradient(180deg, var(--night-top) 0%, #12201a 45%, var(--night-low) 100%);
         }
-        
-        /* Smooth fade transition for lyrics */
-        .lyric-line {
-            transition: opacity 1s ease-in-out, transform 1s ease-out;
-            opacity: 0;
-            transform: translateY(20px);
+        /* dawn: fades in over the night as the track goes on */
+        .stage::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            background: linear-gradient(180deg, rgba(29, 51, 41, 0) 0%, #1d3329 30%, #4a3a26 62%, #7b3e17 100%);
+            opacity: var(--p);
         }
-        
-        .lyric-line.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
         #visualizer {
             position: absolute;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
-            z-index: 0;
+            z-index: -1;
+            pointer-events: none;
         }
 
-        #content-layer {
+        /* ---------- title ---------- */
+        .head {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            padding: 6px var(--pad) 0;
+            text-align: center;
+        }
+        .head__hands {
+            width: clamp(56px, 9vh, 84px);
+            height: auto;
+            transform: rotate(-6deg);
+            filter: drop-shadow(0 0 22px rgba(245, 208, 148, 0.28)) drop-shadow(0 3px 0 rgba(0, 0, 0, 0.35));
+        }
+        .head__title {
+            margin: 0;
+            font-family: var(--font-display, Georgia, serif);
+            font-weight: 900;
+            font-size: clamp(1.05rem, 4.4vw, 1.7rem);
+            letter-spacing: 0.02em;
+            color: var(--peach, #ffe5c3);
+        }
+        /* on the night sky the darkest tiles need an edge to stay readable */
+        .head__title .cutout__l { box-shadow: 0 0 0 1.5px rgba(255, 229, 195, 0.3), 0.06em 0.08em 0 rgba(0, 0, 0, 0.5); }
+
+        /* ---------- lyrics ---------- */
+        .lyrics {
+            flex: 1 1 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 4.2em;
+            padding: 18px var(--pad);
+            text-align: center;
+            font-size: clamp(1.3rem, 5.6vw, 2.9rem);
+        }
+        .lyric {
+            margin: 0;
+            max-width: 21em;
+            font-family: var(--font-display, Georgia, serif);
+            font-weight: 560;
+            font-size: 1em;
+            line-height: 1.28;
+            letter-spacing: -0.012em;
+            text-wrap: balance;
+            color: var(--cream);
+            text-shadow: 0 2px 18px rgba(8, 14, 11, 0.9), 0 0 2px rgba(8, 14, 11, 0.6);
+            opacity: 0;
+            transform: translateY(0.55em);
+            filter: blur(6px);
+            transition: opacity 0.6s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s ease;
+        }
+        .lyric.is-in { opacity: 1; transform: none; filter: none; }
+        .lyric.is-out { transform: translateY(-0.4em); transition-duration: 0.45s; }
+        .lyric.is-prompt { font-style: normal; font-weight: 500; color: var(--peach, #ffe5c3); }
+        .lyric.is-amen {
+            font-family: var(--font-script, cursive);
+            font-weight: 400;
+            font-size: clamp(3.6rem, 2.3em, 8rem);
+            line-height: 1;
+            letter-spacing: 0;
+            color: var(--sun, #f5d094);
+        }
+
+        /* error note: a scrap of paper, as on the rest of the site */
+        .oops {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            max-width: 22rem;
+            padding: 22px 24px 26px;
+            background: var(--card, #fffdf7);
+            color: var(--ink, #26221c);
+            border: 2.5px solid var(--ink, #26221c);
+            border-radius: 14px;
+            box-shadow: 5px 5px 0 var(--orange, #ff751f);
+            transform: rotate(-1.2deg);
+            font-family: var(--font-body, sans-serif);
+            font-size: 1.05rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        .oops[hidden] { display: none; }
+        .oops p { margin: 0; }
+        .oops__retry {
+            padding: 10px 24px;
+            background: var(--orange, #ff751f);
+            color: var(--ink, #26221c);
+            border: 2.5px solid var(--ink, #26221c);
+            border-radius: 999px;
+            box-shadow: 3px 3px 0 var(--ink, #26221c);
+            font: inherit;
+            font-weight: 800;
+            font-size: 0.9rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .oops__retry:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink, #26221c); }
+        .oops__retry:focus-visible { outline: 3px solid var(--orange-ink, #a8440a); outline-offset: 3px; }
+
+        /* ---------- the horizon: the sun is drawn here by the canvas ---------- */
+        .horizon { flex: 0 0 var(--zone); }
+
+        /* ---------- controls, on the water ---------- */
+        .water {
             position: relative;
-            z-index: 10;
+            flex: 0 0 auto;
+            padding: clamp(34px, 6.5vh, 70px) var(--pad) calc(var(--frame-w, 6px) + clamp(18px, 3.6vh, 32px) + env(safe-area-inset-bottom, 0px));
         }
-        
-        .control-btn {
-            backdrop-filter: blur(5px);
-            transition: all 0.3s ease;
+        /* the water itself sits under the canvas, the controls above it */
+        .water__bg { position: absolute; inset: 0; z-index: -2; background: linear-gradient(180deg, #0f1b16 0%, var(--water) 70%); }
+        .water__bg::before {     /* the dawn, reflected */
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(168, 82, 22, 0.55) 0%, rgba(123, 62, 23, 0.16) 55%, transparent 100%);
+            opacity: var(--p);
         }
-        
-        .control-btn:hover {
-            transform: scale(1.05);
-            background-color: rgba(255, 255, 255, 0.2);
+        .controls {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            grid-template-areas:
+                "seek seek seek"
+                "now  .    total"
+                "back play .";
+            align-items: center;
+            gap: 0 18px;
+            width: 100%;
+            max-width: 620px;
+            margin: 0 auto;
         }
 
-        .control-btn:active {
-            transform: scale(0.95);
+        .time {
+            font-size: 0.86rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.04em;
+            color: var(--peach, #ffe5c3);
+        }
+        .time--now { grid-area: now; justify-self: start; }
+        .time--total { grid-area: total; justify-self: end; }
+
+        /* seek slider: a native range input, so it is focusable and keyboard-operable */
+        .seek {
+            --fill: 0%;
+            grid-area: seek;
+            -webkit-appearance: none;
+            appearance: none;
+            display: block;
+            width: 100%;
+            height: 44px;             /* comfortable touch target */
+            margin: 0;
+            padding: 0;
+            background: transparent;
+            border-radius: 999px;
+            cursor: pointer;
+            touch-action: none;
+        }
+        .seek::-webkit-slider-runnable-track {
+            height: 8px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(255, 229, 195, 0.6);
+            background:
+                linear-gradient(90deg, var(--amber, #ffa13e), var(--sun, #f5d094)) 0 0 / var(--fill) 100% no-repeat,
+                rgba(8, 14, 11, 0.6);
+        }
+        .seek::-moz-range-track {
+            height: 6px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(255, 229, 195, 0.6);
+            background: rgba(8, 14, 11, 0.6);
+        }
+        .seek::-moz-range-progress { height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--amber, #ffa13e), var(--sun, #f5d094)); }
+        .seek::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 26px;
+            height: 26px;
+            margin-top: -10.5px;
+            border-radius: 50%;
+            background: var(--sun, #f5d094);
+            border: 2.5px solid var(--ink, #26221c);
+            box-shadow: 0 0 0 2px var(--amber, #ffa13e), 0 0 16px rgba(255, 161, 62, 0.55);
+        }
+        .seek::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--sun, #f5d094);
+            border: 2.5px solid var(--ink, #26221c);
+            box-shadow: 0 0 0 2px var(--amber, #ffa13e), 0 0 16px rgba(255, 161, 62, 0.55);
+        }
+        .seek:focus { outline: none; }
+        .seek:focus-visible { outline: 3px solid var(--cream); outline-offset: 0; }
+
+        .ctl {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: none;
+            padding: 0;
+            border-radius: 50%;
+            line-height: 0;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+        .ctl svg { display: block; }
+        .ctl:focus-visible { outline: 3px solid var(--cream); outline-offset: 4px; }
+        .ctl--play {
+            grid-area: play;
+            width: 76px;
+            height: 76px;
+            margin-top: 10px;
+            background: var(--orange, #ff751f);
+            color: var(--ink, #26221c);
+            border: 3px solid var(--ink, #26221c);
+            box-shadow: 0 0 0 2px var(--sun, #f5d094), 5px 6px 0 2px var(--brown, #7b3e17);
+        }
+        .ctl--play .i-pause, .ctl--play.is-playing .i-play { display: none; }
+        .ctl--play.is-playing .i-pause { display: block; }
+        .ctl--back {
+            grid-area: back;
+            justify-self: end;
+            width: 50px;
+            height: 50px;
+            margin-top: 10px;
+            background: rgba(11, 19, 16, 0.75);
+            color: var(--peach, #ffe5c3);
+            border: 2.5px solid var(--peach, #ffe5c3);
+            box-shadow: 3px 4px 0 var(--brown, #7b3e17);
+        }
+        @media (hover: hover) {
+            .ctl--play:hover { transform: translate(-1px, -2px); background: var(--amber, #ffa13e); box-shadow: 0 0 0 2px var(--sun, #f5d094), 7px 9px 0 2px var(--brown, #7b3e17); }
+            .ctl--back:hover { transform: translate(-1px, -2px); background: var(--green, #33503f); box-shadow: 4px 6px 0 var(--brown, #7b3e17); }
+            .oops__retry:hover { background: var(--amber, #ffa13e); }
+        }
+        .ctl--play:active { transform: translate(3px, 4px); box-shadow: 0 0 0 2px var(--sun, #f5d094), 2px 2px 0 2px var(--brown, #7b3e17); }
+        .ctl--back:active { transform: translate(2px, 3px); box-shadow: 1px 1px 0 var(--brown, #7b3e17); }
+
+        /* ---------- wide screens: one row of controls ---------- */
+        @media (min-width: 900px) and (min-height: 481px) {
+            .head { gap: 16px; padding-top: 4px; }
+            .head__title { font-size: 1.8rem; }
+            .lyrics { font-size: clamp(2.2rem, 3.4vw, 3.3rem); }
+            .controls {
+                grid-template-columns: auto auto auto 1fr auto;
+                grid-template-areas: "back play now seek total";
+                gap: 0 20px;
+                max-width: 860px;
+            }
+            .ctl--play { margin: 0 8px 8px 0; }
+            .ctl--back { margin: 0 0 6px; }
+        }
+
+        /* ---------- narrow phones ---------- */
+        @media (max-width: 360px) {
+            .lyrics { padding-left: calc(var(--frame-w, 6px) + 8px); padding-right: calc(var(--frame-w, 6px) + 8px); font-size: 1.12rem; }
+        }
+
+        /* ---------- small phones ---------- */
+        @media (max-height: 620px) and (min-height: 481px) {
+            .head { gap: 8px; padding-top: 0; }
+            .head__hands { width: 46px; }
+            .lyrics { padding-top: 10px; padding-bottom: 10px; }
+            .water { padding-top: 30px; }
+            .ctl--play { width: 64px; height: 64px; margin-top: 4px; }
+            .ctl--back { width: 46px; height: 46px; margin-top: 4px; }
+        }
+
+        /* ---------- short viewports (phone landscape): one row of controls ---------- */
+        @media (max-height: 480px) {
+            .prayer { --zone: clamp(60px, 21vh, 96px); }
+            .head { flex-direction: row; justify-content: center; gap: 12px; padding-top: 0; }
+            .head__hands { width: 38px; }
+            .head__title { font-size: 1.05rem; }
+            .lyrics { min-height: 3.7em; padding-top: 6px; padding-bottom: 2px; font-size: clamp(1.15rem, 3vw, 1.5rem); }
+            .lyric { max-width: 30em; line-height: 1.22; }
+            .water { padding-top: 16px; padding-bottom: calc(var(--frame-w, 6px) + 8px + env(safe-area-inset-bottom, 0px)); }
+            .controls {
+                grid-template-columns: auto auto auto 1fr auto;
+                grid-template-areas: "back play now seek total";
+                gap: 0 14px;
+                max-width: 760px;
+            }
+            .ctl--play { width: 52px; height: 52px; margin: 0 4px 6px 0; box-shadow: 0 0 0 2px var(--sun, #f5d094), 3px 4px 0 2px var(--brown, #7b3e17); }
+            .ctl--play svg { width: 26px; height: 26px; }
+            .ctl--back { width: 44px; height: 44px; margin: 0 0 4px; }
+        }
+
+        /* ---------- calm, static presentation ---------- */
+        @media (prefers-reduced-motion: reduce) {
+            .lyric, .lyric.is-out { transform: none; filter: none; transition: none; }
+            .ctl { transition: none; }
         }
     </style>
 </head>
-<body class="has-site-bar h-screen flex flex-col items-center justify-between py-10 relative">
+<body class="has-site-bar prayer">
     <!-- Shared bar: the way back to the main site -->
     <nav class="site-bar" aria-label="Site">
-        <a href="../index.html"><span class="site-bar__arrow" aria-hidden="true">&larr;</span> RYGUY RYANAMI</a>
+        <a href="../index.html#interactive"><span class="site-bar__arrow" aria-hidden="true">&larr;</span> RYGUY RYANAMI</a>
     </nav>
 
+    <main class="stage" id="stage">
+        <!-- Night sky, stars, the rising sun and its rays (audio visualizer) -->
+        <canvas id="visualizer" aria-hidden="true"></canvas>
 
-    <!-- Canvas for Audio Visualization -->
-    <canvas id="visualizer"></canvas>
-
-    <!-- Main Content -->
-    <div id="content-layer" class="flex flex-col items-center justify-center w-full h-full max-w-4xl mx-auto px-4">
-        
-        <!-- Title -->
-        <header class="text-center mb-10 opacity-80 hover:opacity-100 transition-opacity">
-            <h1 class="text-3xl md:text-5xl font-bold font-[Cinzel] tracking-widest text-indigo-300 text-glow">
-                GIVE US THIS DAY
-            </h1>
+        <header class="head">
+            <img class="head__hands" src="../assets/images/stickers/hands.webp" alt="" width="300" height="300">
+            <h1 class="head__title cutout" data-cutout>GIVE US THIS DAY</h1>
         </header>
 
-        <!-- Lyrics Container -->
-        <div id="lyrics-container" class="flex-grow flex items-center justify-center w-full text-center">
-            <p id="current-verse" class="lyric-line text-2xl md:text-4xl leading-relaxed font-light text-white drop-shadow-lg max-w-3xl">
-                Press Play to Begin
-            </p>
+        <!-- Lyrics -->
+        <div class="lyrics">
+            <div id="lyrics-live" aria-live="polite" aria-atomic="true">
+                <p id="current-verse" class="lyric is-prompt">Press Play to Begin</p>
+            </div>
+            <div id="audio-error" class="oops" role="alert" hidden>
+                <p>The audio could not be loaded.</p>
+                <button type="button" id="btn-retry" class="oops__retry">Try again</button>
+            </div>
         </div>
+
+        <div class="horizon" id="horizon" aria-hidden="true"></div>
 
         <!-- Controls -->
-        <div class="w-full mt-10">
-            <!-- Progress Bar -->
-            <div class="w-full bg-gray-800 h-1.5 rounded-full mb-6 cursor-pointer overflow-hidden relative group" id="progress-container">
-                <div id="progress-bar" class="bg-indigo-500 h-full w-0 shadow-[0_0_10px_rgba(99,102,241,0.7)]"></div>
-            </div>
+        <div class="water" id="water">
+            <div class="water__bg" aria-hidden="true"></div>
+            <div class="controls" id="controls">
+                <input type="range" id="seek" class="seek" min="0" max="100" step="any" value="0"
+                       aria-label="Seek" aria-valuetext="0:00">
+                <span class="time time--now" id="time-now" aria-hidden="true">0:00</span>
+                <span class="time time--total" id="time-total" aria-hidden="true">&ndash;:&ndash;&ndash;</span>
 
-            <!-- Buttons -->
-            <div class="flex flex-col items-center gap-4">
-                <div class="flex gap-6">
-                    <button id="btn-restart" class="control-btn bg-white/10 border border-white/20 rounded-full p-4 hover:bg-white/20" title="Restart">
-                        <!-- Restart Icon -->
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-                    </button>
+                <button type="button" id="btn-restart" class="ctl ctl--back" aria-label="Restart" title="Restart">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                </button>
 
-                    <button id="btn-play-pause" class="control-btn bg-indigo-600/80 border border-indigo-400/30 rounded-full p-6 hover:bg-indigo-500 shadow-lg shadow-indigo-900/50" title="Play/Pause">
-                        <!-- Play Icon -->
-                        <svg id="icon-play" class="block" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                        <!-- Pause Icon -->
-                        <svg id="icon-pause" class="hidden" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-                    </button>
-                </div>
-                
-                <!-- Fallback File Input -->
-                <div class="mt-4 opacity-50 hover:opacity-100 transition-opacity text-xs text-center">
-                    <label for="file-upload" class="cursor-pointer underline text-gray-400 hover:text-indigo-300">
-                        File not loading? Click here to select 'give_us_this_day.mp3' manually
-                    </label>
-                    <input type="file" id="file-upload" accept="audio/*" class="hidden">
-                </div>
+                <button type="button" id="btn-play-pause" class="ctl ctl--play" aria-label="Play" title="Play">
+                    <svg class="i-play" xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.5 5.2v13.6a.6.6 0 0 0 .92.5l10.4-6.8a.6.6 0 0 0 0-1L9.42 4.7a.6.6 0 0 0-.92.5z"/></svg>
+                    <svg class="i-pause" xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4.4" height="14" rx="1"/><rect x="13.6" y="5" width="4.4" height="14" rx="1"/></svg>
+                </button>
             </div>
         </div>
-    </div>
+    </main>
 
-    <!-- Hidden Audio Element -->
-    <!-- Added crossOrigin="anonymous" to allow visualizer to work with external URLs (like GitHub) -->
-    <!-- Added onerror handler inline as a first line of defense -->
-    <audio id="audio" src="../assets/audio/give_us_this_day.mp3" crossOrigin="anonymous" preload="auto"></audio>
+    <!-- crossOrigin lets the Web Audio analyser read the track; the page must be served over HTTP -->
+    <audio id="audio" src="../assets/audio/give_us_this_day.mp3" crossOrigin="anonymous" preload="metadata"></audio>
 
+    <script src="../assets/js/site.js"></script>
     <script>
-        // --- Configuration ---
-        const TOTAL_DURATION_SEC = 100;
-        
-        // Verses mapped to seconds (approximate pacing for 100s)
+    (function () {
+        'use strict';
+
+        // Verses mapped to seconds. A verse stays up until the next one starts.
         const VERSES = [
             { start: 2, end: 5, text: "Our Father, who art in heaven," },
             { start: 6, end: 11, text: "Hallow be thy Name." },
@@ -150,244 +447,513 @@
             { start: 88, end: 93, text: "For yours is the kingdom,<br>and the power, and the glory,<br>for ever and ever." },
             { start: 94, end: 100, text: "Amen." }
         ];
+        const PROMPT = "Press Play to Begin";
+        const AMEN = "Amen.";
 
-        // --- DOM Elements ---
+        // --- DOM ---
         const audio = document.getElementById('audio');
+        const stage = document.getElementById('stage');
         const btnPlayPause = document.getElementById('btn-play-pause');
         const btnRestart = document.getElementById('btn-restart');
-        const iconPlay = document.getElementById('icon-play');
-        const iconPause = document.getElementById('icon-pause');
+        const btnRetry = document.getElementById('btn-retry');
+        const lyricLive = document.getElementById('lyrics-live');
         const lyricText = document.getElementById('current-verse');
-        const progressBar = document.getElementById('progress-bar');
-        const progressContainer = document.getElementById('progress-container');
-        const fileUpload = document.getElementById('file-upload');
+        const errorBox = document.getElementById('audio-error');
+        const seek = document.getElementById('seek');
+        const timeNow = document.getElementById('time-now');
+        const timeTotal = document.getElementById('time-total');
+        const horizonEl = document.getElementById('horizon');
+        const controlsEl = document.getElementById('controls');
         const canvas = document.getElementById('visualizer');
         const ctx = canvas.getContext('2d');
-        const uploadLabel = document.querySelector('label[for="file-upload"]');
 
-        // --- State ---
-        let audioContext;
-        let analyser;
-        let source;
+        const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let reducedMotion = motionQuery.matches;
+
+        // --- State (always derived from the audio element's own events) ---
+        let audioContext = null;
+        let analyser = null;
+        let source = null;
+        let freq = null;
         let isPlaying = false;
-        let animationId;
+        let hasEnded = false;
+        let hasError = false;
+        let scrubbing = false;
+        let rafId = 0;
 
-        // --- Audio Logic ---
-        
-        // Initialize Web Audio API (Must be triggered by user interaction)
+        // ------------------------------------------------------------------
+        // Audio
+        // ------------------------------------------------------------------
+        function duration() {
+            const d = audio.duration;
+            return (isFinite(d) && d > 0) ? d : 0;
+        }
+        function progress() {
+            const d = duration();
+            if (!d) return 0;
+            if (hasEnded) return 1;
+            return Math.min(1, Math.max(0, audio.currentTime / d));
+        }
+
+        // Web Audio must be started from a user gesture (browser autoplay rules)
         function initAudioContext() {
             if (!audioContext) {
-                const AudioContext = window.AudioContext || window.webkitAudioContext;
-                audioContext = new AudioContext();
-                
-                analyser = audioContext.createAnalyser();
-                analyser.fftSize = 256; // Controls bar detail (values: 32, 64, 128, 256, etc.)
-                
-                // Connect audio element to analyser
+                const Ctor = window.AudioContext || window.webkitAudioContext;
+                if (!Ctor) return;
                 try {
-                    // Create MediaElementSource only once to prevent errors
-                    if (!source) {
-                        source = audioContext.createMediaElementSource(audio);
-                        source.connect(analyser);
-                        analyser.connect(audioContext.destination);
-                    }
+                    audioContext = new Ctor();
+                    analyser = audioContext.createAnalyser();
+                    analyser.fftSize = 256;
+                    analyser.smoothingTimeConstant = 0.8;
+                    freq = new Uint8Array(analyser.frequencyBinCount);
+                    source = audioContext.createMediaElementSource(audio);
+                    source.connect(analyser);
+                    analyser.connect(audioContext.destination);
                 } catch (e) {
-                    console.warn("CORS/Source Error: Visualizer might not work with local files unless served via HTTP or file loaded manually.", e);
+                    // The track still plays through the element; only the rays stay still.
+                    console.warn('Visualizer unavailable:', e);
+                    if (!source) analyser = null;
                 }
             }
-            // Ensure context is running (browsers suspend it initially)
-            if (audioContext.state === 'suspended') {
-                audioContext.resume();
+            if (audioContext && audioContext.state === 'suspended') {
+                audioContext.resume().catch(function () {});
             }
         }
 
-        // Toggle Play/Pause with Error Handling
-        function togglePlay() {
+        function play() {
             initAudioContext();
-            
-            if (audio.paused) {
-                const playPromise = audio.play();
-                
-                if (playPromise !== undefined) {
-                    playPromise.then(() => {
-                        isPlaying = true;
-                        iconPlay.classList.add('hidden');
-                        iconPause.classList.remove('hidden');
-                        visualize();
-                        // Reset error styling if it was there
-                        lyricText.classList.remove('text-red-400');
-                        uploadLabel.classList.remove('text-red-400', 'font-bold');
-                    })
-                    .catch(error => {
-                        console.error("Playback failed:", error);
-                        // User friendly error message
-                        lyricText.innerHTML = "Audio file not found.<br>Please select 'give_us_this_day.mp3' manually below.";
-                        lyricText.classList.add('active', 'text-red-400');
-                        uploadLabel.classList.add('text-red-400', 'font-bold');
-                    });
-                }
-            } else {
-                audio.pause();
-                isPlaying = false;
-                iconPlay.classList.remove('hidden');
-                iconPause.classList.add('hidden');
-                cancelAnimationFrame(animationId);
+            const p = audio.play();
+            if (p && p.catch) {
+                p.catch(function (err) {
+                    // A real loading failure also fires the element's "error" event.
+                    if (err && err.name === 'NotSupportedError') showError();
+                });
             }
         }
 
-        // Restart
+        function togglePlay() {
+            if (hasError) { retry(); return; }
+            if (audio.paused) play(); else audio.pause();
+        }
+
         function restartAudio() {
-            audio.currentTime = 0;
-            if (!isPlaying) {
-                togglePlay();
-            } else {
-                // Also wrap this play call just in case
-                const playPromise = audio.play();
-                if (playPromise !== undefined) {
-                    playPromise.catch(e => console.error("Restart play error:", e));
-                }
-            }
-            updateLyrics();
+            if (hasError) { retry(); return; }
+            hasEnded = false;
+            try { audio.currentTime = 0; } catch (e) {}
+            play();
+            syncUI();
         }
 
-        // --- Visualizer Logic ---
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
+        function showError() {
+            hasError = true;
+            lyricLive.hidden = true;
+            errorBox.hidden = false;
+            setPlaying(false);
         }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        function visualize() {
-            if (!analyser) return;
-
-            const bufferLength = analyser.frequencyBinCount;
-            const dataArray = new Uint8Array(bufferLength);
-
-            function draw() {
-                if (!isPlaying) return; // Stop drawing if paused
-                
-                animationId = requestAnimationFrame(draw);
-                analyser.getByteFrequencyData(dataArray);
-
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-                const barWidth = (canvas.width / bufferLength) * 2.5;
-                let barHeight;
-                let x = 0;
-
-                // Center the visualizer vertically
-                const cy = canvas.height / 2;
-
-                for (let i = 0; i < bufferLength; i++) {
-                    barHeight = dataArray[i] * 1.5; // Scale height
-
-                    // Create gradient
-                    const gradient = ctx.createLinearGradient(0, cy - barHeight/2, 0, cy + barHeight/2);
-                    gradient.addColorStop(0, 'rgba(99, 102, 241, 0)'); // Indigo faded
-                    gradient.addColorStop(0.5, 'rgba(165, 180, 252, 0.8)'); // Light Indigo
-                    gradient.addColorStop(1, 'rgba(99, 102, 241, 0)'); 
-
-                    ctx.fillStyle = gradient;
-                    
-                    // Draw mirrored bars
-                    // Top half
-                    ctx.fillRect(x, cy - barHeight / 2, barWidth, barHeight);
-                    
-                    x += barWidth + 1;
-                }
-            }
-            draw();
+        function clearError() {
+            hasError = false;
+            errorBox.hidden = true;
+            lyricLive.hidden = false;
+        }
+        function retry() {
+            clearError();
+            hasEnded = false;
+            audio.load();
+            play();
+            syncUI();
+            btnPlayPause.focus();
         }
 
-        // --- Lyrics & Progress Logic ---
-        function updateLyrics() {
-            const currentTime = audio.currentTime;
-            
-            // Update Progress Bar
-            const progressPercent = (currentTime / audio.duration) * 100;
-            if(audio.duration) {
-                progressBar.style.width = `${progressPercent}%`;
-            }
-
-            // Find current verse
-            const currentVerse = VERSES.find(v => currentTime >= v.start && currentTime < v.end);
-
-            if (currentVerse) {
-                if (lyricText.innerHTML !== currentVerse.text && !lyricText.classList.contains('text-red-400')) {
-                    // Fade out
-                    lyricText.classList.remove('active');
-                    
-                    setTimeout(() => {
-                        lyricText.innerHTML = currentVerse.text;
-                        lyricText.classList.add('active');
-                    }, 500); // Wait for fade out
-                }
-            } else if (currentTime >= TOTAL_DURATION_SEC) {
-                 lyricText.innerHTML = "";
-            }
+        // Icon, label and draw loop all follow the audio element
+        function setPlaying(playing) {
+            isPlaying = playing;
+            btnPlayPause.classList.toggle('is-playing', playing);
+            btnPlayPause.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+            btnPlayPause.title = playing ? 'Pause' : 'Play';
+            syncLoop();
+            syncUI();
         }
 
-        // --- Event Listeners ---
+        audio.addEventListener('play', function () {
+            hasEnded = false;
+            if (audioContext && audioContext.state === 'suspended') audioContext.resume().catch(function () {});
+            setPlaying(true);
+        });
+        audio.addEventListener('playing', function () { clearErrorIfLoaded(); if (!isPlaying) setPlaying(true); });
+        audio.addEventListener('pause', function () { setPlaying(false); });
+        audio.addEventListener('ended', function () { hasEnded = true; setPlaying(false); });
+        audio.addEventListener('emptied', function () { hasEnded = false; setPlaying(false); });
+        audio.addEventListener('seeking', function () { if (audio.currentTime < duration() - 0.05) hasEnded = false; syncUI(); });
+        audio.addEventListener('seeked', syncUI);
+        audio.addEventListener('timeupdate', syncUI);
+        audio.addEventListener('loadedmetadata', function () {
+            seek.max = String(duration());
+            timeTotal.textContent = formatTime(duration());
+            syncUI();
+        });
+        audio.addEventListener('durationchange', function () {
+            if (!duration()) return;
+            seek.max = String(duration());
+            timeTotal.textContent = formatTime(duration());
+        });
+        audio.addEventListener('error', function () { showError(); });
 
-        // Error Handling for Audio Element Source
-        audio.addEventListener('error', (e) => {
-            console.error("Audio Source Error:", e);
-            // Don't show error immediately on load, only if they try to interact or if it fails hard
+        function clearErrorIfLoaded() { if (hasError && !audio.error) clearError(); }
+
+        // ------------------------------------------------------------------
+        // Lyrics, slider, time
+        // ------------------------------------------------------------------
+        function formatTime(sec) {
+            sec = Math.max(0, Math.floor(sec));
+            return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+        }
+
+        function lyricFor(t) {
+            if (hasEnded) return AMEN;
+            let current = VERSES.find(function (v) { return t >= v.start && t < v.end; });
+            if (!current) {
+                // between verses: hold the line that was just sung
+                for (let i = 0; i < VERSES.length; i++) if (VERSES[i].start <= t) current = VERSES[i];
+            }
+            if (current) return current.text;
+            return isPlaying ? '' : PROMPT;
+        }
+
+        let wantedLyric = PROMPT;   // what should be on screen
+        let lyricTimer = 0;
+
+        function paintLyric(html) {
+            lyricText.innerHTML = html;
+            lyricText.classList.toggle('is-prompt', html === PROMPT);
+            lyricText.classList.toggle('is-amen', html === AMEN);
+        }
+        function setLyric(html) {
+            if (html === wantedLyric) return;
+            wantedLyric = html;
+            clearTimeout(lyricTimer);
+            if (reducedMotion) {
+                paintLyric(html);
+                lyricText.classList.remove('is-out');
+                lyricText.classList.add('is-in');
+                return;
+            }
+            lyricText.classList.remove('is-in');
+            lyricText.classList.add('is-out');
+            lyricTimer = setTimeout(function () {
+                paintLyric(wantedLyric);
+                lyricText.classList.remove('is-out');
+                void lyricText.offsetWidth;          // restart the transition from below
+                lyricText.classList.add('is-in');
+            }, 450);
+        }
+
+        function syncProgress() {
+            const p = progress();
+            stage.style.setProperty('--p', p.toFixed(4));
+            if (!scrubbing) seek.value = String(hasEnded ? duration() : audio.currentTime);
+            const frac = duration() ? Math.min(1, Number(seek.value) / duration()) : 0;
+            // keep the filled part under the middle of the thumb
+            seek.style.setProperty('--fill', 'calc(13px + (100% - 26px) * ' + frac.toFixed(4) + ')');
+        }
+
+        function syncUI() {
+            const t = hasEnded ? duration() : audio.currentTime;
+            syncProgress();
+            timeNow.textContent = formatTime(t);
+            seek.setAttribute('aria-valuetext', duration()
+                ? formatTime(t) + ' of ' + formatTime(duration())
+                : formatTime(t));
+            if (!hasError) setLyric(lyricFor(audio.currentTime));
+            if (!rafId) render();
+        }
+
+        // Slider: pointer drag and keyboard
+        seek.addEventListener('pointerdown', function () { scrubbing = true; });
+        ['pointerup', 'pointercancel', 'blur'].forEach(function (type) {
+            seek.addEventListener(type, function () { scrubbing = false; });
+        });
+        function seekTo(t) {
+            const d = duration();
+            if (!d) return;
+            t = Math.min(d, Math.max(0, t));
+            if (t < d - 0.05) hasEnded = false;
+            audio.currentTime = t;
+            syncUI();
+        }
+        seek.addEventListener('input', function () { seekTo(Number(seek.value)); });
+        seek.addEventListener('change', function () { scrubbing = false; });
+        seek.addEventListener('keydown', function (e) {
+            const d = duration();
+            if (!d) return;
+            const t = hasEnded ? d : audio.currentTime;
+            let to = null;
+            switch (e.key) {
+                case 'ArrowRight': case 'ArrowUp': to = t + 5; break;
+                case 'ArrowLeft': case 'ArrowDown': to = t - 5; break;
+                case 'PageUp': to = t + 15; break;
+                case 'PageDown': to = t - 15; break;
+                case 'Home': to = 0; break;
+                case 'End': to = d; break;
+                default: return;
+            }
+            e.preventDefault();
+            seek.value = String(Math.min(d, Math.max(0, to)));
+            seekTo(to);
         });
 
-        // Audio Time Update
-        audio.addEventListener('timeupdate', updateLyrics);
-
-        // Audio Ended
-        audio.addEventListener('ended', () => {
-            isPlaying = false;
-            iconPlay.classList.remove('hidden');
-            iconPause.classList.add('hidden');
-            cancelAnimationFrame(animationId);
-            lyricText.innerHTML = "Amen.";
-            progressBar.style.width = '100%';
-        });
-
-        // Buttons
         btnPlayPause.addEventListener('click', togglePlay);
         btnRestart.addEventListener('click', restartAudio);
+        btnRetry.addEventListener('click', retry);
 
-        // Click on progress bar to seek
-        progressContainer.addEventListener('click', (e) => {
-            const width = progressContainer.clientWidth;
-            const clickX = e.offsetX;
-            const duration = audio.duration;
-            if (duration) {
-                audio.currentTime = (clickX / width) * duration;
+        // ------------------------------------------------------------------
+        // The scene: stars, the cover's sun rising on the horizon, and rays
+        // that follow the music. Drawn once per frame while playing, and
+        // once per change otherwise.
+        // ------------------------------------------------------------------
+        const css = getComputedStyle(document.documentElement);
+        function cssVar(name, fallback) { return (css.getPropertyValue(name) || '').trim() || fallback; }
+        const C_SUN = cssVar('--sun', '#f5d094');
+        const C_AMBER = cssVar('--amber', '#ffa13e');
+        const C_PEACH = cssVar('--peach', '#ffe5c3');
+
+        const BANDS = [[1, 3], [3, 6], [6, 11], [11, 20], [20, 36], [36, 64]];   // analyser bins, low to high
+        const BAND_GAIN = [0.8, 0.9, 1.1, 1.3, 1.6, 2.0];
+        const band = new Float32Array(BANDS.length);    // smoothed 0..1
+        let level = 0;
+        const MAIN_RAYS = 11;
+        const RAY_SPREAD = 1.36;        // radians either side of straight up
+
+        let W = 0, H = 0, dpr = 1;
+        let stars = [];
+
+        // one soft glow, painted once and reused every frame
+        const glow = document.createElement('canvas');
+        glow.width = glow.height = 256;
+        (function () {
+            const g = glow.getContext('2d');
+            const grad = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+            grad.addColorStop(0, 'rgba(255, 221, 160, 0.95)');
+            grad.addColorStop(0.28, 'rgba(255, 176, 92, 0.5)');
+            grad.addColorStop(0.6, 'rgba(255, 145, 77, 0.16)');
+            grad.addColorStop(1, 'rgba(255, 145, 77, 0)');
+            g.fillStyle = grad;
+            g.fillRect(0, 0, 256, 256);
+        })();
+
+        function makeStars() {
+            // fixed pattern (seeded), so the sky is the same on every visit
+            let s = 20240607;
+            function rnd() { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }
+            const count = Math.round(Math.min(110, Math.max(36, (W * H) / 9000)));
+            stars = [];
+            for (let i = 0; i < count; i++) {
+                stars.push({ x: rnd(), y: Math.pow(rnd(), 1.35), r: 0.5 + rnd() * 1.1, a: 0.3 + rnd() * 0.6, ph: rnd() * 6.283, sp: 0.4 + rnd() * 1.1 });
             }
-        });
+        }
 
-        // File Upload Fallback
-        fileUpload.addEventListener('change', function() {
-            const file = this.files[0];
-            if (file) {
-                const url = URL.createObjectURL(file);
-                audio.src = url;
-                audio.load();
-                
-                // Clear error states
-                lyricText.classList.remove('text-red-400');
-                uploadLabel.classList.remove('text-red-400', 'font-bold');
-                
-                lyricText.innerHTML = "File Loaded. Press Play.";
-                lyricText.classList.add('active');
-                
-                // Reset audio context logic
-                isPlaying = false;
-                iconPlay.classList.remove('hidden');
-                iconPause.classList.add('hidden');
+        function resizeCanvas() {
+            const w = stage.clientWidth, h = stage.clientHeight;
+            const ratio = Math.min(window.devicePixelRatio || 1, 2);
+            if (w === W && h === H && ratio === dpr) return;
+            W = w; H = h; dpr = ratio;
+            canvas.width = Math.round(W * dpr);
+            canvas.height = Math.round(H * dpr);
+            makeStars();
+            if (!rafId) render();
+        }
+
+        function sampleAudio() {
+            if (analyser && isPlaying && !reducedMotion) {
+                analyser.getByteFrequencyData(freq);
+                let sum = 0;
+                for (let b = 0; b < BANDS.length; b++) {
+                    let total = 0;
+                    for (let i = BANDS[b][0]; i < BANDS[b][1]; i++) total += freq[i];
+                    const v = Math.min(1, (total / (BANDS[b][1] - BANDS[b][0]) / 255) * BAND_GAIN[b]);
+                    band[b] += (v - band[b]) * (v > band[b] ? 0.3 : 0.12);
+                    sum += band[b];
+                }
+                level = sum / BANDS.length;
+            } else {
+                for (let b = 0; b < BANDS.length; b++) band[b] = 0;
+                level = 0;
             }
-        });
+        }
 
-        // Initial state
-        setTimeout(() => lyricText.classList.add('active'), 100);
+        function lens(x, y, w, h) {
+            ctx.beginPath();
+            ctx.moveTo(x - w / 2, y);
+            ctx.quadraticCurveTo(x, y - h, x + w / 2, y);
+            ctx.quadraticCurveTo(x, y + h, x - w / 2, y);
+            ctx.fill();
+        }
 
+        function render(now) {
+            if (!W || !H) return;
+            const t = (now || 0) / 1000;
+            const p = progress();
+            const live = isPlaying && !reducedMotion;
+
+            const horizonY = horizonEl.offsetTop + horizonEl.offsetHeight;
+            const zone = horizonEl.offsetHeight;
+            const R = Math.min(zone * 0.5, W * 0.27);
+            const cx = W / 2;
+            // the sun's centre: just a sliver showing at the start, the cover's half sun at the end
+            const cy = horizonY + R * (0.8 - 0.94 * p);
+
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, W, H);
+
+            // ---- sky ----
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(0, 0, W, horizonY);
+            ctx.clip();
+
+            // stars fade as the day comes
+            const starFade = Math.pow(1 - p, 1.6);
+            if (starFade > 0.01) {
+                // keep stars from landing among the words
+                const box = lyricText.getBoundingClientRect(), base = stage.getBoundingClientRect();
+                const bx0 = box.left - base.left - 10, bx1 = box.right - base.left + 10;
+                const by0 = box.top - base.top - 8, by1 = box.bottom - base.top + 8;
+                ctx.fillStyle = C_PEACH;
+                for (let i = 0; i < stars.length; i++) {
+                    const s = stars[i];
+                    const px = s.x * W, py = s.y * (horizonY - 8);
+                    if (px > bx0 && px < bx1 && py > by0 && py < by1) continue;
+                    const tw = live ? 0.72 + 0.28 * Math.sin(t * s.sp + s.ph) : 0.85;
+                    ctx.globalAlpha = s.a * tw * starFade;
+                    ctx.beginPath();
+                    ctx.arc(px, py, s.r, 0, 6.2832);
+                    ctx.fill();
+                }
+            }
+
+            // halo
+            const haloSize = R * (4.2 + 2.2 * p + 0.9 * level);
+            ctx.globalAlpha = Math.min(1, 0.3 + 0.5 * p + 0.25 * level);
+            ctx.drawImage(glow, cx - haloSize * 0.8, Math.min(cy, horizonY) - haloSize / 2, haloSize * 1.6, haloSize);
+
+            // rays: bass in the middle, treble out at the sides, mirrored
+            ctx.lineCap = 'round';
+            const mid = (MAIN_RAYS - 1) / 2;
+            ctx.globalAlpha = 0.6 + 0.4 * p;
+            ctx.strokeStyle = C_SUN;
+            ctx.lineWidth = Math.max(3, R * 0.085);
+            ctx.beginPath();
+            for (let i = 0; i < MAIN_RAYS; i++) {
+                const ang = ((i - mid) / mid) * RAY_SPREAD;
+                const amp = band[Math.min(BANDS.length - 1, Math.abs(i - mid))];
+                const r0 = R * 1.24;
+                const r1 = r0 + R * (0.26 + 0.44 * amp);
+                const sx = Math.sin(ang), sy = -Math.cos(ang);
+                ctx.moveTo(cx + sx * r0, cy + sy * r0);
+                ctx.lineTo(cx + sx * r1, cy + sy * r1);
+            }
+            ctx.stroke();
+            // finer rays in between
+            ctx.globalAlpha = 0.35 + 0.45 * p;
+            ctx.strokeStyle = C_AMBER;
+            ctx.lineWidth = Math.max(1.5, R * 0.035);
+            ctx.beginPath();
+            for (let i = 0; i < MAIN_RAYS - 1; i++) {
+                const ang = ((i + 0.5 - mid) / mid) * RAY_SPREAD;
+                const d = Math.abs(i + 0.5 - mid);
+                const amp = (band[Math.floor(d)] + band[Math.min(BANDS.length - 1, Math.ceil(d))]) / 2;
+                const r0 = R * 1.2;
+                const r1 = r0 + R * (0.07 + 0.34 * amp);
+                const sx = Math.sin(ang), sy = -Math.cos(ang);
+                ctx.moveTo(cx + sx * r0, cy + sy * r0);
+                ctx.lineTo(cx + sx * r1, cy + sy * r1);
+            }
+            ctx.stroke();
+
+            // the sun
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = C_SUN;
+            ctx.strokeStyle = C_AMBER;
+            ctx.lineWidth = Math.max(2, R * 0.04);
+            ctx.beginPath();
+            ctx.arc(cx, cy, R * (1 + 0.025 * level), 0, 6.2832);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+
+            // ---- water ----
+            const room = controlsEl.offsetTop + controlsEl.offsetParent.offsetTop - horizonY;   // clear water above the controls
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(0, horizonY, W, H - horizonY);
+            ctx.clip();
+            // the glow, reflected and squashed
+            ctx.globalAlpha = 0.16 + 0.4 * p + 0.12 * level;
+            const refW = R * (5 + 2 * p);
+            ctx.drawImage(glow, cx - refW / 2, horizonY - R * 0.55, refW, R * 1.1);
+            // streaks of light, as under the cover's sun
+            ctx.fillStyle = C_SUN;
+            const drift = live ? Math.sin(t * 0.7) : 0;
+            const shine = 0.22 + 0.7 * p;
+            const rows = [
+                [0.1, [[0, 2.9, 0.085]]],
+                [0.3, [[-0.95, 0.9, 0.05], [0.05, 0.32, 0.035], [0.9, 1.1, 0.055]]],
+                [0.47, [[-0.35, 0.5, 0.04], [0.35, 1.0, 0.05]]],
+                [0.62, [[-0.05, 0.3, 0.03], [0.62, 0.44, 0.035]]]
+            ];
+            for (let r = 0; r < rows.length; r++) {
+                const y = horizonY + rows[r][0] * R;
+                if (r > 0 && y > horizonY + room - 6) break;
+                ctx.globalAlpha = shine * (1 - r * 0.2);
+                for (let k = 0; k < rows[r][1].length; k++) {
+                    const sgm = rows[r][1][k];
+                    const dx = r === 0 ? 0 : drift * R * 0.03 * (r % 2 ? 1 : -1);
+                    lens(cx + sgm[0] * R + dx, y, sgm[1] * R * (1 + 0.05 * level), Math.max(1.5, sgm[2] * R));
+                }
+            }
+            ctx.restore();
+
+            // the horizon line
+            ctx.globalAlpha = 0.28 + 0.45 * p;
+            ctx.fillStyle = C_AMBER;
+            ctx.fillRect(0, horizonY - 1, W, 1.5);
+            ctx.globalAlpha = 1;
+        }
+
+        function frame(now) {
+            rafId = requestAnimationFrame(frame);
+            sampleAudio();
+            syncProgress();
+            render(now);
+        }
+        // Exactly one loop, only while playing in a visible tab with motion allowed
+        function syncLoop() {
+            if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+            if (isPlaying && !document.hidden && !reducedMotion) {
+                rafId = requestAnimationFrame(frame);
+            } else {
+                sampleAudio();
+                render();
+            }
+        }
+
+        document.addEventListener('visibilitychange', function () { syncLoop(); if (!document.hidden) syncUI(); });
+        function onMotionChange() { reducedMotion = motionQuery.matches; syncLoop(); }
+        if (motionQuery.addEventListener) motionQuery.addEventListener('change', onMotionChange);
+        else if (motionQuery.addListener) motionQuery.addListener(onMotionChange);
+
+        if (window.ResizeObserver) new ResizeObserver(resizeCanvas).observe(stage);
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('load', function () { resizeCanvas(); if (!rafId) render(); });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!rafId) render(); });
+
+        // --- Initial state ---
+        resizeCanvas();
+        if (audio.error) showError();
+        if (duration()) { seek.max = String(duration()); timeTotal.textContent = formatTime(duration()); }
+        syncUI();
+        if (reducedMotion) lyricText.classList.add('is-in');
+        else setTimeout(function () { lyricText.classList.add('is-in'); }, 100);
+    })();
     </script>
 </body>
 </html>
