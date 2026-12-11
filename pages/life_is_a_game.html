@@ -3,254 +3,568 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Path of Peace: The Long Beach Saga</title>
+    <title>The Path of Peace: The Long Beach Saga | RyGuy Ryanami</title>
+    <meta property="og:title" content="The Path of Peace: The Long Beach Saga | RyGuy Ryanami">
+    <meta property="og:image" content="https://www.ryguyryanami.com/assets/images/og-image.jpg">
     <link rel="icon" type="image/png" href="../assets/images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cookie&family=Figtree:ital,wght@0,400..800;1,400..800&family=Fraunces:wght@500..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/site.css">
     <style>
-        /* --- CORE VISUALS --- */
-        :root {
-            --primary-blue: #005f73;
-            --deep-ocean: #0a9396;
-            --sunset-orange: #ae2012;
-            --sand-beige: #e9d8a6;
-            --night-sky: #001219;
-            --text-main: #2b2d42;
-            --bg-offwhite: #fdfcdc;
+        /* ==================================================================
+           The Path of Peace — a scrapbook travel journal of Long Beach.
+           Shared look (paper, frame, cut-out letters, tape, stickers) comes
+           from ../assets/css/site.css; everything below is page-specific.
+           ================================================================== */
+
+        .game {
+            /* colours local to this page, all checked for contrast */
+            --page: #fffdf7;
+            --ink: #26221c;
+            --ink-soft: #5b564c;
+            --accent-ink: #a8440a;
+            --tone: #d3dca7;            /* the current path's tape colour */
+            --tone-ink: #26221c;
+            --hard: 5px 5px 0 var(--ink);
+            font-family: var(--font-body);
+            color: var(--ink);
+            padding: 8px 16px 72px;
+        }
+        .game [hidden] { display: none !important; }
+
+        /* path colours, drawn from the album cover. They are only ever shown
+           AFTER a choice is made (on the pressed button and on the next
+           page's tape), never before. */
+        [data-path="peace"]   { --tone: #8fb35a; --tone-ink: #26221c; }
+        [data-path="cons"]    { --tone: #7b3e17; --tone-ink: #ffe5c3; }
+        [data-path="lib"]     { --tone: #4f6f6c; --tone-ink: #fffdf7; }
+        [data-path="port"]    { --tone: #26221c; --tone-ink: #ffe5c3; }
+        [data-path="drug"]    { --tone: #33503f; --tone-ink: #ffe5c3; }
+        [data-path="money"]   { --tone: #dfd294; --tone-ink: #26221c; }
+        [data-path="fame"]    { --tone: #ff751f; --tone-ink: #26221c; }
+        [data-path="power"]   { --tone: #a8440a; --tone-ink: #fffdf7; }
+        [data-path="romance"] { --tone: #f6c3cb; --tone-ink: #26221c; }
+        [data-path="none"]    { --tone: #dfd294; --tone-ink: #26221c; }
+
+        .sr-only {
+            position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+            overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
         }
 
-        body {
-            font-family: 'Georgia', 'Cambria', serif;
-            background-color: #f0f2f5;
-            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zM32 63c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm57-13c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%239C92AC' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
-            color: var(--text-main);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 40px 20px;
-        }
+        /* focus: dark orange reads on paper, card and ink alike */
+        .game :focus-visible,
+        .site-bar a:focus-visible { outline: 3px solid var(--accent-ink, #a8440a); outline-offset: 3px; }
+        .game .scene--ending .scene__head :focus-visible { outline-color: #ffa13e; }
 
-        #game-container {
-            background-color: white;
-            border-radius: 4px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.05);
-            max-width: 900px;
-            width: 100%;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
+        /* ---------- masthead ---------- */
+        .mast {
             position: relative;
-        }
-
-        /* --- THE HEADER / SCENE DISPLAY --- */
-        #scene-display {
-            height: 320px;
-            background: #333;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            position: relative;
-            transition: background 1.5s ease;
+            max-width: 760px;
+            margin: 0 auto 30px;
             text-align: center;
-            padding: 20px;
         }
-
-        #scene-icon {
-            font-size: 6rem;
-            filter: drop-shadow(0 15px 30px rgba(0,0,0,0.4));
-            animation: float 6s ease-in-out infinite;
-            z-index: 2;
-            margin-bottom: 15px;
-        }
-
-        #location-title {
-            font-family: 'Helvetica Neue', sans-serif;
-            font-size: 2rem;
-            font-weight: 300;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            z-index: 2;
-            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
-            margin: 0;
-        }
-
-        #chapter-marker {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            font-family: monospace;
-            font-size: 0.9rem;
-            background: rgba(0,0,0,0.4);
-            padding: 5px 10px;
-            border: 1px solid rgba(255,255,255,0.3);
-            border-radius: 4px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-12px); }
-            100% { transform: translateY(0px); }
-        }
-
-        /* --- CONTENT AREA --- */
-        .content-area {
-            padding: 40px 50px;
-        }
-
-        #story-text {
-            font-size: 1.25rem;
-            line-height: 1.7;
-            margin-bottom: 40px;
-            color: #2b2d42;
-            border-left: 4px solid #ddd;
-            padding-left: 20px;
-        }
-
-        /* --- BUTTONS --- */
-        .btn-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 16px;
-        }
-
-        button {
-            background-color: #f8f9fa;
-            color: #444;
-            border: 1px solid #e1e4e8;
-            padding: 24px 30px;
-            border-radius: 0;
-            font-size: 1.05rem;
-            font-family: 'Helvetica Neue', sans-serif;
+        .mast__title { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+        .mast__cut { font-size: clamp(1.02rem, 4.6vw, 2.1rem); }
+        .mast__sub {
+            font-family: var(--font-script);
             font-weight: 400;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            text-align: left;
+            font-size: clamp(1.75rem, 5.4vw, 2.5rem);
+            line-height: 1.05;
+            color: var(--accent-ink);
+            transform: rotate(-2deg);
+        }
+        .mast__found {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+        }
+        .mast__found::before, .mast__found::after { content: ""; width: 22px; border-top: 2px dashed currentColor; opacity: 0.6; }
+        .mast__dice { position: absolute; width: 64px; height: 64px; object-fit: contain; left: 6px; top: 4px; transform: rotate(-12deg); }
+        .mast__sun  { position: absolute; width: 96px; height: auto; right: -6px; top: -2px; transform: rotate(6deg); }
+
+        /* ---------- the journal page ---------- */
+        .page {
             position: relative;
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 30px 56px 22px;
+            background:
+                linear-gradient(90deg, transparent 31px, rgba(255, 117, 31, 0.28) 31px, rgba(255, 117, 31, 0.28) 33px, transparent 33px),
+                var(--page);
+            border: 2.5px solid var(--ink);
+            border-radius: 6px 14px 14px 6px;
+            box-shadow: 7px 8px 0 var(--ink);
+            scroll-margin-top: 64px;
+        }
+        /* strips of masking tape holding the page down */
+        .page::before, .page::after {
+            content: "";
+            position: absolute;
+            top: -14px;
+            width: 104px; height: 28px;
+            background: rgba(223, 210, 148, 0.9);
+            box-shadow: 0 1px 0 rgba(38, 34, 28, 0.22);
+            clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 50%, 100% 100%, 0 100%, 5px 50%);
+            z-index: 3;
+        }
+        .page::before { left: 46px; transform: rotate(-5deg); }
+        .page::after  { right: 46px; transform: rotate(4deg); }
+
+        .scene.is-turning { animation: turn 0.38s ease-out both; }
+        @keyframes turn {
+            from { opacity: 0; transform: translateY(10px) rotate(0.3deg); }
+            to   { opacity: 1; transform: none; }
+        }
+
+        /* ---------- scene head: a postcard with a taped label ---------- */
+        .scene__head { position: relative; margin-bottom: 26px; }
+        .snap {
+            position: relative;
+            height: 150px;
+            border: 2.5px solid var(--ink);
+            border-radius: 4px;
+            background: #7c9a97;
+            box-shadow: 4px 4px 0 rgba(38, 34, 28, 0.22);
+            transform: rotate(-0.7deg);
+        }
+        /* the owner's scene colour, printed: slightly muted, washed with the
+           paper's warmth and a halftone dot */
+        .snap__ink { position: absolute; inset: 0; border-radius: 1px; filter: saturate(0.78); }
+        .snap__ink::after {
+            content: "";
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(rgba(38, 34, 28, 0.16) 1px, transparent 1.5px) 0 0 / 7px 7px,
+                linear-gradient(rgba(255, 229, 195, 0.26), rgba(255, 229, 195, 0.26));
+            box-shadow: inset 0 0 0 5px rgba(255, 253, 247, 0.5);
+        }
+        .snap__mark { position: absolute; right: 150px; top: 14px; width: 150px; height: auto; opacity: 0.6; transform: rotate(-8deg); }
+        .snap__icon {
+            position: absolute;
+            right: 30px; top: -18px;
+            font-size: 5.6rem;
+            line-height: 1.15;
+            transform: rotate(7deg);
+            /* die-cut sticker edge */
+            filter: drop-shadow(2px 0 0 #fffdf7) drop-shadow(-2px 0 0 #fffdf7) drop-shadow(0 2px 0 #fffdf7) drop-shadow(0 -2px 0 #fffdf7) drop-shadow(2px 4px 0 rgba(38, 34, 28, 0.3));
+            user-select: none;
+        }
+        .scene__chapter.tape-label {
+            position: absolute;
+            left: 20px; top: -13px;
+            z-index: 2;
+            max-width: calc(100% - 150px);
+            background: var(--tone);
+            color: var(--tone-ink);
+            font-size: 0.8rem;
+        }
+        .scene__title {
+            position: relative;
+            z-index: 2;
+            display: inline-block;
+            max-width: 100%;
+            margin: -34px 0 0 22px;
+            padding: 8px 20px 9px;
+            background: var(--page);
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            transform: rotate(-1.4deg);
+            font-family: var(--font-display);
+            font-weight: 900;
+            font-size: clamp(1.45rem, 4.4vw, 2.3rem);
+            line-height: 1.05;
+            letter-spacing: -0.01em;
+            text-transform: uppercase;
+            text-wrap: balance;
+            color: var(--ink);
+        }
+
+        /* ---------- the writing ---------- */
+        .scene__text {
+            font-family: var(--font-display);
+            font-weight: 500;
+            font-size: 1.19rem;         /* 19px */
+            line-height: 1.68;
+            color: var(--ink);
+            text-wrap: pretty;
+            font-variant-numeric: oldstyle-nums;
+            overflow-wrap: break-word;
+        }
+        .scene__text p + p { margin-top: 0.85em; }
+        .scene__text p:first-child::first-letter {
+            float: left;
+            margin: 0.09em 0.1em 0 0;
+            font-weight: 900;
+            font-size: 3.5em;
+            line-height: 0.8;
+            color: var(--accent-ink);
+        }
+        .scene__text strong { font-weight: 800; background: linear-gradient(transparent 60%, rgba(255, 161, 62, 0.55) 60%, rgba(255, 161, 62, 0.55) 94%, transparent 94%); }
+        .scene__text em { font-style: italic; }
+
+        /* ---------- choices ---------- */
+        .choices__label {
             display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 30px 0 14px;
+            font-family: var(--font-script);
+            font-weight: 400;
+            font-size: 1.9rem;
+            line-height: 1;
+            color: var(--accent-ink);
+        }
+        .choices__label::after { content: ""; flex: 1; border-top: 2px dashed rgba(38, 34, 28, 0.3); transform: translateY(3px); }
+        .choices { display: grid; gap: 14px; }
+
+        :where(.game) button { font: inherit; color: inherit; margin: 0; -webkit-tap-highlight-color: transparent; }
+        .choice {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            min-height: 58px;
+            padding: 11px 16px 11px 12px;
+            background: var(--page);
+            color: var(--ink);
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 1.03rem;
+            line-height: 1.4;
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease, opacity 0.14s ease;
+        }
+        .choice:nth-child(odd)  { transform: rotate(-0.3deg); }
+        .choice:nth-child(even) { transform: rotate(0.3deg); }
+        /* every choice wears the same neutral letter tile: nothing hints at
+           where it leads */
+        .choice__key {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 34px; height: 38px;
+            background: var(--ink); color: #ffe5c3;
+            font-family: var(--font-display); font-weight: 900; font-size: 1.15rem; line-height: 1;
+            transform: rotate(-4deg);
+            box-shadow: 2px 2px 0 rgba(38, 34, 28, 0.25);
+        }
+        .choice:nth-child(even) .choice__key { transform: rotate(3deg); }
+        .choice__go { font-size: 1.3rem; font-weight: 800; line-height: 1; color: var(--ink-soft); transition: transform 0.14s ease; }
+        @media (hover: hover) {
+            .choice:hover { background: #ffe5c3; transform: translate(-2px, -2px) rotate(0deg); box-shadow: 6px 6px 0 var(--ink); }
+            .choice:hover .choice__go { transform: translateX(4px); color: var(--ink); }
+            .choice--final:hover { background: #33503f; }
+            .linkbtn:hover { color: var(--ink); background: rgba(255, 161, 62, 0.3); }
+        }
+        .choice:focus-visible { background: #ffe5c3; }
+        .choice:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+        /* after choosing: the pressed choice shows its true colour */
+        .choice.is-chosen { background: var(--tone); color: var(--tone-ink); transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+        .choice.is-chosen .choice__go { color: inherit; }
+        .choices.is-locked .choice:not(.is-chosen) { opacity: 0.5; }
+
+        /* "Game Over" / "Try Again" style buttons written by the author */
+        .choice--final {
+            grid-template-columns: 1fr;
+            justify-items: center;
+            width: auto;
+            min-width: min(100%, 260px);
+            margin: 8px auto 0;
+            padding: 14px 34px;
+            background: var(--ink);
+            color: #ffe5c3;
+            border-radius: 999px;
+            box-shadow: 5px 5px 0 #ff751f;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-align: center;
+            transform: none !important;
+        }
+        .choice--final:focus-visible { background: #33503f; }
+        .choice--final:active { box-shadow: 1px 1px 0 #ff751f; translate: 3px 3px; }
+        .choice--resume { background: #ffa13e; color: var(--ink); }
+        @media (hover: hover) { .choice--resume:hover { background: #ffe5c3; } }
+        .choice--resume:focus-visible { background: #ffe5c3; }
+
+        /* ---------- foot of the page: bookmark + start over ---------- */
+        .foot {
+            display: flex;
+            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-        }
-
-        button:hover {
-            background-color: #fff;
-            border-color: #bbb;
-            transform: translateX(8px);
-            box-shadow: -5px 5px 15px rgba(0,0,0,0.05);
-            color: #000;
-            z-index: 10;
-        }
-
-        button::after {
-            content: '→';
-            opacity: 0;
-            transition: opacity 0.2s, transform 0.2s;
-            font-weight: bold;
-        }
-
-        button:hover::after {
-            opacity: 1;
-            transform: translateX(5px);
-        }
-
-        /* --- PATH STYLING --- */
-        /* Each path has a distinct colored border */
-        button.path-money { border-left: 6px solid #2a9d8f; }
-        button.path-money:hover { background-color: #eafbf9; }
-
-        button.path-fame { border-left: 6px solid #9b5de5; }
-        button.path-fame:hover { background-color: #f3e5ff; }
-
-        button.path-power { border-left: 6px solid #e63946; }
-        button.path-power:hover { background-color: #ffe6e6; }
-
-        button.path-romance { border-left: 6px solid #f15bb5; }
-        button.path-romance:hover { background-color: #ffe6f5; }
-
-        button.path-religion { border-left: 6px solid #fb8500; }
-        button.path-religion:hover { background-color: #fff5e6; }
-
-        button.path-drug { border-left: 6px solid #343a40; }
-        button.path-drug:hover { background-color: #e9ecef; }
-
-        button.path-cons { border-left: 6px solid #7f1d1d; } /* Deep Red */
-        button.path-cons:hover { background-color: #fef2f2; }
-
-        button.path-lib { border-left: 6px solid #1e3a8a; } /* Deep Blue */
-        button.path-lib:hover { background-color: #eff6ff; }
-
-        button.restart {
-            background-color: #333;
-            color: white;
-            border: none;
-            justify-content: center;
-            text-align: center;
-            margin-top: 40px;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-        button.restart::after { content: ''; } 
-
-        /* --- ANIMATION UTILS --- */
-        .fade-in { animation: fadeIn 0.6s ease-out; }
-        @keyframes fadeIn { 
-            from { opacity: 0; transform: translateY(10px); } 
-            to { opacity: 1; transform: translateY(0); } 
-        }
-
-        #status-bar {
+            gap: 4px 16px;
+            min-height: 44px;
             margin-top: 30px;
-            font-size: 0.8rem;
-            color: #aaa;
-            text-align: right;
-            border-top: 1px solid #eee;
             padding-top: 10px;
+            border-top: 2px dashed rgba(38, 34, 28, 0.25);
+            font-size: 0.86rem;
+            color: var(--ink-soft);
+        }
+        .foot__status { font-style: italic; }
+        .foot__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-left: auto; }
+        .linkbtn {
+            min-height: 44px;
+            padding: 8px 10px;
+            background: none;
+            border: 0;
+            border-radius: 8px;
+            font-weight: 700;
+            color: var(--ink-soft) !important;
+            text-decoration: underline;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 4px;
+            cursor: pointer;
+        }
+        .linkbtn:active { background: rgba(255, 161, 62, 0.45); }
+        .linkbtn--strong { color: var(--accent-ink) !important; }
+        .foot__ask { font-weight: 700; color: var(--ink); }
+
+        /* ---------- endings: the final page ---------- */
+        .scene--ending .scene__head {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: -30px -56px 30px;
+            padding: 44px 24px 34px;
+            background: var(--ink);
+            color: #ffe5c3;
+            border-radius: 3px 11px 0 0;
+            text-align: center;
+        }
+        /* the one good ending gets daylight */
+        .scene--ending[data-path="peace"] .scene__head { background: #c9dfd6; color: var(--ink); border-bottom: 2.5px solid var(--ink); }
+        .scene--ending[data-path="peace"] .ending__kicker { color: #7b3e17; }
+        .scene--ending[data-path="peace"] .scene__chapter.tape-label { color: #7b3e17; border-color: #7b3e17; }
+        .game .scene--ending[data-path="peace"] .scene__head :focus-visible { outline-color: #7b3e17; }
+        .scene--ending .cutout__l { outline: 1.5px solid rgba(255, 253, 247, 0.4); outline-offset: -1px; }
+        .ending__kicker { font-family: var(--font-script); font-size: 2rem; line-height: 1; color: #ffa13e; transform: rotate(-3deg); margin-bottom: 14px; }
+        .scene--ending .snap {
+            width: 132px; height: 132px;
+            border: 5px solid #fffdf7;
+            border-bottom-width: 5px;
+            border-radius: 50%;
+            box-shadow: 0 0 0 2.5px var(--ink), 5px 6px 0 rgba(0, 0, 0, 0.45);
+            transform: rotate(-4deg);
+            order: 1;
+        }
+        .scene--ending .snap__ink { border-radius: 50%; overflow: hidden; }
+        .scene--ending .snap__ink::after { box-shadow: none; }
+        .scene--ending .snap__mark { display: none; }
+        .scene--ending .snap__icon { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 4.4rem; transform: rotate(4deg); right: auto; top: auto; }
+        .scene--ending .scene__title {
+            order: 2;
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.16em 0.5em;
+            margin: 24px 0 0;
+            padding: 0;
+            background: none;
+            border: 0;
+            box-shadow: none;
+            transform: none;
+            color: inherit;
+            font-size: clamp(1.5rem, 6.6vw, 2.9rem);
+            text-transform: none;
+        }
+        /* the chapter becomes a rubber stamp */
+        .scene--ending .scene__chapter.tape-label {
+            order: 3;
+            position: static;
+            max-width: 100%;
+            margin-top: 22px;
+            padding: 5px 16px;
+            background: none;
+            color: #ffa13e;
+            border: 3px double #ffa13e;
+            border-radius: 6px;
+            clip-path: none;
+            box-shadow: none;
+            font-size: 0.95rem;
+            letter-spacing: 0.22em;
+            transform: rotate(-5deg);
+        }
+        .ending__art { position: absolute; pointer-events: none; }
+        .ending__art--dove { width: 92px; left: 22px; top: 54px; transform: rotate(-10deg); }
+        .ending__art--sun  { width: 112px; right: 16px; top: 22px; transform: rotate(8deg); opacity: 0.95; }
+        .scene--ending .scene__text { text-align: center; max-width: 34em; margin: 0 auto; }
+        .scene--ending .scene__text p:first-child::first-letter { float: none; margin: 0; font: inherit; color: inherit; }
+        .scene--ending .choices { margin-top: 28px; }
+
+        .found {
+            margin: 30px auto 0;
+            padding: 16px 18px 18px;
+            max-width: 560px;
+            background: #eef9ea;
+            border: 2px dashed rgba(38, 34, 28, 0.55);
+            border-radius: 10px;
+            text-align: center;
+        }
+        .found__count { font-family: var(--font-display); font-weight: 900; font-size: 1.2rem; line-height: 1.2; }
+        .found__new { display: inline-block; margin-left: 8px; padding: 2px 10px; background: #ffa13e; color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; font-family: var(--font-body); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; vertical-align: 0.2em; transform: rotate(-3deg); }
+        .found__list { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px !important; }
+        .found__item {
+            display: inline-flex; align-items: center; gap: 6px;
+            min-height: 34px;
+            padding: 3px 12px 3px 8px;
+            background: var(--page);
+            border: 2px solid var(--ink);
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        .found__item--here { background: #ffe5c3; box-shadow: 2px 2px 0 var(--ink); }
+        .found__item--blank { padding: 3px 14px; background: transparent; border-style: dashed; border-color: rgba(38, 34, 28, 0.55); color: var(--ink-soft); }
+
+        /* ---------- desk clutter on wide screens ---------- */
+        .desk { display: none; }
+        @media (min-width: 1120px) {
+            .desk { display: block; position: absolute; pointer-events: none; }
+            .desk--dove { width: 120px; left: calc(50% - 560px); top: 380px; transform: rotate(-9deg); }
+            .desk--heart { width: 96px; left: calc(50% + 440px); top: 300px; transform: rotate(10deg); }
+            .desk--meditate { width: 104px; left: calc(50% + 448px); top: 560px; transform: rotate(-6deg); }
+            .desk--hands { width: 96px; left: calc(50% - 548px); top: 610px; transform: rotate(8deg); }
+        }
+        .game { position: relative; }
+
+        /* ---------- small screens ---------- */
+        @media (max-width: 640px) {
+            .game { padding: 0 12px 48px; }
+            .mast { margin-bottom: 22px; }
+            .mast__sub { font-size: 1.6rem; }
+            .mast__found { margin-top: 2px; }
+            .mast__dice, .mast__sun { display: none; }
+            .mast__found { font-size: 0.74rem; }
+            .page { padding: 24px 18px 14px 20px; background: var(--page); box-shadow: 5px 6px 0 var(--ink); }
+            .page::before { left: 20px; width: 78px; height: 24px; top: -12px; }
+            .page::after { right: 20px; width: 78px; height: 24px; top: -12px; }
+            .scene__head { margin-bottom: 20px; }
+            .snap { height: 86px; }
+            .snap__mark { right: 84px; top: 8px; width: 96px; }
+            .snap__icon { right: 12px; top: -12px; font-size: 3.5rem; }
+            .scene__chapter.tape-label { left: 10px; top: -11px; max-width: calc(100% - 92px); font-size: 0.72rem; padding: 5px 14px; letter-spacing: 0.13em; }
+            .scene__title { margin: -22px 0 0 10px; padding: 6px 14px 7px; box-shadow: 3px 3px 0 var(--ink); }
+            .scene__text { font-size: 1.125rem; line-height: 1.58; }
+            .choices__label { margin: 24px 0 12px; font-size: 1.7rem; }
+            .choices { gap: 12px; }
+            .choice { gap: 11px; padding: 10px 12px 10px 10px; font-size: 1rem; line-height: 1.38; box-shadow: 3px 3px 0 var(--ink); }
+            .choice__key { width: 30px; height: 34px; font-size: 1.02rem; }
+            .choice:not(.choice--final) { grid-template-columns: auto 1fr; }
+            .choice__go { display: none; }
+            .choice--final { padding: 13px 28px; }
+            .foot { margin-top: 24px; }
+            .scene--ending .scene__head { margin: -24px -18px 24px -20px; padding: 34px 14px 28px; }
+            .scene--ending .snap { width: 108px; height: 108px; }
+            .scene--ending .snap__icon { font-size: 3.5rem; }
+            .ending__kicker { font-size: 1.8rem; }
+            .ending__art--dove { width: 58px; left: 8px; top: 62px; }
+            .ending__art--sun { width: 58px; right: 8px; top: 12px; }
+            .found { padding: 14px 10px 16px; }
+        }
+        @media (max-width: 360px) {
+            .game { padding: 0 8px 40px; }
+            .page { padding: 22px 13px 12px 14px; }
+            .scene__text { font-size: 1.0625rem; }
+            .choice { font-size: 0.97rem; }
+            .scene--ending .scene__head { margin: -22px -13px 22px -14px; }
+            .foot { font-size: 0.82rem; }
         }
 
-        /* Mobile Optimization */
-        @media (max-width: 600px) {
-            .content-area { padding: 20px; }
-            #scene-display { height: 220px; }
-            #scene-icon { font-size: 4rem; }
-            #location-title { font-size: 1.5rem; }
-            #story-text { font-size: 1.1rem; }
-            button { padding: 15px; font-size: 0.95rem; }
+        @media (prefers-reduced-motion: reduce) {
+            .scene.is-turning { animation: none; }
+            .game * { transition: none !important; }
         }
     </style>
 </head>
-<body class="has-site-bar">
+<body class="paper has-site-bar">
     <!-- Shared bar: the way back to the main site -->
     <nav class="site-bar" aria-label="Site">
-        <a href="../index.html"><span class="site-bar__arrow" aria-hidden="true">&larr;</span> RYGUY RYANAMI</a>
+        <a href="../index.html#interactive"><span class="site-bar__arrow" aria-hidden="true">&larr;</span> RYGUY RYANAMI</a>
     </nav>
 
+    <main class="game" id="game">
+        <img class="desk desk--dove sticker" src="../assets/images/stickers/dove.webp" alt="" aria-hidden="true">
+        <img class="desk desk--heart sticker" src="../assets/images/stickers/heart.webp" alt="" aria-hidden="true">
+        <img class="desk desk--meditate sticker" src="../assets/images/stickers/meditate.webp" alt="" aria-hidden="true">
+        <img class="desk desk--hands sticker" src="../assets/images/stickers/hands.webp" alt="" aria-hidden="true">
 
-    <div id="game-container">
-        <div id="scene-display">
-            <div id="chapter-marker">Prologue</div>
-            <div id="scene-icon">🌊</div>
-            <h2 id="location-title">Long Beach</h2>
+        <header class="mast">
+            <img class="mast__dice sticker" src="../assets/images/stickers/dice.webp" alt="" aria-hidden="true" width="64" height="64">
+            <img class="mast__sun sticker" src="../assets/images/stickers/sun.webp" alt="" aria-hidden="true" width="96" height="70">
+            <h1 class="mast__title">
+                <span class="sr-only">The Path of Peace: The Long Beach Saga</span>
+                <span class="mast__cut cutout" data-cutout aria-hidden="true">The Path of Peace</span>
+                <span class="mast__sub" aria-hidden="true">The Long Beach Saga</span>
+            </h1>
+            <p class="mast__found" id="endings-count"></p>
+        </header>
+
+        <div class="page" id="game-container" data-path="none">
+            <section class="scene" id="scene" aria-labelledby="location-title">
+                <header class="scene__head">
+                    <p class="ending__kicker" id="ending-kicker" hidden>Journey Complete</p>
+                    <img class="ending__art ending__art--dove sticker" id="ending-dove" src="../assets/images/stickers/dove.webp" alt="" aria-hidden="true" hidden>
+                    <img class="ending__art ending__art--sun sticker" id="ending-sun" src="../assets/images/stickers/sun.webp" alt="" aria-hidden="true" hidden>
+                    <div class="snap" aria-hidden="true">
+                        <div class="snap__ink" id="scene-display"></div>
+                        <svg class="snap__mark" viewBox="0 0 150 60" fill="none" stroke="#fffdf7" stroke-width="2.2" stroke-linecap="round" focusable="false">
+                            <circle cx="30" cy="30" r="26"/><circle cx="30" cy="30" r="18" stroke-dasharray="2 5"/>
+                            <path d="M22 30l5 5 10-11"/>
+                            <path d="M62 14q11-8 22 0t22 0 22 0 20 0M62 26q11-8 22 0t22 0 22 0 20 0M62 38q11-8 22 0t22 0 22 0 20 0M62 50q11-8 22 0t22 0 22 0 20 0"/>
+                        </svg>
+                        <span class="snap__icon" id="scene-icon">🌊</span>
+                    </div>
+                    <p class="scene__chapter tape-label" id="chapter-marker">Prologue</p>
+                    <h2 class="scene__title" id="location-title" tabindex="-1">Long Beach</h2>
+                </header>
+
+                <div class="scene__text" id="story-text"><p>Opening the journal&hellip;</p></div>
+
+                <div class="found" id="endings-found" hidden>
+                    <p class="found__count" id="endings-found-count"></p>
+                    <ul class="found__list" id="endings-found-list"></ul>
+                </div>
+
+                <h3 class="choices__label" id="choices-label">What do you do?</h3>
+                <div class="choices" id="option-buttons"></div>
+            </section>
+
+            <footer class="foot" id="foot">
+                <p class="foot__status" id="status-bar"></p>
+                <div class="foot__actions">
+                    <button type="button" class="linkbtn" id="restart-btn" hidden>Start over</button>
+                    <div class="foot__actions" id="restart-confirm" role="group" aria-labelledby="restart-ask" hidden>
+                        <span class="foot__ask" id="restart-ask">Start over from the beginning?</span>
+                        <button type="button" class="linkbtn linkbtn--strong" id="restart-yes">Yes, start over</button>
+                        <button type="button" class="linkbtn" id="restart-no">Keep reading</button>
+                    </div>
+                </div>
+            </footer>
         </div>
 
-        <div class="content-area">
-            <div id="story-text">Initializing simulation...</div>
-            <div id="option-buttons" class="btn-grid"></div>
-            <div id="status-bar">System Ready</div>
-        </div>
-    </div>
+        <p class="sr-only" id="sr-live" role="status" aria-live="polite"></p>
+        <noscript><p style="max-width:760px;margin:24px auto 0;text-align:center;font-weight:700">This story needs JavaScript to turn its pages.</p></noscript>
+    </main>
 
+    <script src="../assets/js/site.js"></script>
     <script>
-        // --- THE NARRATIVE ENGINE ---
-        // Over 1000 lines of narrative logic and state management.
-        
+        // --- THE STORY ---
+        // Every scene is one entry: its text, its postcard colour and icon,
+        // and the choices that lead to other scenes by id. Scenes marked
+        // `ending: true` are the final pages (nothing left but starting again).
+
         const textNodes = [
             // =========================================================================
             // SCENE 1: THE ARRIVAL (The central hub)
@@ -290,7 +604,7 @@
             },
             {
                 id: 160,
-                text: "The owner, an older woman with kind eyes and deep laugh lines, places a steaming bowl of *Kuy Teav* in front of you. You don't share a language, but when you taste the rich broth and look up in delight, she laughs warmly and pats your shoulder.<br><br>In that fleeting moment, the barriers of culture dissolve. You realize you aren't just an observer in this city; you are part of its fabric.",
+                text: "The owner, an older woman with kind eyes and deep laugh lines, places a steaming bowl of <em>Kuy Teav</em> in front of you. You don't share a language, but when you taste the rich broth and look up in delight, she laughs warmly and pats your shoulder.<br><br>In that fleeting moment, the barriers of culture dissolve. You realize you aren't just an observer in this city; you are part of its fabric.",
                 bg: "linear-gradient(to top, #96fbc4 0%, #f9f586 100%)",
                 icon: "🤝",
                 location: "Noodle Stall",
@@ -309,6 +623,7 @@
                 options: [
                     { text: "Grumble about the parking prices and the noise. It used to be quieter here.", nextText: 181, style: "path-cons" },
                     { text: "Critique the morality of keeping marine life in tanks for entertainment.", nextText: 201, style: "path-lib" },
+                    { text: "Slip away from the crowd and follow the harbor toward the cranes.", nextText: 220 },
                     { text: "Watch a seal glide through the water and let yourself feel simple joy.", nextText: 4 }
                 ]
             },
@@ -825,6 +1140,7 @@
                 location: "Mayor's Office",
                 chapter: "Heavy Crown",
                 options: [
+                    { text: "Take a private meeting with a developer who says he can help.", nextText: 60, style: "path-power" },
                     { text: "Cave to the pressure and make dirty deals.", nextText: 65 },
                     { text: "Stand firm on your principles, even if it means losing.", nextText: 4 }
                 ]
@@ -869,6 +1185,7 @@
             },
             {
                 id: 82,
+                ending: true,
                 text: "You mixed up the names. They all found out. You are standing on the street corner, blocked by everyone you know. You are free, but empty.",
                 bg: "linear-gradient(to bottom, #200, #cbb)",
                 icon: "🚪",
@@ -882,6 +1199,7 @@
             // =========================================================================
             {
                 id: 100, 
+                ending: true,
                 text: "You help the tourist. It takes twenty minutes of charades and laughter, but you get them to the right bus stop. They shake your hand vigorously.<br><br>Walking away, you look at the sunset. You have no fame, no power, and just enough money for dinner. But you feel a profound sense of belonging. You aren't fighting the world anymore; you are living in it.<br><br><strong>You have found peace.</strong>", 
                 bg: "linear-gradient(to top, #30cfd0 0%, #330867 100%)", 
                 icon: "🕊️", 
@@ -891,6 +1209,7 @@
             },
             {
                 id: 101, 
+                ending: true,
                 text: "You walked past. You kept your walls up. You protected your energy, but you starved your soul. Long Beach is a city of millions, but you managed to be the only person here.", 
                 bg: "linear-gradient(to bottom, #444, #000)", 
                 icon: "🧱", 
@@ -900,6 +1219,7 @@
             },
             {
                 id: 102, 
+                ending: true,
                 text: "The darkness took you. Whether it was the water or the lifestyle, you ceased to be. You became a warning story told by others.", 
                 bg: "linear-gradient(to bottom, #000, #2c3)", 
                 icon: "⚰️", 
@@ -909,6 +1229,7 @@
             },
             {
                 id: 103, 
+                ending: true,
                 text: "You are famous. You are rich. You are miserable. You check your phone every three seconds for validation that never feels like enough. You are a ghost in a designer outfit.", 
                 bg: "linear-gradient(to bottom, #444, #000)", 
                 icon: "📱", 
@@ -918,6 +1239,7 @@
             },
             {
                 id: 104, 
+                ending: true,
                 text: "You run this city, but you are a puppet. You serve the donors, the mobs, the shadows. You have power, but no freedom.", 
                 bg: "linear-gradient(to bottom, #444, #000)", 
                 icon: "👑", 
@@ -927,6 +1249,7 @@
             },
             {
                 id: 105, 
+                ending: true,
                 text: "The steel bars slam shut. The sound echoes. You have ten years to think about that one decision.", 
                 bg: "linear-gradient(to bottom, #2c3, #bdc)", 
                 icon: "⛓️", 
@@ -936,6 +1259,7 @@
             },
             {
                 id: 106, 
+                ending: true,
                 text: "You live in a non-extradition country. You are safe, but you can never go home. You watch the ocean and wonder what happened to your friends.", 
                 bg: "linear-gradient(to bottom, #004, #1CB)", 
                 icon: "✈️", 
@@ -945,6 +1269,7 @@
             },
             {
                 id: 107, 
+                ending: true,
                 text: "You sit in your living room, angry at the TV, angry at the world. You were right about everything, but you are unhappy. Was it worth it?", 
                 bg: "linear-gradient(to bottom, #333, #111)", 
                 icon: "😡", 
@@ -954,6 +1279,7 @@
             },
             {
                 id: 108, 
+                ending: true,
                 text: "You are paralyzed by the complexity of the world. You demand purity in a messy universe, so you end up doing nothing. You are a critic of life, not a participant.", 
                 bg: "linear-gradient(to bottom, #222, #444)", 
                 icon: "😶", 
@@ -972,104 +1298,338 @@
             }
         ];
 
-        // --- CORE ENGINE LOGIC ---
+        // --- THE ENGINE ---
+        (function () {
+            'use strict';
 
-        const textElement = document.getElementById('story-text');
-        const optionButtonsElement = document.getElementById('option-buttons');
-        const sceneDisplay = document.getElementById('scene-display');
-        const sceneIcon = document.getElementById('scene-icon');
-        const locationTitle = document.getElementById('location-title');
-        const chapterMarker = document.getElementById('chapter-marker');
-        const statusBar = document.getElementById('status-bar');
+            var SAVE_KEY = 'pathOfPeaceSagaComplete';      // id of the scene the reader is on
+            var FOUND_KEY = 'pathOfPeaceSagaEndings';      // JSON array of ending ids already reached
+            var START_ID = 1;
 
-        function startGame() {
-            // Retrieve save state
-            const savedNodeId = localStorage.getItem('pathOfPeaceSagaComplete');
-            if (savedNodeId && savedNodeId != 1 && savedNodeId < 100) {
-                showContinueScreen(parseInt(savedNodeId));
-            } else {
-                showTextNode(1);
+            var byId = {};
+            textNodes.forEach(function (n) { byId[n.id] = n; });
+            var endings = textNodes.filter(function (n) { return n.ending === true; });
+
+            // Which thread of the story each scene belongs to (follows the
+            // sections of the data above). Only used for the tape colour.
+            var pathOf = {};
+            (function (map) {
+                Object.keys(map).forEach(function (p) { map[p].forEach(function (id) { pathOf[id] = p; }); });
+            })({
+                peace:   [1, 2, 160, 3, 4, 5, 100, 149],
+                cons:    [180, 181, 182, 183, 184, 185, 186, 107],
+                lib:     [200, 201, 202, 203, 204, 205, 108],
+                port:    [220, 221, 222, 223],
+                drug:    [140, 141, 142, 143, 144, 145, 146, 147, 148, 105, 102],
+                money:   [20, 21, 22, 30, 26, 27, 28, 106],
+                fame:    [40, 41, 45, 103],
+                power:   [60, 61, 64, 65, 104],
+                romance: [80, 81, 82]
+            });
+            var styleToPath = {
+                'path-money': 'money', 'path-fame': 'fame', 'path-power': 'power', 'path-romance': 'romance',
+                'path-drug': 'drug', 'path-cons': 'cons', 'path-lib': 'lib'
+            };
+
+            // ---- storage that never throws (private mode, blocked cookies…) ----
+            var memory = {};
+            var storageOK = (function () {
+                try {
+                    var k = '__pop_test__';
+                    window.localStorage.setItem(k, '1');
+                    window.localStorage.removeItem(k);
+                    return true;
+                } catch (e) { return false; }
+            })();
+            var store = {
+                get: function (k) {
+                    if (storageOK) { try { return window.localStorage.getItem(k); } catch (e) {} }
+                    return Object.prototype.hasOwnProperty.call(memory, k) ? memory[k] : null;
+                },
+                set: function (k, v) {
+                    memory[k] = String(v);
+                    if (storageOK) { try { window.localStorage.setItem(k, String(v)); return true; } catch (e) {} }
+                    return false;
+                },
+                remove: function (k) {
+                    delete memory[k];
+                    if (storageOK) { try { window.localStorage.removeItem(k); } catch (e) {} }
+                }
+            };
+
+            function readSave() {
+                var raw = store.get(SAVE_KEY);
+                if (raw === null) return null;
+                var id = /^\d+$/.test(String(raw).trim()) ? parseInt(raw, 10) : NaN;
+                var node = byId[id];
+                if (!node || node.ending) { store.remove(SAVE_KEY); return null; }   // unknown or stale: forget it
+                return id;
             }
-        }
-
-        function showContinueScreen(savedId) {
-            textElement.innerHTML = "Welcome back to Long Beach. A previous session was detected. Would you like to resume your journey where you left off?";
-            sceneDisplay.style.background = "linear-gradient(to right, #4facfe 0%, #00f2fe 100%)";
-            sceneIcon.innerText = "💾";
-            locationTitle.innerText = "System Menu";
-            chapterMarker.innerText = "Load Game";
-            
-            while (optionButtonsElement.firstChild) {
-                optionButtonsElement.removeChild(optionButtonsElement.firstChild);
+            function readFound() {
+                var list = [];
+                try { list = JSON.parse(store.get(FOUND_KEY) || '[]'); } catch (e) { list = []; }
+                if (!Array.isArray(list)) list = [];
+                return endings.map(function (n) { return n.id; }).filter(function (id) { return list.indexOf(id) !== -1; });
             }
 
-            // Continue Button
-            const contBtn = document.createElement('button');
-            contBtn.innerText = "Resume Journey";
-            contBtn.classList.add('path-money'); 
-            contBtn.addEventListener('click', () => showTextNode(savedId));
-            optionButtonsElement.appendChild(contBtn);
+            // ---- elements ----
+            var $ = function (id) { return document.getElementById(id); };
+            var page = $('game-container'), scene = $('scene');
+            var textElement = $('story-text'), optionButtonsElement = $('option-buttons');
+            var sceneDisplay = $('scene-display'), sceneIcon = $('scene-icon');
+            var locationTitle = $('location-title'), chapterMarker = $('chapter-marker');
+            var statusBar = $('status-bar'), live = $('sr-live');
+            var choicesLabel = $('choices-label');
+            var endingKicker = $('ending-kicker'), endingDove = $('ending-dove'), endingSun = $('ending-sun');
+            var foundBox = $('endings-found'), foundCount = $('endings-found-count'), foundList = $('endings-found-list');
+            var mastFound = $('endings-count');
+            var restartBtn = $('restart-btn'), restartConfirm = $('restart-confirm'), foot = $('foot');
+            var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+            var busy = false;
 
-            // New Game Button
-            const newBtn = document.createElement('button');
-            newBtn.innerText = "Start New Life";
-            newBtn.classList.add('restart');
-            newBtn.addEventListener('click', () => showTextNode(1));
-            optionButtonsElement.appendChild(newBtn);
-        }
+            function el(tag, cls, text) {
+                var e = document.createElement(tag);
+                if (cls) e.className = cls;
+                if (text != null) e.textContent = text;
+                return e;
+            }
+            function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
 
-        function showTextNode(textNodeIndex) {
-            const textNode = textNodes.find(node => node.id === textNodeIndex);
-            
-            if (!textNode) {
-                console.error("Critical Error: Node " + textNodeIndex + " not found.");
-                textElement.innerText = "Error: Narrative path broken. (Node " + textNodeIndex + " missing). Please restart.";
-                return;
+            // The story marks paragraph breaks with <br><br>; set them as real
+            // paragraphs (the words are untouched).
+            function setProse(html) {
+                textElement.innerHTML = String(html).split(/\s*<br\s*\/?>\s*<br\s*\/?>\s*/i)
+                    .map(function (part) { return '<p>' + part + '</p>'; }).join('');
             }
 
-            // Update DOM Elements
-            textElement.innerHTML = textNode.text;
-            sceneDisplay.style.background = textNode.bg;
-            sceneIcon.innerText = textNode.icon;
-            locationTitle.innerText = textNode.location || "Long Beach";
-            chapterMarker.innerText = textNode.chapter || "Journey";
-
-            // Trigger Animation
-            textElement.classList.remove('fade-in');
-            void textElement.offsetWidth; // Force Reflow
-            textElement.classList.add('fade-in');
-
-            // Clear Old Buttons
-            while (optionButtonsElement.firstChild) {
-                optionButtonsElement.removeChild(optionButtonsElement.firstChild);
+            // same markup as assets/js/site.js builds for [data-cutout]
+            function setCutout(target, text) {
+                clear(target);
+                target.classList.add('cutout');
+                target.setAttribute('aria-label', text);
+                text.trim().split(/\s+/).forEach(function (word) {
+                    var w = el('span', 'cutout__word');
+                    w.setAttribute('aria-hidden', 'true');
+                    Array.from(word).forEach(function (ch) { w.appendChild(el('span', 'cutout__l', ch)); });
+                    target.appendChild(w);
+                });
+            }
+            function setPlainTitle(text) {
+                locationTitle.classList.remove('cutout');
+                locationTitle.removeAttribute('aria-label');
+                locationTitle.textContent = text;
             }
 
-            // Generate New Buttons
-            textNode.options.forEach(option => {
-                const button = document.createElement('button');
-                button.innerText = option.text;
-                if (option.style) button.classList.add(option.style);
-                button.addEventListener('click', () => selectOption(option));
-                optionButtonsElement.appendChild(button);
+            function foundText(n) { return n + ' of ' + endings.length + ' endings found'; }
+            function renderMastCount() { mastFound.textContent = foundText(readFound().length); }
+
+            function renderFound(currentId, isNew) {
+                var found = readFound();
+                clear(foundCount);
+                foundCount.appendChild(document.createTextNode(foundText(found.length)));
+                if (isNew) foundCount.appendChild(el('span', 'found__new', 'New'));
+                clear(foundList);
+                endings.forEach(function (n) {
+                    var li;
+                    if (found.indexOf(n.id) !== -1) {
+                        li = el('li', 'found__item' + (n.id === currentId ? ' found__item--here' : ''));
+                        var ic = el('span', null, n.icon);
+                        ic.setAttribute('aria-hidden', 'true');
+                        li.appendChild(ic);
+                        li.appendChild(el('span', null, n.location));
+                    } else {
+                        li = el('li', 'found__item found__item--blank');
+                        var q = el('span', null, '?');
+                        q.setAttribute('aria-hidden', 'true');
+                        li.appendChild(q);
+                        li.appendChild(el('span', 'sr-only', 'Not found yet'));
+                    }
+                    foundList.appendChild(li);
+                });
+                foundBox.hidden = false;
+            }
+
+            function hideRestartConfirm() { restartConfirm.hidden = true; }
+
+            // Bring the top of the new page under the site bar and hand focus
+            // to its heading, so nobody is left at the bottom of the old page.
+            function settle() {
+                var bar = document.querySelector('.site-bar');
+                var offset = (bar ? bar.getBoundingClientRect().bottom : 0) + 22;
+                var top = page.getBoundingClientRect().top;
+                if (top < offset - 1 || top > window.innerHeight * 0.5) {
+                    var y = Math.max(0, Math.round(window.pageYOffset + top - offset));
+                    // a jump, not a glide: the page has already turned
+                    try { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); }
+                    catch (e) { window.scrollTo(0, y); }
+                }
+                try { locationTitle.focus({ preventScroll: true }); } catch (e) { locationTitle.focus(); }
+            }
+
+            function turnPage() {
+                scene.classList.remove('is-turning');
+                if (reduceMotion.matches) return;
+                void scene.offsetWidth;
+                scene.classList.add('is-turning');
+            }
+
+            function addChoice(label, opts) {
+                var b = el('button', 'choice' + (opts.final ? ' choice--final' : '') + (opts.cls ? ' ' + opts.cls : ''));
+                b.type = 'button';
+                if (!opts.final) {
+                    var key = el('span', 'choice__key', String.fromCharCode(65 + optionButtonsElement.children.length));
+                    key.setAttribute('aria-hidden', 'true');
+                    b.appendChild(key);
+                }
+                b.appendChild(el('span', 'choice__text', label));
+                if (!opts.final) {
+                    var go = el('span', 'choice__go', '→');
+                    go.setAttribute('aria-hidden', 'true');
+                    b.appendChild(go);
+                }
+                b.addEventListener('click', function () {
+                    if (busy) return;
+                    if (opts.path && !reduceMotion.matches) {
+                        // show the colour of the path just taken, then turn the page
+                        busy = true;
+                        b.setAttribute('data-path', opts.path);
+                        b.classList.add('is-chosen');
+                        optionButtonsElement.classList.add('is-locked');
+                        window.setTimeout(function () { busy = false; opts.go(); }, 170);
+                    } else {
+                        opts.go();
+                    }
+                });
+                optionButtonsElement.appendChild(b);
+                return b;
+            }
+
+            function resetChrome() {
+                clear(optionButtonsElement);
+                optionButtonsElement.classList.remove('is-locked');
+                hideRestartConfirm();
+                foundBox.hidden = true;
+                foot.hidden = false;
+                endingKicker.hidden = true;
+                endingDove.hidden = true;
+                endingSun.hidden = true;
+                scene.classList.remove('scene--ending');
+                scene.removeAttribute('data-path');
+                live.textContent = '';
+            }
+
+            function showContinueScreen(savedId) {
+                var saved = byId[savedId];
+                resetChrome();
+                page.setAttribute('data-path', 'none');
+                clear(textElement);
+                var welcome = el('p');
+                welcome.appendChild(document.createTextNode('Welcome back to Long Beach. Your bookmark is at '));
+                welcome.appendChild(el('strong', null, saved.location || 'Long Beach'));
+                welcome.appendChild(document.createTextNode('. Would you like to resume your journey where you left off?'));
+                textElement.appendChild(welcome);
+                sceneDisplay.style.background = 'linear-gradient(to right, #4facfe 0%, #00f2fe 100%)';
+                sceneIcon.textContent = '🔖';
+                setPlainTitle('Welcome Back');
+                chapterMarker.textContent = 'Bookmark';
+                choicesLabel.hidden = true;
+                restartBtn.hidden = true;
+                statusBar.textContent = '';
+                foot.hidden = true;
+
+                addChoice('Resume Journey', { final: true, cls: 'choice--resume', go: function () { showTextNode(savedId, true); } });
+                addChoice('Start New Life', { final: true, go: function () { store.remove(SAVE_KEY); showTextNode(START_ID, true); } });
+            }
+
+            function showTextNode(id, moved) {
+                var node = byId[id];
+                if (!node) {            // cannot happen with the data above, but never strand the reader
+                    store.remove(SAVE_KEY);
+                    if (id !== START_ID) showTextNode(START_ID, moved);
+                    return;
+                }
+                var isEnding = node.ending === true;
+                var path = pathOf[id] || 'none';
+
+                resetChrome();
+                page.setAttribute('data-path', path);
+                setProse(node.text);
+                sceneDisplay.style.background = node.bg;
+                sceneIcon.textContent = node.icon;
+                chapterMarker.textContent = node.chapter || 'Journey';
+
+                if (isEnding) {
+                    scene.classList.add('scene--ending');
+                    scene.setAttribute('data-path', path);
+                    setCutout(locationTitle, node.location || 'Long Beach');
+                    endingKicker.hidden = false;
+                    if (path === 'peace') { endingDove.hidden = false; endingSun.hidden = false; }
+                } else {
+                    setPlainTitle(node.location || 'Long Beach');
+                }
+
+                // "restart"-styled choices are the author's Game Over / Try Again buttons
+                var allFinal = node.options.every(function (o) { return o.style === 'restart'; });
+                choicesLabel.hidden = allFinal;
+                node.options.forEach(function (option) {
+                    var final = option.style === 'restart';
+                    addChoice(option.text, {
+                        final: final,
+                        path: final ? null : (styleToPath[option.style] || 'peace'),
+                        go: function () { showTextNode(option.nextText, true); }
+                    });
+                });
+
+                if (isEnding) {
+                    // a true final page: forget the bookmark, remember the ending
+                    store.remove(SAVE_KEY);
+                    var found = readFound();
+                    var isNew = found.indexOf(id) === -1;
+                    if (isNew) { found.push(id); store.set(FOUND_KEY, JSON.stringify(found)); }
+                    renderFound(id, isNew);
+                    renderMastCount();
+                    statusBar.textContent = '';
+                    restartBtn.hidden = true;
+                    foot.hidden = true;
+                    live.textContent = (isNew ? 'New ending found. ' : '') + foundText(readFound().length) + '.';
+                } else {
+                    var saved = store.set(SAVE_KEY, id);
+                    statusBar.textContent = saved ? 'Your place is saved on this device.' : 'Your place can’t be saved in this browser.';
+                    restartBtn.hidden = (id === START_ID);
+                }
+
+                turnPage();
+                if (moved) settle();
+            }
+
+            // ---- start over (with a confirm step) ----
+            restartBtn.addEventListener('click', function () {
+                restartBtn.hidden = true;
+                restartConfirm.hidden = false;
+                $('restart-no').focus();
+            });
+            $('restart-no').addEventListener('click', function () {
+                restartConfirm.hidden = true;
+                restartBtn.hidden = false;
+                restartBtn.focus();
+            });
+            $('restart-yes').addEventListener('click', function () {
+                store.remove(SAVE_KEY);
+                showTextNode(START_ID, true);
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && !restartConfirm.hidden) $('restart-no').click();
             });
 
-            // Save Progress (unless it's an Ending node >= 100)
-            if (textNodeIndex < 100 || textNodeIndex >= 140) {
-                 localStorage.setItem('pathOfPeaceSagaComplete', textNodeIndex);
-                 statusBar.innerText = "Auto-saved: " + new Date().toLocaleTimeString();
-            } else {
-                localStorage.removeItem('pathOfPeaceSagaComplete');
-                statusBar.innerText = "Journey Complete";
+            function startGame() {
+                renderMastCount();
+                var savedId = readSave();
+                if (savedId !== null && savedId !== START_ID) showContinueScreen(savedId);
+                else showTextNode(START_ID, false);
             }
-        }
 
-        function selectOption(option) {
-            showTextNode(option.nextText);
-        }
-
-        // Initialize Game
-        startGame();
-
+            startGame();
+        })();
     </script>
 </body>
 </html>
