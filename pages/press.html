@@ -3,29 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Electronic Press Kit</title>
+    <title>Electronic Press Kit | RyGuy Ryanami</title>
+    <meta name="description" content="Based out of his home studio in Long Beach, California, Ryguy Ryanami is the moniker of multi-instrumentalist and producer Ryan Burke.">
+    <link rel="canonical" href="https://www.ryguyryanami.com/pages/press.html">
+    <meta property="og:title" content="Electronic Press Kit | RyGuy Ryanami">
+    <meta property="og:description" content="Based out of his home studio in Long Beach, California, Ryguy Ryanami is the moniker of multi-instrumentalist and producer Ryan Burke.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.ryguyryanami.com/pages/press.html">
+    <meta property="og:image" content="https://www.ryguyryanami.com/assets/images/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#ff914d">
-    <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="180x180" href="../assets/images/favicon.png">
+    <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cookie&family=Figtree:ital,wght@0,400..800;1,400..800&family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cookie&family=Figtree:ital,wght@0,400..800;1,400..800&family=Fraunces:opsz,wght@9..144,500..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/site.css">
 </head>
 <body class="paper">
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
         <div class="wrap site-header__in">
             <a href="../index.html" class="site-header__brand cutout" data-cutout>RYGUY RYANAMI</a>
             <nav class="site-nav">
                 <a href="../index.html#album">ALBUM</a>
-                <a href="../index.html#ep">EP</a>
-                <a href="../index.html#live">LIVE</a>
-                <a href="../index.html#social">STREAM</a>
+                <a href="../index.html#video">VIDEO</a>
                 <a href="../index.html#interactive" class="site-nav__pill">INTERACTIVE</a>
+                <a href="../index.html#ep">EP</a>
+                <a href="../index.html#social">STREAM</a>
+                <a href="../index.html#live">LIVE</a>
+                <a href="../index.html#contact">CONTACT</a>
+                <a href="press.html" aria-current="page">PRESS</a>
             </nav>
         </div>
     </header>
 
-    <main class="wrap wrap--narrow">
+    <main id="main" class="wrap wrap--narrow press-main">
         <div class="press-head">
             <h1 class="title">Electronic Press Kit</h1>
             <p class="cutout" data-cutout>Ryguy Ryanami</p>
@@ -55,14 +71,14 @@
             <p>High-resolution images for press use:</p>
             <div class="media-grid">
                 <div class="media-item">
-                    <div class="taped"><img src="../assets/images/album-art.jpg" alt="Everything is gonna be alright! album art" loading="lazy"></div>
+                    <div class="taped"><img src="../assets/images/album-art.jpg" alt="Everything is gonna be alright! album art" width="1200" height="1200" loading="lazy"></div>
                     <h3>Album Art</h3>
-                    <a class="chip" href="../assets/images/ALBUM%20ART%20-%20EVERYTHING%20IS%20GONNA%20BE%20ALRIGHT.png" download>Download (High-Res)</a>
+                    <a class="chip" href="../assets/images/everything-is-gonna-be-alright-album-art.png" download="ryguy-ryanami-everything-is-gonna-be-alright-album-art.png">Download (High-Res)</a>
                 </div>
                 <div class="media-item">
-                    <div class="taped taped--right"><img src="../assets/images/dipiazza_event_030626.jpg" alt="March 6th, 2026 show flyer" loading="lazy"></div>
+                    <div class="taped taped--right"><img src="../assets/images/dipiazza_event_030626.jpg" alt="March 6th, 2026 show flyer" width="900" height="1125" loading="lazy"></div>
                     <h3>Event Photo</h3>
-                    <a class="chip" href="../assets/images/dipiazza_event_030626.png" download>Download (High-Res)</a>
+                    <a class="chip" href="../assets/images/dipiazza_event_030626.png" download="ryguy-ryanami-show-flyer-2026-03-06.png">Download (High-Res)</a>
                 </div>
                 <!-- Add press photos here: copy a .media-item block above and
                      point it at the new image (e.g. a headshot or live shot). -->
@@ -116,11 +132,13 @@
                 </div>
             </div>
         </section>
-
-        <footer class="press-foot">
-            <p>&copy; <span id="current-year"></span> RyGuy Ryanami. All rights reserved.</p>
-        </footer>
     </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <p>&copy; <span id="current-year">2026</span> RyGuy Ryanami. All rights reserved.</p>
+        </div>
+    </footer>
 
     <script src="../assets/js/site.js"></script>
     <script>document.getElementById('current-year').textContent = new Date().getFullYear();</script>
