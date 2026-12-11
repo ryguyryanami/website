@@ -9,7 +9,7 @@
     <link rel="icon" type="image/png" href="../assets/images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cookie&family=Figtree:ital,wght@0,400..800;1,400..800&family=Fraunces:wght@500..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cookie&family=Figtree:ital,wght@0,400..800;1,400..800&family=Fraunces:opsz,wght@9..144,500..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/site.css">
     <style>
         /* ==================================================================
@@ -34,8 +34,8 @@
         .game [hidden] { display: none !important; }
 
         /* path colours, drawn from the album cover. They are only ever shown
-           AFTER a choice is made (on the pressed button and on the next
-           page's tape), never before. */
+           AFTER a choice is made (the pressed button takes the colour of
+           the page it leads to, which then wears it on its tape). */
         [data-path="peace"]   { --tone: #8fb35a; --tone-ink: #26221c; }
         [data-path="cons"]    { --tone: #7b3e17; --tone-ink: #ffe5c3; }
         [data-path="lib"]     { --tone: #4f6f6c; --tone-ink: #fffdf7; }
@@ -471,7 +471,7 @@
             .choice__key { width: 30px; height: 34px; font-size: 1.02rem; }
             .choice:not(.choice--final) { grid-template-columns: auto 1fr; }
             .choice__go { display: none; }
-            .choice--final { padding: 13px 28px; }
+            .choice--final { padding: 13px 28px; box-shadow: 4px 4px 0 #ff751f; }
             .foot { margin-top: 22px; }
             .scene--ending .scene__head { margin: -22px -18px 22px -20px; padding: 34px 14px 28px; }
             .scene--ending .snap { width: 108px; height: 108px; }
@@ -1335,10 +1335,6 @@
                 power:   [60, 61, 64, 65, 104],
                 romance: [80, 81, 82]
             });
-            var styleToPath = {
-                'path-money': 'money', 'path-fame': 'fame', 'path-power': 'power', 'path-romance': 'romance',
-                'path-drug': 'drug', 'path-cons': 'cons', 'path-lib': 'lib'
-            };
 
             // ---- storage that never throws (private mode, blocked cookies…) ----
             var memory = {};
@@ -1584,7 +1580,7 @@
                     var final = option.style === 'restart';
                     addChoice(option.text, {
                         final: final,
-                        path: final ? null : (styleToPath[option.style] || 'peace'),
+                        path: final ? null : (pathOf[option.nextText] || 'none'),   // the colour of where it leads
                         go: function () { showTextNode(option.nextText, true); }
                     });
                 });
