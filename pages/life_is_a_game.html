@@ -494,6 +494,175 @@
             .scene.is-turning { animation: none; }
             .game * { transition: none !important; }
         }
+
+        /* ==================================================================
+           The four meters, locked choices, dealt cards
+           ================================================================== */
+        .stats {
+            position: sticky;
+            top: 56px;                  /* just under the fixed site bar */
+            z-index: 60;
+            max-width: 760px;
+            margin: 0 auto 34px;
+        }
+        .stats__row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 8px 6px !important;
+            background: var(--page);
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+        .stat {
+            position: relative;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            grid-template-areas: "icon name" "icon pips";
+            align-items: center;
+            column-gap: 10px;
+            row-gap: 3px;
+            padding: 2px 12px;
+            min-width: 0;
+        }
+        .stat + .stat { border-left: 2px dashed rgba(38, 34, 28, 0.25); }
+        .stat__icon { grid-area: icon; width: 42px; height: 42px; display: block; }
+        .stat__icon img, .stat__icon svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+        .stat__icon svg { filter: drop-shadow(0 2px 0 rgba(38, 34, 28, 0.18)); overflow: visible; }
+        .stat__name { grid-area: name; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.1; color: var(--ink); white-space: nowrap; }
+        .stat__pips { grid-area: pips; display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; max-width: 124px; }
+        .stat__pips i { height: 10px; border: 1.5px solid var(--ink); border-radius: 2px; background: transparent; }
+        .stat__pips i.on { background: #8fb35a; }
+        .stat[data-stat="conn"] .stat__pips i.on { background: #f08ea0; }
+        .stat[data-stat="wallet"] .stat__pips i.on { background: #ffa13e; }
+        .stat[data-stat="past"] .stat__pips i.on { background: #7b3e17; }
+        .stat__pips i.is-new { animation: pip 0.5s ease-out; }
+        @keyframes pip { 0% { transform: scale(1.9); } 100% { transform: none; } }
+
+        /* "+2" / "−1" after a choice */
+        .stat__pop {
+            position: absolute;
+            left: 50%; top: calc(100% + 1px);
+            margin-left: -18px;
+            min-width: 36px;
+            padding: 3px 7px;
+            border: 2px solid var(--ink);
+            border-radius: 999px;
+            background: #33503f;
+            color: #fffdf7;
+            font-weight: 800;
+            font-size: 0.86rem;
+            line-height: 1;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+            box-shadow: 2px 2px 0 var(--ink);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .stat__pop.is-bad { background: #7b3e17; }
+        .stat.is-popping .stat__pop { opacity: 1; animation: pop 1.9s ease both; }
+        .stat.is-popping .stat__icon { animation: bump 0.55s ease; }
+        .stat.is-wanted .stat__icon { animation: bump 0.55s ease; }
+        .stat.is-wanted { background: rgba(255, 161, 62, 0.35); border-radius: 8px; }
+        @keyframes pop {
+            0% { opacity: 0; transform: translateY(8px) scale(0.5) rotate(-8deg); }
+            12% { opacity: 1; transform: translateY(0) scale(1.18) rotate(4deg); }
+            22%, 82% { opacity: 1; transform: none; }
+            100% { opacity: 0; transform: translateY(-8px); }
+        }
+        @keyframes bump { 0%, 100% { transform: none; } 35% { transform: scale(1.35) rotate(-10deg); } 70% { transform: scale(0.94) rotate(4deg); } }
+
+        /* a slip of paper: the one-line collapse notice */
+        .notice {
+            display: inline-block;
+            margin: 0 0 16px !important;
+            padding: 6px 14px;
+            background: #ffa13e;
+            color: var(--ink);
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            font-weight: 800;
+            font-size: 0.92rem;
+            line-height: 1.3;
+            transform: rotate(-1deg);
+        }
+
+        /* ---------- locked choices ---------- */
+        .choice__body { display: block; min-width: 0; }
+        .choice__text { display: block; }
+        .choice__req {
+            display: block;
+            margin-top: 5px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            line-height: 1.25;
+            color: #7b3e17;
+        }
+        .choice.choice--locked {
+            background: #efeadd;
+            color: #5b564c;
+            border: 2.5px dashed #5b564c;
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .choice--locked .choice__key, .choice--locked:nth-child(even) .choice__key {
+            background: transparent; color: #5b564c; border: 2px dashed #5b564c; box-shadow: none; transform: none;
+        }
+        .choice--locked .choice__key svg { width: 16px; height: 16px; display: block; }
+        .choice--locked .choice__go { visibility: hidden; }
+        @media (hover: hover) {
+            .choice.choice--locked:hover { background: #efeadd; transform: none; box-shadow: none; }
+        }
+        .choice.choice--locked:focus-visible { background: #efeadd; }
+        .choice.choice--locked:active { transform: none; box-shadow: none; }
+        .choice--locked.is-nudged { animation: nudge 0.36s ease; }
+        @keyframes nudge { 0%, 100% { transform: none; } 20% { transform: translateX(-6px); } 45% { transform: translateX(5px); } 70% { transform: translateX(-3px); } }
+
+        /* ---------- choices dealt like cards from a hand ---------- */
+        .choices.is-waiting .choice { opacity: 0; pointer-events: none; }
+        .choices.is-dealing .choice {
+            animation: deal 0.46s cubic-bezier(0.2, 0.85, 0.3, 1.25) both;
+            animation-delay: calc(var(--i, 0) * 75ms);
+            transform-origin: 50% 120%;
+        }
+        @keyframes deal {
+            from { opacity: 0; transform: translate(calc(var(--side, 1) * 26px), 70px) rotate(calc(var(--side, 1) * 9deg)) scale(0.9); }
+            60% { opacity: 1; }
+        }
+
+        @media (max-width: 640px) {
+            /* during play the masthead folds to one line */
+            .game.is-playing .mast { margin-bottom: 8px; }
+            .game.is-playing .mast__sub { display: none; }
+            .game.is-playing .mast__cut { font-size: 0.78rem; }
+            .mast { margin-bottom: 12px; }
+            .stats { top: 52px; margin: 0 -4px 24px; }
+            .stats__row { padding: 5px 2px 4px !important; border-width: 2px; border-radius: 10px; box-shadow: 3px 3px 0 var(--ink); }
+            .stat { grid-template-columns: auto auto; grid-template-areas: "icon pips" "name name"; justify-content: center; column-gap: 5px; row-gap: 2px; padding: 0 2px; }
+            .stat__icon { width: 26px; height: 26px; }
+            .stat__name { font-size: 0.6rem; letter-spacing: 0.05em; text-align: center; }
+            .stat__pips { grid-template-columns: repeat(5, 7px); gap: 2px; max-width: none; }
+            .stat__pips i { height: 7px; border-width: 1.25px; }
+            .stat__pop { top: calc(100% - 1px); margin-left: -17px; min-width: 34px; font-size: 0.84rem; padding: 4px 6px; }
+            .choice__req { font-size: 0.76rem; }
+            .notice { font-size: 0.86rem; margin-bottom: 12px !important; }
+        }
+        @media (max-width: 360px) {
+            .stats { margin: 0 -2px 22px; }
+            .stat { column-gap: 3px; }
+            .stat__icon { width: 22px; height: 22px; }
+            .stat__pips { grid-template-columns: repeat(5, 6px); }
+            .stat__pips i { height: 6px; }
+            .stat__name { font-size: 0.56rem; letter-spacing: 0.03em; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .stat.is-popping .stat__pop, .stat.is-popping .stat__icon, .stat.is-wanted .stat__icon,
+            .stat__pips i.is-new, .choice--locked.is-nudged, .choices.is-dealing .choice { animation: none; }
+            .choices.is-waiting .choice { opacity: 1; pointer-events: auto; }
+        }
     </style>
 </head>
 <body class="paper has-site-bar">
@@ -519,6 +688,58 @@
             <p class="mast__found" id="endings-count"></p>
         </header>
 
+        <section class="stats" id="stats" aria-label="Stats">
+            <ul class="stats__row">
+                <li class="stat" data-stat="peace">
+                    <span class="stat__icon" aria-hidden="true"><img class="sticker" src="../assets/images/stickers/meditate.webp" alt="" width="42" height="42"></span>
+                    <span class="stat__name">Peace</span>
+                    <span class="stat__pips" aria-hidden="true"></span>
+                    <span class="stat__value sr-only"></span>
+                    <span class="stat__pop" aria-hidden="true"></span>
+                </li>
+                <li class="stat" data-stat="conn">
+                    <span class="stat__icon" aria-hidden="true"><img class="sticker" src="../assets/images/stickers/heart.webp" alt="" width="42" height="42"></span>
+                    <span class="stat__name">Connection</span>
+                    <span class="stat__pips" aria-hidden="true"></span>
+                    <span class="stat__value sr-only"></span>
+                    <span class="stat__pop" aria-hidden="true"></span>
+                </li>
+                <li class="stat" data-stat="wallet">
+                    <span class="stat__icon" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" focusable="false">
+                            <g stroke="#fffdf7" stroke-width="7" stroke-linejoin="round" fill="#fffdf7"><path d="M13 9l19-4 3 11z"/><rect x="5" y="14" width="36" height="27" rx="5"/><rect x="29" y="22" width="15" height="11" rx="4"/></g>
+                            <path d="M13 12l19-7 3 11z" fill="#8fb35a" stroke="#26221c" stroke-width="2.2" stroke-linejoin="round"/>
+                            <rect x="5" y="14" width="36" height="27" rx="5" fill="#a8440a" stroke="#26221c" stroke-width="2.4"/>
+                            <path d="M8 19h30" stroke="#ffe5c3" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round"/>
+                            <rect x="29" y="22" width="15" height="11" rx="4" fill="#ffa13e" stroke="#26221c" stroke-width="2.4"/>
+                            <circle cx="35" cy="27.5" r="2" fill="#26221c"/>
+                        </svg>
+                    </span>
+                    <span class="stat__name">Wallet</span>
+                    <span class="stat__pips" aria-hidden="true"></span>
+                    <span class="stat__value sr-only"></span>
+                    <span class="stat__pop" aria-hidden="true"></span>
+                </li>
+                <li class="stat" data-stat="past">
+                    <span class="stat__icon" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" focusable="false">
+                            <g stroke="#fffdf7" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="#fffdf7"><rect x="3" y="18" width="42" height="23" rx="10"/><path d="M15 19c0-14 18-14 18 0" fill="none"/></g>
+                            <path d="M15 19c0-14 18-14 18 0" fill="none" stroke="#26221c" stroke-width="3.2" stroke-linecap="round"/>
+                            <rect x="3" y="18" width="42" height="23" rx="10" fill="#7c9a97" stroke="#26221c" stroke-width="2.4"/>
+                            <path d="M12 18.5v22M36 18.5v22" stroke="#26221c" stroke-width="2.2"/>
+                            <path d="M12 24h24" stroke="#26221c" stroke-width="1.6" stroke-dasharray="2.5 2.5"/>
+                            <rect x="17" y="27" width="16" height="9" rx="1" fill="#ffe5c3" stroke="#26221c" stroke-width="1.8" transform="rotate(-6 25 31)"/>
+                            <path d="M20 30.5h9M20 33.5h6" stroke="#7b3e17" stroke-width="1.5" stroke-linecap="round" transform="rotate(-6 25 31)"/>
+                        </svg>
+                    </span>
+                    <span class="stat__name">The Past</span>
+                    <span class="stat__pips" aria-hidden="true"></span>
+                    <span class="stat__value sr-only"></span>
+                    <span class="stat__pop" aria-hidden="true"></span>
+                </li>
+            </ul>
+        </section>
+
         <div class="page" id="game-container" data-path="none">
             <section class="scene" id="scene" aria-labelledby="location-title">
                 <header class="scene__head">
@@ -538,6 +759,7 @@
                     <h2 class="scene__title" id="location-title" tabindex="-1">Long Beach</h2>
                 </header>
 
+                <p class="notice" id="notice" hidden>Peace hit zero. You collapse.</p>
                 <div class="scene__text" id="story-text"><p>Opening the journal&hellip;</p></div>
 
                 <div class="found" id="endings-found" hidden>
@@ -586,12 +808,12 @@
                 location: "Transit Mall",
                 chapter: "Arrival",
                 options: [
-                    { text: "Check your stock portfolio. If you can't control your past, you can at least control your net worth.", nextText: 20, style: "path-money" },
+                    { text: "Check your stock portfolio. If you can't control your past, you can at least control your net worth.", nextText: 20, style: "path-money", fx: { wallet: 1, peace: -1, past: 1 } },
                     { text: "Doomscroll the news. The world is changing too fast, and you need to know who is to blame.", nextText: 180, style: "path-cons" },
                     { text: "Check social media. You need to express your outrage about the state of the world immediately.", nextText: 200, style: "path-lib" },
                     { text: "Look for a contact. You need something chemical to take the edge off this anxiety.", nextText: 140, style: "path-drug" },
                     { text: "Livestream your arrival. If you don't document it, did it even happen?", nextText: 40, style: "path-fame" }, 
-                    { text: "Drop the heavy bag in the nearest trash can. You are here to breathe.", nextText: 2 } 
+                    { text: "Drop the heavy bag in the nearest trash can. You are here to breathe.", nextText: 2, fx: { peace: 1, past: -4 } } 
                 ]
             },
 
@@ -606,9 +828,9 @@
                 location: "Cambodia Town",
                 chapter: "The Stranger",
                 options: [
-                    { text: "Feel a wave of social anxiety and retreat to more familiar territory.", nextText: 3 },
-                    { text: "Sit at a plastic table, point to a bowl of soup you don't recognize, and smile at the owner.", nextText: 160 },
-                    { text: "Look at the real estate potential. This neighborhood is ripe for redevelopment.", nextText: 20, style: "path-money" }
+                    { text: "Feel a wave of social anxiety and retreat to more familiar territory.", nextText: 3, fx: { peace: 1, conn: -1 } },
+                    { text: "Sit at a plastic table, point to a bowl of soup you don't recognize, and smile at the owner.", nextText: 160, fx: { conn: 2, peace: -1, past: -1 } },
+                    { text: "Look at the real estate potential. This neighborhood is ripe for redevelopment.", nextText: 20, style: "path-money", fx: { wallet: 1, conn: -1 } }
                 ]
             },
             {
@@ -619,7 +841,7 @@
                 location: "Noodle Stall",
                 chapter: "Connection",
                 options: [
-                    { text: "Thank her (Akun) and continue your walk, feeling deeply nourished.", nextText: 3 }
+                    { text: "Thank her (Akun) and continue your walk, feeling deeply nourished.", nextText: 3, fx: { conn: 1, peace: 1 } }
                 ]
             },
             {
@@ -632,8 +854,8 @@
                 options: [
                     { text: "Grumble about the parking prices and the noise. It used to be quieter here.", nextText: 181, style: "path-cons" },
                     { text: "Critique the morality of keeping marine life in tanks for entertainment.", nextText: 201, style: "path-lib" },
-                    { text: "Slip away from the crowd and follow the harbor toward the cranes.", nextText: 220 },
-                    { text: "Watch a seal glide through the water and let yourself feel simple joy.", nextText: 4 }
+                    { text: "Slip away from the crowd and follow the harbor toward the cranes.", nextText: 220, fx: { peace: 1 } },
+                    { text: "Watch a seal glide through the water and let yourself feel simple joy.", nextText: 4, lock: { stat: "peace", min: 5 } }
                 ]
             },
             {
@@ -644,8 +866,8 @@
                 location: "Westside Park",
                 chapter: "Generosity",
                 options: [
-                    { text: "Politely refuse. You can't trust food from strangers, and it's probably not organic.", nextText: 101 }, 
-                    { text: "Accept the plate with both hands, sit on the grass, and listen to their stories.", nextText: 5 }
+                    { text: "Politely refuse. You can't trust food from strangers, and it's probably not organic.", nextText: 101, fx: { conn: -2 } }, 
+                    { text: "Accept the plate with both hands, sit on the grass, and listen to their stories.", nextText: 5, fx: { conn: 1, peace: 1, past: -1 }, lock: { stat: "conn", min: 4 } }
                 ]
             },
             {
@@ -656,8 +878,8 @@
                 location: "Belmont Pier",
                 chapter: "The Test",
                 options: [
-                    { text: "Walk past. Not your problem. You're on a journey of self-discovery.", nextText: 101 },
-                    { text: "Stop, smile, and use gestures to help them find their way.", nextText: 100 } // WIN
+                    { text: "Walk past. Not your problem. You're on a journey of self-discovery.", nextText: 101, fx: { conn: -2 } },
+                    { text: "Stop, smile, and use gestures to help them find their way.", nextText: 100, fx: { conn: 2, peace: 2 }, lock: { stat: "past", max: 3 } } // WIN
                 ]
             },
 
@@ -674,7 +896,7 @@
                 options: [
                     { text: "Loudly complain to the barista that a black coffee shouldn't cost five dollars.", nextText: 181, style: "path-cons" },
                     { text: "Head to a community meeting about 'Recalling the City Council'.", nextText: 182, style: "path-cons" },
-                    { text: "Realize that your anger is exhausting you and put the phone away.", nextText: 3 }
+                    { text: "Realize that your anger is exhausting you and put the phone away.", nextText: 3, fx: { peace: 1, past: -2 } }
                 ]
             },
             {
@@ -685,8 +907,8 @@
                 location: "Naples Bar",
                 chapter: "Resentment",
                 options: [
-                    { text: "Find a group at the bar and rant about how the city is going to hell.", nextText: 183, style: "path-cons" },
-                    { text: "Pick a fight with a college student who looks 'too woke'.", nextText: 184, style: "path-cons" }
+                    { text: "Find a group at the bar and rant about how the city is going to hell.", nextText: 183, style: "path-cons", fx: { conn: 1, peace: -1, past: 1 } },
+                    { text: "Pick a fight with a college student who looks 'too woke'.", nextText: 184, style: "path-cons", fx: { peace: -2, conn: -1, past: 1 } }
                 ]
             },
             {
@@ -721,8 +943,8 @@
                 location: "Home Office",
                 chapter: "The Manifesto",
                 options: [
-                    { text: "Keep writing. They need to know!", nextText: 107 },
-                    { text: "Delete the draft and go outside.", nextText: 5 }
+                    { text: "Keep writing. They need to know!", nextText: 107, fx: { peace: -1, conn: -1, past: 1 } },
+                    { text: "Delete the draft and go outside.", nextText: 5, fx: { peace: 1, past: -2 } }
                 ]
             },
             {
@@ -733,8 +955,8 @@
                 location: "Echo Chamber",
                 chapter: "Nostalgia",
                 options: [
-                    { text: "Cut off contact with your family members who disagree with you.", nextText: 186, style: "path-cons" },
-                    { text: "Look in the mirror in the bathroom and wonder why you are so unhappy.", nextText: 4 }
+                    { text: "Cut off contact with your family members who disagree with you.", nextText: 186, style: "path-cons", fx: { conn: -3, peace: -1, past: 1 } },
+                    { text: "Look in the mirror in the bathroom and wonder why you are so unhappy.", nextText: 4, fx: { past: -1 } }
                 ]
             },
             {
@@ -745,8 +967,8 @@
                 location: "Living Room",
                 chapter: "The Fortress",
                 options: [
-                    { text: "Blame society for isolating you.", nextText: 107 }, // Cons Failure
-                    { text: "Turn off the TV, go outside, and touch the grass.", nextText: 5 }
+                    { text: "Blame society for isolating you.", nextText: 107, fx: { peace: -1, past: 1 } }, // Cons Failure
+                    { text: "Turn off the TV, go outside, and touch the grass.", nextText: 5, fx: { peace: 2, past: -2 } }
                 ]
             },
 
@@ -763,7 +985,7 @@
                 options: [
                     { text: "Lecture the barista on the ethics of their bean sourcing.", nextText: 201, style: "path-lib" },
                     { text: "Post a long thread about how the traffic noise is triggering your trauma.", nextText: 202, style: "path-lib" },
-                    { text: "Quietly volunteer at the local animal shelter without telling anyone.", nextText: 4 } 
+                    { text: "Quietly volunteer at the local animal shelter without telling anyone.", nextText: 4, fx: { conn: 2, peace: 1, past: -1 } } 
                 ]
             },
             {
@@ -774,8 +996,8 @@
                 location: "Coffee Shop",
                 chapter: "Superiority",
                 options: [
-                    { text: "Block your best friend online because they didn't retweet your thread.", nextText: 203, style: "path-lib" },
-                    { text: "Head to the university to join a protest, regardless of what it's about.", nextText: 204, style: "path-lib" }
+                    { text: "Block your best friend online because they didn't retweet your thread.", nextText: 203, style: "path-lib", fx: { conn: -2, peace: -1, past: 1 } },
+                    { text: "Head to the university to join a protest, regardless of what it's about.", nextText: 204, style: "path-lib", fx: { peace: -1, past: 1 } }
                 ]
             },
             {
@@ -787,7 +1009,7 @@
                 chapter: "The Protest",
                 options: [
                     { text: "Scream at a student who is just trying to get to class.", nextText: 205, style: "path-lib" },
-                    { text: "Realize you don't know what you are yelling about.", nextText: 222 }
+                    { text: "Realize you don't know what you are yelling about.", nextText: 222, fx: { peace: 1, past: -3 } }
                 ]
             },
             {
@@ -798,7 +1020,7 @@
                 location: "The Feed",
                 chapter: "Performance",
                 options: [
-                    { text: "Start a crowdfunding campaign for your 'emotional labor'.", nextText: 26, style: "path-money" },
+                    { text: "Start a crowdfunding campaign for your 'emotional labor'.", nextText: 26, style: "path-money", fx: { wallet: 3, peace: -1, past: 1 } },
                     { text: "Publicly attack a rival activist to prove you are more pure than they are.", nextText: 205, style: "path-lib" }
                 ]
             },
@@ -811,7 +1033,7 @@
                 chapter: "Puritanism",
                 options: [
                     { text: "Double down. Everyone else is the problem.", nextText: 205, style: "path-lib" },
-                    { text: "Call your friend and apologize.", nextText: 5 }
+                    { text: "Call your friend and apologize.", nextText: 5, fx: { conn: 2, peace: 1, past: -3 } }
                 ]
             },
             {
@@ -822,8 +1044,8 @@
                 location: "Mental Prison",
                 chapter: "Paralysis",
                 options: [
-                    { text: "Decide that the world is too broken to participate in.", nextText: 108 }, // Lib Failure
-                    { text: "Go to the park and share a taco with a stranger.", nextText: 4 }
+                    { text: "Decide that the world is too broken to participate in.", nextText: 108, fx: { peace: -1, conn: -1 } }, // Lib Failure
+                    { text: "Go to the park and share a taco with a stranger.", nextText: 4, fx: { conn: 2, peace: 1, past: -1 } }
                 ]
             },
 
@@ -838,9 +1060,9 @@
                 location: "Terminal Island",
                 chapter: "The Machine",
                 options: [
-                    { text: "Marvel at the sheer scale of global trade.", nextText: 221 },
-                    { text: "Notice a gap in security. You could smuggle something through here.", nextText: 145, style: "path-drug" },
-                    { text: "Try to talk to the workers about unionizing.", nextText: 222, style: "path-lib" }
+                    { text: "Marvel at the sheer scale of global trade.", nextText: 221, fx: { wallet: 1, peace: -1 } },
+                    { text: "Notice a gap in security. You could smuggle something through here.", nextText: 145, style: "path-drug", fx: { peace: -2, past: 2 } },
+                    { text: "Try to talk to the workers about unionizing.", nextText: 222, style: "path-lib", fx: { peace: -1 } }
                 ]
             },
             {
@@ -851,7 +1073,7 @@
                 location: "The Docks",
                 chapter: "Ambition",
                 options: [
-                    { text: "Leverage your connections to become a logistics tycoon.", nextText: 21, style: "path-money" },
+                    { text: "Leverage your connections to become a logistics tycoon.", nextText: 21, style: "path-money", fx: { wallet: 4, peace: -1, conn: -1 }, lock: { stat: "conn", min: 4 } },
                     { text: "Realize you are just a cog and walk to the water's edge.", nextText: 223 }
                 ]
             },
@@ -863,7 +1085,7 @@
                 location: "Union Hall",
                 chapter: "Reality Check",
                 options: [
-                    { text: "Shut up, listen, and learn about their actual lives.", nextText: 4 },
+                    { text: "Shut up, listen, and learn about their actual lives.", nextText: 4, fx: { conn: 3, peace: 1, past: -2 } },
                     { text: "Go home and write a blog post about how they have 'false consciousness'.", nextText: 201, style: "path-lib" }
                 ]
             },
@@ -875,8 +1097,8 @@
                 location: "Pier J",
                 chapter: "Humility",
                 options: [
-                    { text: "Accept your smallness in the universe.", nextText: 5 },
-                    { text: "Let the darkness call to you.", nextText: 102 }
+                    { text: "Accept your smallness in the universe.", nextText: 5, fx: { peace: 2, past: -2 } },
+                    { text: "Let the darkness call to you.", nextText: 102, fx: { peace: -3 } }
                 ]
             },
 
@@ -891,8 +1113,8 @@
                 location: "Dark Alley",
                 chapter: "The Precipice",
                 options: [
-                    { text: "Buy it. You need the energy to compete.", nextText: 141, style: "path-drug" },
-                    { text: "Realize this is a cliché you don't want to live and walk away.", nextText: 2 }
+                    { text: "Buy it. You need the energy to compete.", nextText: 141, style: "path-drug", fx: { peace: 1, wallet: -1, past: 1 } },
+                    { text: "Realize this is a cliché you don't want to live and walk away.", nextText: 2, fx: { peace: 1, past: -3 } }
                 ]
             },
             {
@@ -903,7 +1125,7 @@
                 location: "Nightclub",
                 chapter: "Ascension",
                 options: [
-                    { text: "Order bottle service. Keep the party going forever!", nextText: 142, style: "path-drug" },
+                    { text: "Order bottle service. Keep the party going forever!", nextText: 142, style: "path-drug", fx: { wallet: -3, peace: -2, past: 1 } },
                     { text: "Use your manic confidence to hit on everyone in sight.", nextText: 80, style: "path-romance" }
                 ]
             },
@@ -916,7 +1138,7 @@
                 chapter: "The Crash",
                 options: [
                     { text: "Call the dealer. You just need a little more to normalize.", nextText: 143, style: "path-drug" },
-                    { text: "Go home, lock the door, and try to sleep for two days.", nextText: 144 }
+                    { text: "Go home, lock the door, and try to sleep for two days.", nextText: 144, fx: { peace: 1, conn: -1 } }
                 ]
             },
             {
@@ -927,8 +1149,8 @@
                 location: "Bedroom",
                 chapter: "The Void",
                 options: [
-                    { text: "Go back to the dealer. You can't handle this feeling.", nextText: 143, style: "path-drug" },
-                    { text: "Take a shower, drink water, and try to restart.", nextText: 2 }
+                    { text: "Go back to the dealer. You can't handle this feeling.", nextText: 143, style: "path-drug", fx: { wallet: -2, past: 1 } },
+                    { text: "Take a shower, drink water, and try to restart.", nextText: 2, fx: { peace: 1, past: -3 } }
                 ]
             },
             {
@@ -939,8 +1161,8 @@
                 location: "Empty Apartment",
                 chapter: "Spiral",
                 options: [
-                    { text: "Sell your furniture and electronics for cash.", nextText: 145, style: "path-drug" },
-                    { text: "Admit defeat and call a helpline.", nextText: 146 }
+                    { text: "Sell your furniture and electronics for cash.", nextText: 145, style: "path-drug", fx: { wallet: 1, past: 2 } },
+                    { text: "Admit defeat and call a helpline.", nextText: 146, fx: { peace: 1, conn: 1, past: -1 } }
                 ]
             },
             {
@@ -951,8 +1173,8 @@
                 location: "The Underworld",
                 chapter: "Trapped",
                 options: [
-                    { text: "Do the run. You have no choice.", nextText: 147 },
-                    { text: "Steal the package and run.", nextText: 148 }
+                    { text: "Do the run. You have no choice.", nextText: 147, fx: { past: 1 } },
+                    { text: "Steal the package and run.", nextText: 148, fx: { wallet: 2, peace: -1, past: 1 } }
                 ]
             },
             {
@@ -962,7 +1184,7 @@
                 icon: "🏥",
                 location: "Recovery Center",
                 chapter: "Healing",
-                options: [{ text: "Commit to the program.", nextText: 149 }]
+                options: [{ text: "Commit to the program.", nextText: 149, fx: { peace: 2, past: -2 } }]
             },
             {
                 id: 147,
@@ -994,9 +1216,9 @@
                 location: "Financial District",
                 chapter: "Opportunity",
                 options: [
-                    { text: "Invest your life savings in 'SandCoin'.", nextText: 21, style: "path-money" },
-                    { text: "Ignore the hype and open a brick-and-mortar coffee shop.", nextText: 30, style: "path-money" },
-                    { text: "Realize he is a fraud and scam him before he scams you.", nextText: 27, style: "path-money" }
+                    { text: "Invest your life savings in 'SandCoin'.", nextText: 21, style: "path-money", fx: { wallet: 4, peace: -1 } },
+                    { text: "Ignore the hype and open a brick-and-mortar coffee shop.", nextText: 30, style: "path-money", fx: { wallet: -1, peace: 1, conn: 1 } },
+                    { text: "Realize he is a fraud and scam him before he scams you.", nextText: 27, style: "path-money", fx: { wallet: 1, peace: -2, past: 1 } }
                 ]
             },
             {
@@ -1007,8 +1229,8 @@
                 location: "Naples Island",
                 chapter: "The Peak",
                 options: [
-                    { text: "Throw massive parties to fill the silence in the house.", nextText: 140, style: "path-drug" },
-                    { text: "Buy a bigger boat to impress the neighbors you hate.", nextText: 22, style: "path-money" }
+                    { text: "Throw massive parties to fill the silence in the house.", nextText: 140, style: "path-drug", fx: { wallet: -2, conn: 1, peace: -1, past: 1 } },
+                    { text: "Buy a bigger boat to impress the neighbors you hate.", nextText: 22, style: "path-money", fx: { wallet: -2, conn: -1, peace: -1 }, lock: { stat: "wallet", min: 8 } }
                 ]
             },
             {
@@ -1019,8 +1241,8 @@
                 location: "The Marina",
                 chapter: "Vacuum",
                 options: [
-                    { text: "Hire 'companionship' for the evening.", nextText: 80, style: "path-romance" },
-                    { text: "Realize you are bored and donate it all.", nextText: 4 }
+                    { text: "Hire 'companionship' for the evening.", nextText: 80, style: "path-romance", fx: { wallet: -2, peace: -1 } },
+                    { text: "Realize you are bored and donate it all.", nextText: 4, fx: { wallet: -6, conn: 2, peace: 2, past: -3 } }
                 ]
             },
             {
@@ -1031,8 +1253,8 @@
                 location: "Coffee Shop",
                 chapter: "Work",
                 options: [
-                    { text: "Expand. Franchise. Crush the competition.", nextText: 21, style: "path-money" },
-                    { text: "Stay small and focus on community.", nextText: 4 }
+                    { text: "Expand. Franchise. Crush the competition.", nextText: 21, style: "path-money", fx: { wallet: 3, peace: -2, conn: -1 }, lock: { stat: "wallet", min: 7 } },
+                    { text: "Stay small and focus on community.", nextText: 4, fx: { conn: 2, peace: 1, past: -1 } }
                 ]
             },
             {
@@ -1043,8 +1265,8 @@
                 location: "Online Bank",
                 chapter: "Sellout",
                 options: [
-                    { text: "Spend it on luxury goods.", nextText: 21, style: "path-money" },
-                    { text: "Give it to someone who actually needs it.", nextText: 5 }
+                    { text: "Spend it on luxury goods.", nextText: 21, style: "path-money", fx: { wallet: -2, peace: -1 } },
+                    { text: "Give it to someone who actually needs it.", nextText: 5, fx: { wallet: -3, conn: 1, peace: 1, past: -2 } }
                 ]
             },
             {
@@ -1055,8 +1277,8 @@
                 location: "Back Office",
                 chapter: "Laundering",
                 options: [
-                    { text: "Buy a cash-only car wash business.", nextText: 28 },
-                    { text: "Flee the country before he finds you.", nextText: 106 }
+                    { text: "Buy a cash-only car wash business.", nextText: 28, fx: { wallet: 1, peace: -1, past: 1 } },
+                    { text: "Flee the country before he finds you.", nextText: 106, fx: { conn: -3, past: 1 }, lock: { stat: "wallet", min: 7 } }
                 ]
             },
             {
@@ -1067,8 +1289,8 @@
                 location: "Car Wash",
                 chapter: "The Grind",
                 options: [
-                    { text: "Accept your fate as a criminal businessman.", nextText: 22 },
-                    { text: "Confess to the police.", nextText: 105 }
+                    { text: "Accept your fate as a criminal businessman.", nextText: 22, fx: { wallet: 2, peace: -1, past: 1 } },
+                    { text: "Confess to the police.", nextText: 105, fx: { wallet: -3, peace: 1, past: -2 } }
                 ]
             },
 
@@ -1085,7 +1307,7 @@
                 options: [
                     { text: "Prank a random pedestrian aggressively.", nextText: 41, style: "path-fame" },
                     { text: "Pivot to selling cheap merchandise to your fans.", nextText: 20, style: "path-money" },
-                    { text: "Read a mean comment and feel your heart sink.", nextText: 2 }
+                    { text: "Read a mean comment and feel your heart sink.", nextText: 2, fx: { peace: -1, past: -3 } }
                 ]
             },
             {
@@ -1096,7 +1318,7 @@
                 location: "Studio Set",
                 chapter: "The Contract",
                 options: [
-                    { text: "Betray your best friend on camera for ratings.", nextText: 45, style: "path-fame" },
+                    { text: "Betray your best friend on camera for ratings.", nextText: 45, style: "path-fame", fx: { wallet: 1, conn: -3, peace: -2 } },
                     { text: "Start using stimulants to keep your energy up for filming.", nextText: 140, style: "path-drug" }
                 ]
             },
@@ -1108,8 +1330,8 @@
                 location: "Public",
                 chapter: "Infamy",
                 options: [
-                    { text: "Lean into the hate. Become a monster.", nextText: 103 },
-                    { text: "Delete your accounts and disappear.", nextText: 149 }
+                    { text: "Lean into the hate. Become a monster.", nextText: 103, fx: { peace: -2, conn: -2 } },
+                    { text: "Delete your accounts and disappear.", nextText: 149, fx: { peace: 2, conn: -1, past: -1 } }
                 ]
             },
 
@@ -1124,9 +1346,9 @@
                 location: "City Hall",
                 chapter: "The Deal",
                 options: [
-                    { text: "Take the envelope. It's how the game is played.", nextText: 61, style: "path-power" },
-                    { text: "Call the press and expose him.", nextText: 40, style: "path-fame" },
-                    { text: "Decline and run an honest campaign.", nextText: 64, style: "path-power" }
+                    { text: "Take the envelope. It's how the game is played.", nextText: 61, style: "path-power", fx: { wallet: 3, peace: -1, past: 1 } },
+                    { text: "Call the press and expose him.", nextText: 40, style: "path-fame", fx: { conn: 1 } },
+                    { text: "Decline and run an honest campaign.", nextText: 64, style: "path-power", fx: { peace: 2, wallet: -1 } }
                 ]
             },
             {
@@ -1137,8 +1359,8 @@
                 location: "The Docks",
                 chapter: "Corruption",
                 options: [
-                    { text: "Work with the Cartel. The money is too good.", nextText: 145, style: "path-drug" },
-                    { text: "Refuse. It's too dangerous.", nextText: 65 }
+                    { text: "Work with the Cartel. The money is too good.", nextText: 145, style: "path-drug", fx: { wallet: 3, peace: -1, past: 2 } },
+                    { text: "Refuse. It's too dangerous.", nextText: 65, fx: { peace: -1, conn: -1 } }
                 ]
             },
             {
@@ -1150,8 +1372,8 @@
                 chapter: "Heavy Crown",
                 options: [
                     { text: "Take a private meeting with a developer who says he can help.", nextText: 60, style: "path-power" },
-                    { text: "Cave to the pressure and make dirty deals.", nextText: 65 },
-                    { text: "Stand firm on your principles, even if it means losing.", nextText: 4 }
+                    { text: "Cave to the pressure and make dirty deals.", nextText: 65, fx: { wallet: 1, peace: -2, past: 1 } },
+                    { text: "Stand firm on your principles, even if it means losing.", nextText: 4, fx: { peace: 1, wallet: -1, past: -1 }, lock: { stat: "peace", min: 4 } }
                 ]
             },
             {
@@ -1175,9 +1397,9 @@
                 location: "2nd Street",
                 chapter: "Desire",
                 options: [
-                    { text: "Try to date all three at once.", nextText: 81, style: "path-romance" },
-                    { text: "Pick the rich CEO.", nextText: 21, style: "path-money" },
-                    { text: "Realize you need to love yourself first.", nextText: 3 }
+                    { text: "Try to date all three at once.", nextText: 81, style: "path-romance", fx: { conn: 2, peace: -2 } },
+                    { text: "Pick the rich CEO.", nextText: 21, style: "path-money", fx: { wallet: 3, peace: -1 } },
+                    { text: "Realize you need to love yourself first.", nextText: 3, fx: { peace: 2, past: -1 } }
                 ]
             },
             {
@@ -1188,8 +1410,8 @@
                 location: "Bedrooms",
                 chapter: "Deception",
                 options: [
-                    { text: "Keep lying. The thrill is the point.", nextText: 82, style: "path-romance" },
-                    { text: "Confess everything and face the consequences.", nextText: 5 }
+                    { text: "Keep lying. The thrill is the point.", nextText: 82, style: "path-romance", fx: { conn: -4, peace: -1 } },
+                    { text: "Confess everything and face the consequences.", nextText: 5, fx: { peace: 1, conn: -1, past: -2 } }
                 ]
             },
             {
@@ -1303,9 +1525,65 @@
                 icon: "☕", 
                 location: "New Dawn", 
                 chapter: "Sobriety", 
-                options: [{ text: "Continue", nextText: 5 }]
+                options: [{ text: "Continue", nextText: 5, fx: { peace: 1 } }]
             }
         ];
+
+        // --- THE FOUR METERS ---
+        // Every choice nudges four meters. A choice uses its own `fx` if it
+        // has one, otherwise the default for its path tag. A choice with a
+        // `lock` can only be taken when that meter is high (min) or low (max)
+        // enough. The story's words are never changed by any of this.
+        const STATS = {
+            order: ['peace', 'conn', 'wallet', 'past'],
+            names: { peace: 'Peace', conn: 'Connection', wallet: 'Wallet', past: 'The Past' },
+            start: { peace: 5, conn: 3, wallet: 5, past: 6 },
+            min: 0,
+            max: 10,
+            byTag: {
+                '':             { peace: 1, past: -1 },                 // the untagged peace thread
+                'path-money':   { wallet: 2, peace: -1 },
+                'path-fame':    { wallet: 1, conn: -1 },
+                'path-power':   { wallet: 1 },
+                'path-romance': { conn: 1, wallet: -1 },
+                'path-drug':    { peace: -1, wallet: -1, past: 1 },
+                'path-cons':    { peace: -1, conn: -1, past: 1 },
+                'path-lib':     { peace: -1, conn: -1, past: 1 },
+                'restart':      {}
+            },
+            // When Peace hits zero the reader wakes up in this scene instead
+            // of the one they chose, with a little Peace back.
+            collapse: { to: 144, peace: 2 }
+        };
+
+        function choiceEffects(option) {
+            return option.fx || STATS.byTag[option.style || ''] || {};
+        }
+        // Returns the unmet lock, or null when the choice can be taken.
+        function choiceLock(option, stats) {
+            var l = option.lock;
+            if (!l) return null;
+            var v = stats[l.stat];
+            return ((l.min == null || v >= l.min) && (l.max == null || v <= l.max)) ? null : l;
+        }
+        // What taking a choice does: the new meters, what changed, where it leads.
+        function resolveChoice(fromId, option, stats) {
+            var fx = choiceEffects(option), next = {}, deltas = {};
+            STATS.order.forEach(function (k) {
+                var v = Math.max(STATS.min, Math.min(STATS.max, stats[k] + (fx[k] || 0)));
+                next[k] = v;
+                if (v !== stats[k]) deltas[k] = v - stats[k];
+            });
+            var to = option.nextText, collapsed = false;
+            var dest = textNodes.find(function (n) { return n.id === to; });
+            if (next.peace <= 0 && dest && !dest.ending && option.style !== 'restart' && fromId !== STATS.collapse.to) {
+                to = STATS.collapse.to;
+                next.peace = STATS.collapse.peace;
+                collapsed = true;
+            }
+            return { to: to, stats: next, deltas: deltas, collapsed: collapsed };
+        }
+
 
         // --- THE ENGINE ---
         (function () {
@@ -1313,6 +1591,7 @@
 
             var SAVE_KEY = 'pathOfPeaceSagaComplete';      // id of the scene the reader is on
             var FOUND_KEY = 'pathOfPeaceSagaEndings';      // JSON array of ending ids already reached
+            var STATS_KEY = 'pathOfPeaceSagaStats';        // JSON object: the four meters at that scene
             var START_ID = 1;
 
             var byId = {};
@@ -1370,6 +1649,24 @@
                 if (!node || node.ending) { store.remove(SAVE_KEY); return null; }   // unknown or stale: forget it
                 return id;
             }
+            function startStats() {
+                var s = {};
+                STATS.order.forEach(function (k) { s[k] = STATS.start[k]; });
+                return s;
+            }
+            // The saved meters, or a fresh set if they are missing or damaged.
+            function readStats() {
+                var raw = null, s = {}, ok = true;
+                try { raw = JSON.parse(store.get(STATS_KEY)); } catch (e) { raw = null; }
+                if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return startStats();
+                STATS.order.forEach(function (k) {
+                    var v = raw[k];
+                    if (typeof v !== 'number' || Math.floor(v) !== v || v < STATS.min || v > STATS.max) ok = false;
+                    s[k] = v;
+                });
+                if (ok && s.peace < 1) ok = false;      // nobody is ever saved mid-collapse
+                return ok ? s : startStats();
+            }
             function readFound() {
                 var list = [];
                 try { list = JSON.parse(store.get(FOUND_KEY) || '[]'); } catch (e) { list = []; }
@@ -1389,6 +1686,11 @@
             var foundBox = $('endings-found'), foundCount = $('endings-found-count'), foundList = $('endings-found-list');
             var mastFound = $('endings-count');
             var restartBtn = $('restart-btn'), restartConfirm = $('restart-confirm'), foot = $('foot');
+            var game = $('game'), statsBox = $('stats'), notice = $('notice');
+            var statCells = {};
+            Array.prototype.forEach.call(statsBox.querySelectorAll('.stat'), function (li) { statCells[li.getAttribute('data-stat')] = li; });
+            var stats = startStats();
+            var popTimer = null, dealTimer = null, dealWatcher = null;
             var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
             var busy = false;
 
@@ -1456,11 +1758,81 @@
 
             function hideRestartConfirm() { restartConfirm.hidden = true; }
 
+            // ---- the four meters ----
+            function signed(n) { return (n > 0 ? '+' : '\u2212') + Math.abs(n); }
+            function deltaText(deltas) {
+                return STATS.order.filter(function (k) { return deltas && deltas[k]; })
+                    .map(function (k) { return STATS.names[k] + ' ' + signed(deltas[k]); }).join(', ');
+            }
+            function lockText(lock) {
+                return 'Needs ' + STATS.names[lock.stat] + ' ' + (lock.min != null ? lock.min + ' or more' : lock.max + ' or less');
+            }
+            function renderStats(deltas) {
+                window.clearTimeout(popTimer);
+                STATS.order.forEach(function (k) {
+                    var li = statCells[k], pips = li.querySelector('.stat__pips'), pop = li.querySelector('.stat__pop');
+                    var d = (deltas && deltas[k]) || 0, v = stats[k];
+                    clear(pips);
+                    // on phones the ten pips sit in two rows of five; both layouts fill in reading order
+                    for (var i = 0; i < STATS.max; i++) {
+                        var pip = el('i', i < v ? 'on' : null);
+                        if (d > 0 && i >= v - d && i < v) pip.classList.add('is-new');
+                        pips.appendChild(pip);
+                    }
+                    li.querySelector('.stat__value').textContent = ' ' + v + ' of ' + STATS.max;
+                    li.classList.remove('is-popping', 'is-wanted');
+                    if (d) {
+                        pop.textContent = signed(d);
+                        // more is good, except for The Past
+                        pop.classList.toggle('is-bad', k === 'past' ? d > 0 : d < 0);
+                        void li.offsetWidth;
+                        li.classList.add('is-popping');
+                    }
+                });
+                popTimer = window.setTimeout(function () {
+                    STATS.order.forEach(function (k) { statCells[k].classList.remove('is-popping'); });
+                }, 2000);
+            }
+            function pointAtStat(k) {
+                var li = statCells[k];
+                li.classList.remove('is-wanted');
+                void li.offsetWidth;
+                li.classList.add('is-wanted');
+                window.setTimeout(function () { li.classList.remove('is-wanted'); }, 900);
+            }
+
+            // ---- choices are dealt like cards once they come into view ----
+            function dealNow() {
+                if (dealWatcher) { dealWatcher.disconnect(); dealWatcher = null; }
+                if (!optionButtonsElement.classList.contains('is-waiting')) return;
+                optionButtonsElement.classList.remove('is-waiting');
+                optionButtonsElement.classList.add('is-dealing');
+                window.clearTimeout(dealTimer);
+                dealTimer = window.setTimeout(function () { optionButtonsElement.classList.remove('is-dealing'); },
+                    500 + optionButtonsElement.children.length * 75);
+            }
+            function dealChoices() {
+                window.clearTimeout(dealTimer);
+                if (dealWatcher) { dealWatcher.disconnect(); dealWatcher = null; }
+                optionButtonsElement.classList.remove('is-waiting', 'is-dealing');
+                if (reduceMotion.matches || !('IntersectionObserver' in window)) return;
+                Array.prototype.forEach.call(optionButtonsElement.children, function (b, i) {
+                    b.style.setProperty('--i', i);
+                    b.style.setProperty('--side', i % 2 ? 1 : -1);
+                });
+                optionButtonsElement.classList.add('is-waiting');
+                dealWatcher = new IntersectionObserver(function (entries) {
+                    if (entries.some(function (en) { return en.isIntersecting; })) dealNow();
+                }, { rootMargin: '0px 0px -24px 0px' });
+                dealWatcher.observe(optionButtonsElement);
+            }
+            optionButtonsElement.addEventListener('focusin', dealNow);
+
             // Bring the top of the new page under the site bar and hand focus
             // to its heading, so nobody is left at the bottom of the old page.
             function settle() {
                 var bar = document.querySelector('.site-bar');
-                var offset = (bar ? bar.getBoundingClientRect().bottom : 0) + 22;
+                var offset = (bar ? bar.getBoundingClientRect().bottom : 0) + statsBox.offsetHeight + 26;
                 var top = page.getBoundingClientRect().top;
                 if (top < offset - 1 || top > window.innerHeight * 0.5) {
                     var y = Math.max(0, Math.round(window.pageYOffset + top - offset));
@@ -1486,7 +1858,16 @@
                     key.setAttribute('aria-hidden', 'true');
                     b.appendChild(key);
                 }
-                b.appendChild(el('span', 'choice__text', label));
+                var body = el('span', 'choice__body');
+                body.appendChild(el('span', 'choice__text', label));
+                b.appendChild(body);
+                if (opts.lock) {
+                    // still shown and focusable, but it cannot be taken yet
+                    b.classList.add('choice--locked');
+                    b.setAttribute('aria-disabled', 'true');
+                    key.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" focusable="false"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2"/></svg>';
+                    body.appendChild(el('span', 'choice__req', lockText(opts.lock)));
+                }
                 if (!opts.final) {
                     var go = el('span', 'choice__go', '→');
                     go.setAttribute('aria-hidden', 'true');
@@ -1494,6 +1875,17 @@
                 }
                 b.addEventListener('click', function () {
                     if (busy) return;
+                    if (opts.lock) {
+                        pointAtStat(opts.lock.stat);
+                        live.textContent = '';
+                        window.setTimeout(function () { live.textContent = lockText(opts.lock) + '.'; }, 30);
+                        if (!reduceMotion.matches) {
+                            b.classList.remove('is-nudged');
+                            void b.offsetWidth;
+                            b.classList.add('is-nudged');
+                        }
+                        return;
+                    }
                     if (opts.path && !reduceMotion.matches) {
                         // show the colour of the path just taken, then turn the page
                         busy = true;
@@ -1515,6 +1907,7 @@
                 hideRestartConfirm();
                 foundBox.hidden = true;
                 foot.hidden = false;
+                notice.hidden = true;
                 endingKicker.hidden = true;
                 endingDove.hidden = true;
                 endingSun.hidden = true;
@@ -1526,6 +1919,9 @@
             function showContinueScreen(savedId) {
                 var saved = byId[savedId];
                 resetChrome();
+                stats = readStats();
+                renderStats(null);
+                game.classList.remove('is-playing');
                 page.setAttribute('data-path', 'none');
                 clear(textElement);
                 var welcome = el('p');
@@ -1543,21 +1939,27 @@
                 foot.hidden = true;
 
                 addChoice('Resume Journey', { final: true, cls: 'choice--resume', go: function () { showTextNode(savedId, true); } });
-                addChoice('Start New Life', { final: true, go: function () { store.remove(SAVE_KEY); showTextNode(START_ID, true); } });
+                addChoice('Start New Life', { final: true, go: function () { store.remove(SAVE_KEY); store.remove(STATS_KEY); showTextNode(START_ID, true); } });
+                dealChoices();
             }
 
-            function showTextNode(id, moved) {
+            // `result` is what resolveChoice returned for the choice that led here.
+            function showTextNode(id, moved, result) {
                 var node = byId[id];
                 if (!node) {            // cannot happen with the data above, but never strand the reader
                     store.remove(SAVE_KEY);
                     if (id !== START_ID) showTextNode(START_ID, moved);
                     return;
                 }
+                if (id === START_ID) stats = startStats();      // every new life starts with the same bag
                 var isEnding = node.ending === true;
                 var path = pathOf[id] || 'none';
 
                 resetChrome();
+                game.classList.toggle('is-playing', id !== START_ID);
                 page.setAttribute('data-path', path);
+                notice.hidden = !(result && result.collapsed);
+                renderStats(result ? result.deltas : null);
                 setProse(node.text);
                 sceneDisplay.style.background = node.bg;
                 sceneIcon.textContent = node.icon;
@@ -1580,14 +1982,24 @@
                     var final = option.style === 'restart';
                     addChoice(option.text, {
                         final: final,
+                        lock: final ? null : choiceLock(option, stats),
                         path: final ? null : (pathOf[option.nextText] || 'none'),   // the colour of where it leads
-                        go: function () { showTextNode(option.nextText, true); }
+                        go: function () {
+                            var r = resolveChoice(id, option, stats);
+                            stats = r.stats;
+                            showTextNode(r.to, true, r);
+                        }
                     });
                 });
 
+                // one polite announcement per page: what the choice did, then anything else
+                var said = [];
+                if (result && deltaText(result.deltas)) said.push(deltaText(result.deltas) + '.');
+                if (result && result.collapsed) said.push(notice.textContent);
                 if (isEnding) {
                     // a true final page: forget the bookmark, remember the ending
                     store.remove(SAVE_KEY);
+                    store.remove(STATS_KEY);
                     var found = readFound();
                     var isNew = found.indexOf(id) === -1;
                     if (isNew) { found.push(id); store.set(FOUND_KEY, JSON.stringify(found)); }
@@ -1596,13 +2008,16 @@
                     statusBar.textContent = '';
                     restartBtn.hidden = true;
                     foot.hidden = true;
-                    live.textContent = (isNew ? 'New ending found. ' : '') + foundText(readFound().length) + '.';
+                    said.push((isNew ? 'New ending found. ' : '') + foundText(readFound().length) + '.');
                 } else {
                     var saved = store.set(SAVE_KEY, id);
+                    store.set(STATS_KEY, JSON.stringify(stats));
                     statusBar.textContent = saved ? 'Your place is saved on this device.' : 'Your place can’t be saved in this browser.';
                     restartBtn.hidden = (id === START_ID);
                 }
 
+                live.textContent = said.join(' ');
+                dealChoices();
                 turnPage();
                 if (moved) settle();
             }
@@ -1620,6 +2035,7 @@
             });
             $('restart-yes').addEventListener('click', function () {
                 store.remove(SAVE_KEY);
+                store.remove(STATS_KEY);
                 showTextNode(START_ID, true);
             });
             document.addEventListener('keydown', function (e) {
