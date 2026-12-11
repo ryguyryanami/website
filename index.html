@@ -107,7 +107,14 @@
                 <div class="video__frame taped taped--right">
                     <div class="video__ratio" data-video-slot></div>
                 </div>
-                <div class="reels"></div>
+                <!-- Instagram profile embed: shows the latest posts and reels and
+                     keeps itself up to date. If Instagram's script can't load,
+                     the plain link inside is shown instead. -->
+                <div class="reels">
+                    <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/ryguyryanami/" data-instgrm-version="14">
+                        <a href="https://www.instagram.com/ryguyryanami/" target="_blank" rel="noopener" class="chip">Instagram</a>
+                    </blockquote>
+                </div>
             </div>
         </section>
 
@@ -241,6 +248,7 @@
     </footer>
 
     <script src="assets/js/site.js"></script>
+    <script async src="https://www.instagram.com/embed.js"></script>
     <script>
         document.getElementById('current-year').textContent = new Date().getFullYear();
 
