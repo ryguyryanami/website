@@ -4,7 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Give Us This Day - Visualizer</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/site.css">
+    <link rel="stylesheet" href="../assets/css/tailwind.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400&display=swap');
 
@@ -61,7 +66,12 @@
         }
     </style>
 </head>
-<body class="h-screen flex flex-col items-center justify-between py-10 relative">
+<body class="has-site-bar h-screen flex flex-col items-center justify-between py-10 relative">
+    <!-- Shared bar: the way back to the main site -->
+    <nav class="site-bar" aria-label="Site">
+        <a href="../index.html"><span class="site-bar__arrow" aria-hidden="true">&larr;</span> RYGUY RYANAMI</a>
+    </nav>
+
 
     <!-- Canvas for Audio Visualization -->
     <canvas id="visualizer"></canvas>
@@ -120,7 +130,7 @@
     <!-- Hidden Audio Element -->
     <!-- Added crossOrigin="anonymous" to allow visualizer to work with external URLs (like GitHub) -->
     <!-- Added onerror handler inline as a first line of defense -->
-    <audio id="audio" src="assets/audio/give_us_this_day.mp3" crossOrigin="anonymous" preload="auto"></audio>
+    <audio id="audio" src="../assets/audio/give_us_this_day.mp3" crossOrigin="anonymous" preload="auto"></audio>
 
     <script>
         // --- Configuration ---

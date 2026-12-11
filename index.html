@@ -4,435 +4,266 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RyGuy Ryanami - Official Website</title>
-    <!-- Load Tailwind CSS via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
-        
-        :root {
-            --primary-orange: #f97316;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #ffffff;
-            color: #1f2937;
-            overflow-x: hidden;
-            scroll-behavior: smooth;
-        }
-
-        .hero-bg {
-            background-image: url('/assets/images/dancing_ryanami.gif');
-            background-size: cover;
-            background-position: center;
-            position: relative;
-        }
-
-        .cta-button {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-        }
-
-        .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 20px -5px rgba(249, 115, 22, 0.4);
-        }
-
-        .countdown-digit {
-            text-shadow: 0 0 15px rgba(249, 115, 22, 0.4);
-        }
-
-        .countdown-item {
-            flex: 1 1 120px;
-            max-width: 150px;
-        }
-
-        .glass-nav {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
-
-        .simple-link {
-            display: block;
-            width: 100%;
-            text-align: center;
-            font-weight: 600;
-            padding: 0.85rem 1.5rem;
-            border-radius: 9999px;
-            border: 2px solid #f97316; 
-            background-color: white; 
-            color: #1f2937; 
-            transition: all 0.2s ease;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-        }
-
-        .simple-link:hover {
-            background-color: #fff7ed; 
-            color: #ea580c;
-            border-color: #ea580c;
-            transform: scale(1.02);
-        }
-
-        .two-line-link {
-             width: 100%;
-             display: flex;
-             flex-direction: column;
-             justify-content: center;
-             align-items: center;
-             padding: 1rem 1.5rem;
-             border-radius: 1.5rem;
-             border: 2px solid #f97316; 
-             background-color: white; 
-             transition: all 0.2s ease;
-             text-align: center;
-        }
-
-        .two-line-link:hover {
-            background-color: #fff7ed;
-            transform: scale(1.02);
-        }
-
-        .two-line-link .main-title {
-            font-weight: 800;
-            color: #f97316;
-            font-size: 1.1rem;
-            text-transform: uppercase;
-        }
-
-        .two-line-link .sub-title {
-            font-size: 0.875rem;
-            color: #4b5563;
-            margin-top: 0.25rem;
-        }
-
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f1f1;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #f97316;
-            border-radius: 10px;
-        }
-    </style>
+    <meta property="og:title" content="RyGuy Ryanami - Official Website">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://www.ryguyryanami.com/assets/images/og-image.jpg">
+    <meta name="theme-color" content="#ff914d">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cookie&family=Figtree:ital,wght@0,400..800;1,400..800&family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body class="min-h-screen antialiased">
+<body class="paper">
 
     <!-- Header / Navigation Bar -->
-    <header class="sticky top-0 z-50 glass-nav shadow-sm border-b border-gray-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
-            <a href="#home" class="text-xl font-black text-gray-900 tracking-tighter hover:text-orange-600 transition">RYGUY RYANAMI</a>
-            <nav class="flex items-center space-x-3 sm:space-x-6">
-                <a href="#album" class="text-gray-600 hover:text-orange-600 text-sm font-medium transition">ALBUM</a>
-                <a href="#ep" class="text-gray-600 hover:text-orange-600 text-sm font-medium transition">EP</a>
-                <a href="#live" class="text-gray-600 hover:text-orange-600 text-sm font-medium transition">LIVE</a>
-                <a href="#social" class="text-gray-600 hover:text-orange-600 text-sm font-medium transition">STREAM</a>
-                <a href="#interactive" class="text-orange-600 hover:bg-orange-600 hover:text-white text-xs sm:text-sm font-bold border-2 border-orange-500 rounded-full px-4 py-1.5 transition">INTERACTIVE</a>
+    <header class="site-header">
+        <div class="wrap site-header__in">
+            <a href="#home" class="site-header__brand cutout" data-cutout>RYGUY RYANAMI</a>
+            <nav class="site-nav">
+                <a href="#album">ALBUM</a>
+                <a href="#video" data-video-nav hidden>VIDEO</a>
+                <a href="#ep">EP</a>
+                <a href="#live">LIVE</a>
+                <a href="#social">STREAM</a>
+                <a href="#interactive" class="site-nav__pill">INTERACTIVE</a>
             </nav>
         </div>
     </header>
 
     <main>
-        <!-- Hero Section -->
-        <section id="home" class="hero-bg h-[70vh] md:h-[85vh] flex items-center justify-center text-center overflow-hidden">
-            <div class="absolute inset-0 bg-white/40 backdrop-blur-[2px]"></div>
-            <div class="relative max-w-4xl px-4 z-10">
-                <h1 class="text-6xl md:text-8xl font-black text-gray-900 uppercase tracking-tighter mb-4 leading-none">
-                    RYGUY <span class="text-orange-600">RYANAMI</span>
-                </h1>
-                <p class="text-xl md:text-2xl text-gray-800 font-medium mb-10 max-w-2xl mx-auto">
-                    New EP <span class="italic text-orange-600">"All I Ever Wanted"</span> is out now.
-                </p>
-                <a href="https://distrokid.com/hyperfollow/ryguyryanami/all-i-ever-wanted-ep" target="_blank" class="inline-block cta-button px-10 py-4 bg-orange-500 text-white font-black rounded-full text-lg uppercase">
-                    Listen Now
-                </a>
+
+        <!-- Hero: the album cover, alive -->
+        <section id="home" class="hero">
+            <div class="wrap">
+                <h1 class="hero__name cutout" data-cutout>RYGUY RYANAMI</h1>
+
+                <div class="hero__scene">
+                    <div class="hero__left">
+                        <div class="bubble">
+                            <p class="bubble__text script">The album is out now!</p>
+                        </div>
+                        <a href="#album" class="btn">Go Listen</a>
+                    </div>
+
+                    <picture class="hero__fig">
+                        <source media="(prefers-reduced-motion: reduce)" srcset="assets/images/dancing_ryanami_still.webp">
+                        <img class="hero__guy" src="assets/images/dancing_ryanami.webp" width="612" height="560" alt="RyGuy Ryanami dancing">
+                    </picture>
+
+                    <div class="hero__right">
+                        <img class="hero__sun" src="assets/images/stickers/sun.webp" width="520" height="377" alt="" aria-hidden="true">
+                        <a href="#album" class="btn">Go Listen</a>
+                        <div class="hero__stickers" aria-hidden="true">
+                            <img class="sticker" src="assets/images/stickers/hands.webp" alt="" width="74" height="74">
+                            <img class="sticker" src="assets/images/stickers/wine.webp" alt="" width="74" height="74">
+                            <img class="sticker" src="assets/images/stickers/heart.webp" alt="" width="74" height="74">
+                            <img class="sticker" src="assets/images/stickers/dice.webp" alt="" width="74" height="74">
+                            <img class="sticker" src="assets/images/stickers/meditate.webp" alt="" width="74" height="74">
+                            <img class="sticker" src="assets/images/stickers/dove.webp" alt="" width="74" height="74">
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        
+        <!-- Album -->
+        <section id="album" class="section section--tint">
+            <div class="wrap">
+                <div class="album__head">
+                    <span class="tape-label">The Debut Full-Length</span>
+                    <h2 class="title">EVERYTHING IS GONNA BE <span class="hl">ALRIGHT!</span></h2>
+                </div>
 
- 
-
-        <!-- Upcoming Album Section with Countdown -->
-        <section id="album" class="py-20 md:py-32 bg-white text-center border-t border-gray-200">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                <span class="inline-block px-4 py-1 bg-orange-100 text-orange-600 rounded-full font-bold text-sm uppercase tracking-widest mb-6">The Debut Full-Length</span>
-                <h2 class="text-5xl md:text-7xl font-black text-gray-900 mb-8 uppercase tracking-tighter leading-tight">
-                    EVERYTHING IS GONNA BE <span class="text-orange-600">ALRIGHT!</span>
-                </h2>
-
-                
-
-                <div class="mb-16 grid gap-12 lg:grid-cols-[minmax(350px,380px)_1fr] items-center">
-                    <div class="mx-auto">
-                        <iframe style="border: 0; width: 350px; height: 786px;" src="https://bandcamp.com/EmbeddedPlayer/album=633547640/size=large/bgcol=ffffff/linkcol=0687f5/transparent=true/" seamless>
+                <div class="album__grid">
+                    <div class="album__player taped">
+                        <iframe src="https://bandcamp.com/EmbeddedPlayer/album=633547640/size=large/bgcol=ffffff/linkcol=0687f5/transparent=true/" title="Everything is gonna be alright! by Ryguy Ryanami" loading="lazy" seamless>
                             <a href="https://ryguyryanami.bandcamp.com/album/everything-is-gonna-be-alright">Everything is gonna be alright! by Ryguy Ryanami</a>
                         </iframe>
                     </div>
-                    <div class="text-center">
-                        <div class="max-w-xl mx-auto">
-                            <p class="text-xl text-gray-600 mb-8 leading-relaxed">
-                                An enlightening, invigorating, revitalizing, vivifying, enlivening, stimulating, and electrifying 13-track journey into the depths of what it means to live a good life. This album is intended to accompany prayer, laughter, reflection, tears, good food, and dance, all at the same time! Whistle and sing along to an array of eclectic melodies, and get lost in the cornucopia of harmonies begotten by the unique Ryanami voice. Focus on the present moment, grab a glass of wine, say a prayer of gratitude, round up your friends (maybe even someone to smooch!), and take upon yourself the Ryanami posture of being fully alive. Enjoy!
-                            </p>
-                            <p class="text-sm text-gray-500 italic">Full-length debut album now available on Bandcamp and all streaming platforms. Listen to the full release and feel the moment.</p>
+                    <div class="album__text">
+                        <p class="album__lede">
+                            An enlightening, invigorating, revitalizing, vivifying, enlivening, stimulating, and electrifying 13-track journey into the depths of what it means to live a good life. This album is intended to accompany prayer, laughter, reflection, tears, good food, and dance, all at the same time! Whistle and sing along to an array of eclectic melodies, and get lost in the cornucopia of harmonies begotten by the unique Ryanami voice. Focus on the present moment, grab a glass of wine, say a prayer of gratitude, round up your friends (maybe even someone to smooch!), and take upon yourself the Ryanami posture of being fully alive. Enjoy!
+                        </p>
+                        <p class="album__note">Full-length debut album now available on Bandcamp and all streaming platforms. Listen to the full release and feel the moment.</p>
+                        <p class="album__sign script">Thank you for joining the Ryanami posture.</p>
+                        <div class="album__stickers" aria-hidden="true">
+                            <img class="sticker" src="assets/images/stickers/turkey.webp" alt="" width="70" height="70" loading="lazy">
+                            <img class="sticker" src="assets/images/stickers/wine.webp" alt="" width="70" height="70" loading="lazy">
+                            <img class="sticker" src="assets/images/stickers/hands.webp" alt="" width="70" height="70" loading="lazy">
+                            <img class="sticker" src="assets/images/stickers/heart.webp" alt="" width="70" height="70" loading="lazy">
                         </div>
                     </div>
                 </div>
-
-
-                <div id="countdown" class="flex flex-wrap justify-center gap-4 md:gap-8 mb-6">
-                    <div class="countdown-item p-4 bg-white rounded-2xl shadow-xl border border-gray-100">
-                        <span id="days" class="countdown-digit block text-5xl md:text-7xl font-black text-orange-500">00</span>
-                        <span class="block text-xs uppercase font-bold text-gray-400 tracking-widest mt-2">Days</span>
-                    </div>
-                    <div class="countdown-item p-4 bg-white rounded-2xl shadow-xl border border-gray-100">
-                        <span id="hours" class="countdown-digit block text-5xl md:text-7xl font-black text-orange-500">00</span>
-                        <span class="block text-xs uppercase font-bold text-gray-400 tracking-widest mt-2">Hours</span>
-                    </div>
-                    <div class="countdown-item p-4 bg-white rounded-2xl shadow-xl border border-gray-100">
-                        <span id="minutes" class="countdown-digit block text-5xl md:text-7xl font-black text-orange-500">00</span>
-                        <span class="block text-xs uppercase font-bold text-gray-400 tracking-widest mt-2">Mins</span>
-                    </div>
-                    <div class="countdown-item p-4 bg-white rounded-2xl shadow-xl border border-gray-100">
-                        <span id="seconds" class="countdown-digit block text-5xl md:text-7xl font-black text-orange-500">00</span>
-                        <span class="block text-xs uppercase font-bold text-gray-400 tracking-widest mt-2">Secs</span>
-                    </div>
-                </div>
-                
-                <p class="text-xl text-gray-900 font-black mt-8" id="release-date-text"></p>
             </div>
         </section>
 
-               <!-- Current EP Section -->
-        <section id="ep" class="py-20 md:py-32 bg-gray-50">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 class="text-4xl md:text-5xl font-black text-center text-gray-900 mb-16 tracking-tight">ALL I EVER WANTED EP</h2>
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-                    <div class="flex flex-col items-center">
-                        <div class="w-full max-w-[350px] shadow-2xl rounded-xl overflow-hidden bg-white"> 
-                            <iframe style="border: 0; width: 100%; height: 470px;" 
-                                src="https://bandcamp.com/EmbeddedPlayer/album=1161608372/size=large/bgcol=ffffff/linkcol=f97316/tracklist=false/transparent=true/" 
-                                seamless>
-                                <a href="https://ryguyryanami.bandcamp.com/album/all-i-ever-wanted-ep">All I Ever Wanted EP by Ryguy Ryanami</a>
-                            </iframe>
-                        </div>
-                    </div>
+        <!-- Video: stays hidden until a YouTube video ID is filled in below.
+             1. Put the 11-character ID from the YouTube link in data-youtube-id.
+             2. Optionally paste Instagram embed codes inside the .reels div. -->
+        <section id="video" class="section center" data-youtube-id="" hidden>
+            <div class="wrap">
+                <h2 class="title">Video</h2>
+                <div class="video__frame taped taped--right">
+                    <div class="video__ratio" data-video-slot></div>
+                </div>
+                <div class="reels"></div>
+            </div>
+        </section>
 
-                    <div class="space-y-8">
-                        <p class="text-gray-600 leading-relaxed text-lg border-l-4 border-orange-500 pl-6 italic">
+        <!-- INTERACTIVE CONTENT SECTION -->
+        <section id="interactive" class="section center">
+            <div class="wrap">
+                <h2 class="title">Interactive Content</h2>
+                <div class="play__grid">
+                    <a href="pages/guynami-generator.html" class="play-card card">
+                        <img class="play-card__guy" src="assets/images/stickers/guy.webp" alt="" width="112" height="112" loading="lazy">
+                        <span class="play-card__title">Guynami Generator</span>
+                    </a>
+                    <a href="pages/give_us_this_day.html" class="play-card card">
+                        <img class="sticker" src="assets/images/stickers/hands.webp" alt="" width="112" height="112" loading="lazy">
+                        <span class="play-card__title">1. Meditation</span>
+                        <span class="play-card__sub">Give us this day</span>
+                    </a>
+                    <a href="pages/everything_is_gonna_be_alright.html" class="play-card card">
+                        <img class="sticker" src="assets/images/stickers/sun.webp" alt="" width="112" height="112" loading="lazy">
+                        <span class="play-card__title">2. Simulation</span>
+                        <span class="play-card__sub">Everything is gonna be alright!</span>
+                    </a>
+                    <a href="pages/life_is_a_game.html" class="play-card card">
+                        <img class="sticker" src="assets/images/stickers/dice.webp" alt="" width="112" height="112" loading="lazy">
+                        <span class="play-card__title">3. Adventure</span>
+                        <span class="play-card__sub">Life is a game</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- EP -->
+        <section id="ep" class="section section--tint">
+            <div class="wrap">
+                <div class="center">
+                    <h2 class="title">ALL I EVER WANTED EP</h2>
+                    <p class="ep__intro">New EP <em>"All I Ever Wanted"</em> is out now.</p>
+                </div>
+
+                <div class="ep__grid">
+                    <div class="ep__player taped taped--right">
+                        <iframe src="https://bandcamp.com/EmbeddedPlayer/album=1161608372/size=large/bgcol=ffffff/linkcol=f97316/tracklist=false/transparent=true/" title="All I Ever Wanted EP by Ryguy Ryanami" loading="lazy" seamless>
+                            <a href="https://ryguyryanami.bandcamp.com/album/all-i-ever-wanted-ep">All I Ever Wanted EP by Ryguy Ryanami</a>
+                        </iframe>
+                    </div>
+                    <div class="ep__text">
+                        <p class="ep__quote">
                             A preview of the upcoming album "Everything is gonna be alright!". From the joy of dining to psychedelic connections with the divine, this EP explores the spectrum of the human experience.
                         </p>
-                        
-                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-                            <ul class="space-y-4">
-                                <li class="flex items-center text-lg">
-                                    <span class="w-8 text-orange-600 font-mono font-bold">01.</span>
-                                    <span class="flex-grow ml-4 font-bold text-gray-900">All I ever wanted</span>
-                                    <span class="text-gray-400 text-sm">03:36</span>
-                                </li>
-                                <li class="flex items-center text-lg">
-                                    <span class="w-8 text-orange-600 font-mono">02.</span>
-                                    <span class="flex-grow ml-4">Deep Creek</span>
-                                    <span class="text-gray-400 text-sm">02:02</span>
-                                </li>
-                                <li class="flex items-center text-lg">
-                                    <span class="w-8 text-orange-600 font-mono">03.</span>
-                                    <span class="flex-grow ml-4">oh!</span>
-                                    <span class="text-gray-400 text-sm">01:10</span>
-                                </li>
-                                <li class="flex items-center text-lg">
-                                    <span class="w-8 text-orange-600 font-mono">04.</span>
-                                    <span class="flex-grow ml-4">Everything is gonna be alright!</span>
-                                    <span class="text-gray-400 text-sm">03:04</span>
-                                </li>
-                                <li class="flex items-center text-lg">
-                                    <span class="w-8 text-orange-600 font-mono">05.</span>
-                                    <span class="flex-grow ml-4">We are not alone</span>
-                                    <span class="text-gray-400 text-sm">03:11</span>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- LIVE SHOWS SECTION -->
-        <section id="live" class="py-20 md:py-32 bg-gray-50 text-center border-t border-gray-200">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-12 uppercase tracking-tighter">Live Shows</h2>
-                
-                <div class="max-w-3xl mx-auto">
-                    <div class="bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-200 p-8 md:p-12">
-                        <div class="mb-8">
-                            <h3 class="text-2xl font-black text-orange-600 uppercase mb-2">March 6th, 2026</h3>
-                            <p class="text-gray-800 font-bold text-lg">Opening for Kyle Gass (of Tenacious D!)</p>
-                            <p class="text-gray-500 text-sm mt-1 uppercase tracking-widest font-medium">Don't miss this electrifying performance</p>
-                        </div>
-
-                        <!-- Flyer Image with Placeholder -->
-                        <div class="relative w-full max-w-lg mx-auto aspect-[3/4] bg-gray-100 rounded-xl shadow-lg overflow-hidden flex items-center justify-center group mb-8">
-                            <img src="assets/images/dipiazza_event_030626.png" 
-                                 alt="RyGuy Ryanami Live - March 6th Show Flyer" 
-                                 class="absolute inset-0 w-full h-full object-cover z-10"
-                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            
-                            <!-- Flyer Placeholder -->
-                            <div class="hidden flex-col items-center justify-center text-gray-400 p-8 text-center bg-gray-100 h-full w-full">
-                                <div class="w-20 h-20 mb-4 rounded-full bg-orange-200 flex items-center justify-center text-orange-600">
-                                    <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24">
-                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-5-9h10v2H7z"/>
-                                    </svg>
-                                </div>
-                                <p class="font-black text-gray-800 text-lg uppercase mb-1 tracking-tight">Show Flyer Pending</p>
-                                <p class="text-xs font-bold text-orange-600 uppercase">Opening for Kyle Gass</p>
-                                <p class="text-[10px] text-gray-500 font-mono mt-2">MARCH 6, 2026</p>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
-                            <a href="mailto:ryguyryanami@gmail.com?subject=Tickets for March 6 Show" class="cta-button px-8 py-3 bg-gray-900 text-white font-bold rounded-full uppercase text-sm">
-                                RSVP / Tickets
-                            </a>
-                        </div>
+                        <ul class="tracks card">
+                            <li><span class="tracks__n">01.</span><span class="tracks__t">All I ever wanted</span><span class="tracks__d">03:36</span></li>
+                            <li><span class="tracks__n">02.</span><span class="tracks__t">Deep Creek</span><span class="tracks__d">02:02</span></li>
+                            <li><span class="tracks__n">03.</span><span class="tracks__t">oh!</span><span class="tracks__d">01:10</span></li>
+                            <li><span class="tracks__n">04.</span><span class="tracks__t">Everything is gonna be alright!</span><span class="tracks__d">03:04</span></li>
+                            <li><span class="tracks__n">05.</span><span class="tracks__t">We are not alone</span><span class="tracks__d">03:11</span></li>
+                        </ul>
+                        <p class="ep__cta">
+                            <a href="https://distrokid.com/hyperfollow/ryguyryanami/all-i-ever-wanted-ep" target="_blank" rel="noopener" class="btn">Listen Now</a>
+                        </p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Streaming & Connect Section -->
-        <section id="social" class="py-20 bg-white text-center border-t border-gray-100">
-            <h2 class="text-3xl font-black text-gray-900 mb-12 uppercase tracking-tighter">STREAMING & CONNECT</h2>
-            
-            <div class="max-w-md mx-auto px-6 grid grid-cols-1 gap-12">
-                <div>
-                    <h3 class="text-sm font-black text-orange-600 uppercase tracking-widest mb-6 border-b-2 border-orange-100 pb-2 inline-block">Streaming Platforms</h3>
-                    <div class="space-y-3">
-                        <a href="https://open.spotify.com/artist/6QIY7xJeqOOSVQUPHJPDh0" target="_blank" class="simple-link">Spotify</a>
-                        <a href="https://music.apple.com/us/artist/ryguy-ryanami/1855206295" target="_blank" class="simple-link">Apple Music</a>
-                        <a href="https://music.youtube.com/channel/UCtZgeu_Rt_e_OtyVWfRgecg" target="_blank" class="simple-link">YouTube Music</a>
-                        <a href="https://ryguyryanami.bandcamp.com/" target="_blank" class="simple-link">Bandcamp</a>
-                        <a href="https://music.amazon.com/artists/B0G3KS9842/ryguy-ryanami" target="_blank" class="simple-link text-sm">Amazon Music</a>
-                        <a href="https://www.deezer.com/en/album/862239822" target="_blank" class="simple-link text-sm">Deezer</a>
+        <section id="social" class="section center">
+            <div class="wrap">
+                <h2 class="title title--sm">STREAMING &amp; CONNECT</h2>
+
+                <div class="stream__group">
+                    <h3 class="stream__label">Streaming Platforms</h3>
+                    <div class="chips">
+                        <a href="https://open.spotify.com/artist/6QIY7xJeqOOSVQUPHJPDh0" target="_blank" rel="noopener" class="chip">Spotify</a>
+                        <a href="https://music.apple.com/us/artist/ryguy-ryanami/1855206295" target="_blank" rel="noopener" class="chip">Apple Music</a>
+                        <a href="https://music.youtube.com/channel/UCtZgeu_Rt_e_OtyVWfRgecg" target="_blank" rel="noopener" class="chip">YouTube Music</a>
+                        <a href="https://ryguyryanami.bandcamp.com/" target="_blank" rel="noopener" class="chip">Bandcamp</a>
+                        <a href="https://music.amazon.com/artists/B0G3KS9842/ryguy-ryanami" target="_blank" rel="noopener" class="chip">Amazon Music</a>
+                        <a href="https://www.deezer.com/en/album/862239822" target="_blank" rel="noopener" class="chip">Deezer</a>
                     </div>
                 </div>
 
-                <div>
-                    <h3 class="text-sm font-black text-orange-600 uppercase tracking-widest mb-6 border-b-2 border-orange-100 pb-2 inline-block">Social Media</h3>
-                    <div class="space-y-3">
-                        <a href="https://instagram.com/ryguyryanami" target="_blank" class="simple-link">Instagram</a>
-                        <a href="https://www.tiktok.com/@ryguyryanami" target="_blank" class="simple-link">TikTok</a>
-                        <a href="https://www.facebook.com/profile.php?id=61578452077813" target="_blank" class="simple-link">Facebook</a>
+                <div class="stream__group">
+                    <h3 class="stream__label">Social Media</h3>
+                    <div class="chips chips--social">
+                        <a href="https://instagram.com/ryguyryanami" target="_blank" rel="noopener" class="chip">Instagram</a>
+                        <a href="https://www.tiktok.com/@ryguyryanami" target="_blank" rel="noopener" class="chip">TikTok</a>
+                        <a href="https://www.facebook.com/profile.php?id=61578452077813" target="_blank" rel="noopener" class="chip">Facebook</a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- INTERACTIVE CONTENT SECTION -->
-        <section id="interactive" class="py-20 md:py-32 bg-gray-50 text-center border-t border-gray-100">
-            <h2 class="text-4xl font-black text-gray-900 mb-16 uppercase tracking-tighter">Interactive Content</h2>
-            
-            <div class="max-w-md mx-auto px-6 space-y-4">
-                <a href="pages/guynami-generator.html" target="_blank" class="simple-link py-4 border-black hover:bg-black hover:text-white transition-colors">
-                     Guynami Generator
-                </a>
-
-                <a href="pages/give_us_this_day.html" target="_blank" class="two-line-link group">
-                    <span class="main-title group-hover:text-orange-700">1. Meditation</span>
-                    <span class="sub-title font-medium italic">Give us this day</span>
-                </a>
-                
-                <a href="pages/everything_is_gonna_be_alright.html" target="_blank" class="two-line-link group">
-                    <span class="main-title group-hover:text-orange-700">2. Simulation</span>
-                    <span class="sub-title font-medium italic">Everything is gonna be alright!</span>
-                </a>
-                
-                <a href="pages/life_is_a_game.html" target="_blank" class="two-line-link group">
-                    <span class="main-title group-hover:text-orange-700">3. Adventure</span>
-                    <span class="sub-title font-medium italic">Life is a game</span>
-                </a>
+        <!-- LIVE SHOWS SECTION
+             data-show-date drives the "upcoming" extras: once the date has passed,
+             the RSVP button and the "don't miss" line hide themselves. -->
+        <section id="live" class="section section--tint center live" data-show-date="2026-03-06">
+            <div class="wrap wrap--narrow">
+                <h2 class="title title--sm">Live Shows</h2>
+                <div class="live__grid">
+                    <div class="live__flyer taped">
+                        <img src="assets/images/dipiazza_event_030626.jpg" width="900" height="1125" loading="lazy" alt="RyGuy Ryanami Live - March 6th Show Flyer">
+                    </div>
+                    <div>
+                        <h3 class="live__date">March 6th, 2026</h3>
+                        <p class="live__what">Opening for Kyle Gass (of Tenacious D!)</p>
+                        <p class="live__hype" data-upcoming-only>Don't miss this electrifying performance</p>
+                        <p class="live__cta" data-upcoming-only>
+                            <a href="mailto:ryguyryanami@gmail.com?subject=Tickets for March 6 Show" class="btn btn--ink">RSVP / Tickets</a>
+                        </p>
+                    </div>
+                </div>
             </div>
         </section>
 
         <!-- CONTACT SECTION -->
-        <section id="contact" class="py-20 bg-gray-900 text-white text-center">
-            <h2 class="text-3xl font-black mb-8 uppercase tracking-tighter">Contact</h2>
-            <div class="max-w-sm mx-auto px-6">
-                <a href="mailto:ryguyryanami@gmail.com" class="block w-full text-center font-bold text-xl hover:text-orange-400 transition underline underline-offset-8">
-                    ryguyryanami@gmail.com
-                </a>
+        <section id="contact" class="contact">
+            <div class="wrap">
+                <h2 class="title title--sm">Contact</h2>
+                <a href="mailto:ryguyryanami@gmail.com" class="contact__mail">ryguyryanami@gmail.com</a>
             </div>
         </section>
     </main>
 
     <!-- Footer -->
-    <footer class="bg-black text-white py-12">
-        <div class="max-w-7xl mx-auto px-4 flex flex-col items-center text-sm text-gray-400 gap-6">
-            <div class="text-center">
-                &copy; <span id="current-year"></span> RyGuy Ryanami. Built for the present moment.
-            </div>
-            
-            <div class="opacity-40 hover:opacity-100 transition">
-                <img src="https://example.com/api/page-view-counter?id=ryguyryanami-homepage-1" 
-                     onerror="this.style.display='none';"
-                     alt="Views" 
-                     class="h-6"
-                />
-            </div>
+    <footer class="site-footer">
+        <div class="wrap">
+            <p>&copy; <span id="current-year"></span> RyGuy Ryanami. Built for the present moment.</p>
+            <p><a href="pages/press.html">Electronic Press Kit</a></p>
         </div>
     </footer>
 
-    <!-- JavaScript -->
+    <script src="assets/js/site.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            document.getElementById('current-year').textContent = new Date().getFullYear();
+        document.getElementById('current-year').textContent = new Date().getFullYear();
 
-            const releaseDate = new Date('2026-03-21T00:00:00Z').getTime();
-            const releaseDateText = "March 21, 2026";
-            
-            const countdownElements = {
-                days: document.getElementById('days'),
-                hours: document.getElementById('hours'),
-                minutes: document.getElementById('minutes'),
-                seconds: document.getElementById('seconds')
-            };
-            const countdownContainer = document.getElementById('countdown');
-            const releaseMsg = document.getElementById('release-date-text');
-
-            function updateCountdown() {
-                const now = new Date().getTime();
-                const distance = releaseDate - now;
-
-                if (distance < 0) {
-                    clearInterval(timerInterval);
-                    countdownContainer.innerHTML = `
-                        <div class="w-full">
-                            <span class="text-4xl md:text-6xl font-black text-orange-600 block mb-6 animate-bounce">THE ALBUM IS OUT NOW!</span>
-                            <a href="#social" class="inline-block px-8 py-4 bg-orange-600 text-white rounded-full font-bold uppercase hover:bg-orange-700 transition">Go Listen</a>
-                        </div>
-                    `;
-                    releaseMsg.textContent = "Thank you for joining the Ryanami posture.";
-                    return;
-                }
-
-                const d = Math.floor(distance / (1000 * 60 * 60 * 24));
-                const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-                const s = Math.floor((distance % (1000 * 60)) / 1000);
-
-                countdownElements.days.textContent = String(d).padStart(2, '0');
-                countdownElements.hours.textContent = String(h).padStart(2, '0');
-                countdownElements.minutes.textContent = String(m).padStart(2, '0');
-                countdownElements.seconds.textContent = String(s).padStart(2, '0');
-                
-                releaseMsg.textContent = "Launching on " + releaseDateText;
-            }
-
-            const timerInterval = setInterval(updateCountdown, 1000);
-            updateCountdown();
+        // Live show: hide the RSVP extras once the date has passed.
+        document.querySelectorAll('[data-show-date]').forEach(function (el) {
+            var end = new Date(el.dataset.showDate + 'T23:59:59');
+            if (!isNaN(end) && end < new Date()) el.classList.add('is-past');
         });
+
+        // Video: only show the section (and its nav link) when an ID is set.
+        (function () {
+            var section = document.getElementById('video');
+            var id = (section.dataset.youtubeId || '').trim();
+            if (!/^[\w-]{11}$/.test(id)) return;
+            var frame = document.createElement('iframe');
+            frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0';
+            frame.title = 'RyGuy Ryanami music video';
+            frame.loading = 'lazy';
+            frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+            frame.allowFullscreen = true;
+            section.querySelector('[data-video-slot]').appendChild(frame);
+            section.hidden = false;
+            document.querySelectorAll('[data-video-nav]').forEach(function (a) { a.hidden = false; });
+        })();
     </script>
 </body>
 </html>

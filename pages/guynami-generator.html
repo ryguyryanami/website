@@ -4,6 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>GUYNAMI GENERATOR</title>
+    <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/site.css">
   <style>
     :root{--bg1:#ffffff;--bg2:#ff8a00;--card:#ffffffcc;--accent:#ff6b6b;--muted:#4b4b4b;--glass:rgba(255,255,255,0.5)}
     *{box-sizing:border-box;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
@@ -26,7 +31,12 @@
     @media (max-width:640px){.form{grid-template-columns:1fr;}.card{padding:18px}}
   </style>
 </head>
-<body>
+<body class="has-site-bar">
+    <!-- Shared bar: the way back to the main site -->
+    <nav class="site-bar" aria-label="Site">
+        <a href="../index.html"><span class="site-bar__arrow" aria-hidden="true">&larr;</span> RYGUY RYANAMI</a>
+    </nav>
+
   <div class="wrap">
     <div class="card" role="region" aria-label="Guyanami generator">
       <h1>GUYNAMI GENERATOR</h1>
