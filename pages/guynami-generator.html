@@ -3,148 +3,694 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>GUYNAMI GENERATOR</title>
-    <link rel="icon" type="image/png" href="../assets/images/favicon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/site.css">
+  <title>GUYNAMI GENERATOR | RyGuy Ryanami</title>
+  <meta property="og:title" content="GUYNAMI GENERATOR | RyGuy Ryanami">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://www.ryguyryanami.com/assets/images/og-image.jpg">
+  <meta name="theme-color" content="#ff914d">
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cookie&family=Figtree:ital,wght@0,400..800;1,400..800&family=Fraunces:opsz,wght@9..144,500..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
   <style>
-    :root{--bg1:#ffffff;--bg2:#ff8a00;--card:#ffffffcc;--accent:#ff6b6b;--muted:#4b4b4b;--glass:rgba(255,255,255,0.5)}
-    *{box-sizing:border-box;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
-    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg1) 0%, var(--bg2) 100%);color:#2b2b2b}
-    .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px}
-    .card{width:100%;max-width:720px;background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));border-radius:14px;padding:28px;border:1px solid rgba(0,0,0,0.06);box-shadow:0 8px 30px rgba(0,0,0,0.08)}
-    h1{margin:0 0 8px;font-size:28px;letter-spacing:1px;color:#ff6200}
-    p.lead{margin:0 0 20px;color:var(--muted)}
-    .form{display:grid;grid-template-columns:1fr 160px;gap:12px;margin-bottom:18px}
-    .full{grid-column:1/-1}
-    input[type=text],select{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);background:#fff;color:inherit}
-    button{padding:10px 14px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--bg2),#ffb56b);color:white;font-weight:600;cursor:pointer}
-    .result{margin-top:18px;padding:16px;border-radius:10px;background:var(--glass);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-direction:column;align-items:flex-start}
-    .tag{font-size:14px;color:var(--muted)}
-    .output{font-size:20px;font-weight:700;color:#2b2b2b;word-break:break-word}
-    .small{font-size:13px;color:var(--muted)}
-    .actions{display:flex;gap:8px;margin-top:8px}
-    .note{margin-top:12px;color:var(--muted);font-size:13px}
-    footer{margin-top:18px;color:var(--muted);font-size:13px}
-    @media (max-width:640px){.form{grid-template-columns:1fr;}.card{padding:18px}}
+    /* ======================================================================
+       Guynami Generator — page styles. Colours, fonts and the shared
+       components (.card, .btn, .cutout, .tape-label …) come from site.css.
+       ====================================================================== */
+    body.paper { min-height: 100vh; min-height: 100dvh; }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+      overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+    }
+
+    /* focus rings: ink on paper, always at least 3:1 */
+    body.paper .gn :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+
+    .gn {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 700px) minmax(0, 330px);
+      justify-content: center;
+      align-items: center;
+      gap: 34px;
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 26px 28px 40px;
+    }
+
+    /* ---------- the scrapbook card ---------- */
+    .gn-card {
+      position: relative;
+      padding: 44px 40px 34px;
+      transform: rotate(-0.7deg);
+      box-shadow: 8px 9px 0 var(--ink);
+    }
+    .gn-card::before, .gn-card::after {   /* masking tape */
+      content: "";
+      position: absolute;
+      top: -15px;
+      width: 118px; height: 30px;
+      background: rgba(223, 210, 148, 0.88);
+      box-shadow: 0 1px 0 rgba(38, 34, 28, 0.22);
+      z-index: 2;
+    }
+    .gn-card::before { left: 34px; transform: rotate(-5deg); }
+    .gn-card::after { right: 34px; transform: rotate(4deg); }
+
+    .gn-title-box { container-type: inline-size; }
+    .gn-title {
+      display: flex;
+      justify-content: flex-start;
+      margin: 0;
+      font-size: 2.2rem;
+      font-size: clamp(1.15rem, 7.2cqw, 2.85rem);
+    }
+    .gn-lead { margin-top: 18px; font-size: 1.08rem; font-weight: 500; color: var(--ink-soft); max-width: 34em; text-wrap: pretty; }
+
+    /* ---------- form ---------- */
+    .gn-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 20px; margin-top: 26px; align-items: end; }
+    .gn-field { min-width: 0; margin: 0; padding: 0; border: 0; }
+    .gn-label {
+      display: block;
+      margin: 0 0 8px; padding: 0;
+      font-size: 0.76rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .gn-input {
+      display: block;
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 16px;
+      font: 600 1.125rem/1.3 var(--font-body);
+      color: var(--ink);
+      background: #fff;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      box-shadow: 4px 4px 0 var(--ink);
+      -webkit-appearance: none; appearance: none;
+    }
+    .gn-input::placeholder { color: var(--ink-soft); font-weight: 500; opacity: 1; }
+    .gn-input[aria-invalid="true"] { box-shadow: 4px 4px 0 var(--orange); background: #fff6ee; }
+
+    .gn-seg {
+      display: inline-flex;
+      background: #fff;
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 4px;
+      gap: 2px;
+    }
+    .gn-seg label { position: relative; display: block; cursor: pointer; }
+    .gn-seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .gn-seg span {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 44px; min-width: 4.4em;
+      padding: 0 16px;
+      border-radius: 999px;
+      font-weight: 800; font-size: 0.95rem; letter-spacing: 0.03em;
+      color: var(--ink);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .gn-seg label:hover span { background: var(--peach); }
+    .gn-seg input:checked + span { background: var(--green); color: var(--peach); }
+    body.paper .gn .gn-seg input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+    .gn-go { grid-column: 1 / -1; }
+    .gn .btn { cursor: pointer; font-family: var(--font-body); min-height: 48px; line-height: 1.2; }
+    .gn-go .btn { width: 100%; padding: 16px 28px; font-size: 1.08rem; }
+
+    .gn-msg {
+      grid-column: 1 / -1;
+      margin: -4px 0 0;
+      padding: 10px 14px;
+      background: var(--peach);
+      border-left: 5px solid var(--orange);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .gn-msg[hidden] { display: none; }
+
+    /* ---------- result ---------- */
+    .gn-result {
+      position: relative;
+      margin-top: 34px;
+      padding: 40px 22px 24px;
+      text-align: center;
+      background:
+        linear-gradient(100deg, var(--paper-mint) 0%, var(--paper-cream) 100%);
+      border: 2.5px dashed var(--ink);
+      border-radius: 14px;
+    }
+    .gn-result[hidden] { display: none; }
+    .gn-result .tape-label { position: absolute; top: -15px; left: 50%; transform: translateX(-50%) rotate(-2deg); white-space: nowrap; }
+    .gn-out-box { container-type: inline-size; }
+    .gn-out {
+      --n: 7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.16em;
+      font-size: 1.7rem;
+      font-size: clamp(0.85rem, calc(100cqw / (var(--n) * 1.24)), 4.4rem);
+      line-height: 1;
+      overflow-wrap: anywhere;
+    }
+    .gn-out .cutout__word { flex-wrap: wrap; justify-content: center; white-space: normal; row-gap: 0.14em; max-width: 100%; }
+    .gn-out .cutout__l { animation: gn-pop 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) backwards; animation-delay: var(--d, 0ms); }
+    @keyframes gn-pop {
+      from { opacity: 0; transform: translateY(-0.7em) rotate(-28deg) scale(0.3); }
+      55% { opacity: 1; }
+    }
+    .gn-explain { margin-top: 18px; font-size: 0.95rem; color: var(--ink-soft); overflow-wrap: anywhere; }
+    .gn-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 20px; }
+    .gn-actions .btn { padding: 10px 22px; font-size: 0.88rem; background: var(--card); box-shadow: 3px 3px 0 var(--ink); min-width: 7.2em; }
+    .gn-actions .btn:hover { background: var(--amber); box-shadow: 5px 5px 0 var(--ink); }
+    .gn-actions .btn.is-done { background: var(--green); color: var(--peach); }
+    .gn-counter { margin-top: 18px; font-family: var(--font-script); font-size: 1.75rem; line-height: 1.1; color: var(--orange-ink); transform: rotate(-2deg); }
+
+    /* ---------- rules & tip ---------- */
+    .gn-note {
+      margin-top: 30px;
+      padding: 16px 18px;
+      background: #fdf1cf;
+      border-left: 5px solid var(--orange);
+      font-size: 0.93rem;
+      line-height: 1.65;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+    .gn-note code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86em;
+      padding: 1px 5px;
+      background: rgba(255, 253, 247, 0.9);
+      border: 1px solid rgba(38, 34, 28, 0.35);
+      border-radius: 4px;
+    }
+    .gn-tip { margin-top: 16px; font-size: 0.93rem; font-style: italic; color: var(--ink-soft); }
+    .gn-tip strong { color: var(--ink); }
+
+    /* ---------- the dancer and his stickers ---------- */
+    .gn-side { position: relative; align-self: center; min-height: 420px; }
+    .gn-sun { position: absolute; top: -34px; right: -6px; width: 170px; height: auto; }
+    .gn-dancer { position: relative; z-index: 1; display: block; width: 100%; max-width: 330px; margin: 70px auto 0; mix-blend-mode: multiply; aspect-ratio: 613 / 560; }
+    .gn-dancer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    .gn-dancer__move { visibility: hidden; }
+    .gn-side.is-dancing .gn-dancer__move { visibility: visible; }
+    .gn-side.is-dancing .gn-dancer__still { visibility: hidden; }
+    .gn-stickers { display: flex; justify-content: center; gap: 16px; margin-top: 10px; }
+    .gn-stickers img { width: 62px; height: 62px; object-fit: contain; }
+    .gn-stickers img:nth-child(odd) { transform: rotate(-8deg); }
+    .gn-stickers img:nth-child(even) { transform: rotate(6deg) translateY(8px); }
+    .gn-side.is-dancing .gn-stickers img { animation: gn-hop 0.6s ease-in-out 3; }
+    .gn-side.is-dancing .gn-stickers img:nth-child(2) { animation-delay: 0.1s; }
+    .gn-side.is-dancing .gn-stickers img:nth-child(3) { animation-delay: 0.2s; }
+    .gn-side.is-dancing .gn-stickers img:nth-child(4) { animation-delay: 0.3s; }
+    @keyframes gn-hop { 50% { translate: 0 -12px; } }
+
+    @media (max-width: 1020px) {
+      .gn { grid-template-columns: minmax(0, 700px); gap: 8px; padding-bottom: 44px; }
+      .gn-side { min-height: 0; display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 4px 18px; margin-top: 18px; }
+      .gn-sun { display: none; }
+      .gn-dancer { width: 210px; margin: 0; }
+      .gn-stickers { display: grid; grid-template-columns: repeat(2, 54px); gap: 10px 12px; margin: 0; }
+      .gn-stickers img { width: 54px; height: 54px; }
+    }
+    @media (max-width: 640px) {
+      .gn { padding: 22px 16px 36px; }
+      .gn-card { padding: 34px 20px 26px; transform: rotate(-0.4deg); box-shadow: 5px 6px 0 var(--ink); }
+      .gn-card::before, .gn-card::after { width: 84px; height: 24px; top: -12px; }
+      .gn-card::before { left: 18px; }
+      .gn-card::after { right: 18px; }
+      .gn-lead { font-size: 1rem; margin-top: 14px; }
+      .gn-form { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 22px; }
+      .gn-seg { display: flex; }
+      .gn-seg label { flex: 1 1 0; }
+      .gn-seg span { min-width: 0; padding: 0 6px; }
+      .gn-result { padding: 36px 12px 20px; }
+      .gn-actions { gap: 10px 8px; }
+      .gn-actions .btn { padding: 10px 11px; min-width: 0; flex: 1 1 auto; font-size: 0.8rem; letter-spacing: 0.03em; box-shadow: 3px 3px 0 var(--ink); }
+      .gn-dancer { width: 170px; }
+    }
+    @media (max-width: 350px) {
+      .gn { padding-left: 12px; padding-right: 12px; }
+      .gn-card { padding-left: 14px; padding-right: 14px; }
+      .gn-seg span { font-size: 0.88rem; }
+      .gn-dancer { width: 140px; }
+      .gn-stickers { grid-template-columns: repeat(2, 46px); }
+      .gn-stickers img { width: 46px; height: 46px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gn-out .cutout__l, .gn-side.is-dancing .gn-stickers img { animation: none !important; }
+    }
   </style>
 </head>
-<body class="has-site-bar">
+<body class="paper has-site-bar">
     <!-- Shared bar: the way back to the main site -->
     <nav class="site-bar" aria-label="Site">
-        <a href="../index.html"><span class="site-bar__arrow" aria-hidden="true">&larr;</span> RYGUY RYANAMI</a>
+        <a href="../index.html#interactive"><span class="site-bar__arrow" aria-hidden="true">&larr;</span> RYGUY RYANAMI</a>
     </nav>
 
-  <div class="wrap">
-    <div class="card" role="region" aria-label="Guyanami generator">
-      <h1>GUYNAMI GENERATOR</h1>
-      <p class="lead">Give it a name and choose a gender — this generator will produce your GUYNAMI following the rules.</p>
+  <main class="gn">
+    <div class="gn-card card" role="region" aria-label="Guynami generator">
+      <div class="gn-title-box">
+        <h1 class="gn-title cutout" data-cutout>GUYNAMI GENERATOR</h1>
+      </div>
+      <p class="gn-lead">Give it a name and choose a gender — this generator will produce your GUYNAMI following the rules.</p>
 
-      <div class="form" id="form">
-        <input type="text" id="fullname" placeholder="Full name (e.g. Ryan Gonzales)" aria-label="Full name" />
-        <select id="gender" aria-label="Select gender">
-          <option value="male">Male</option>
-          <option value="female">Female</option>
-          <option value="other">Other</option>
-        </select>
+      <div class="gn-form" id="form">
+        <div class="gn-field">
+          <label class="gn-label" for="fullname">Full name</label>
+          <input class="gn-input" type="text" id="fullname" placeholder="Full name (e.g. Ryan Gonzales)" autocomplete="name" autocapitalize="words" spellcheck="false" enterkeyhint="go" aria-describedby="msg" />
+        </div>
+        <fieldset class="gn-field" id="gender">
+          <legend class="gn-label">Select gender</legend>
+          <div class="gn-seg">
+            <label><input type="radio" name="gender" value="male" checked><span>Male</span></label>
+            <label><input type="radio" name="gender" value="female"><span>Female</span></label>
+            <label><input type="radio" name="gender" value="other"><span>Other</span></label>
+          </div>
+        </fieldset>
 
-        <div class="full">
-          <button id="generate">Generate GUYNAMI</button>
+        <p class="gn-msg" id="msg" hidden></p>
+
+        <div class="gn-go">
+          <button class="btn" type="button" id="generate">Generate GUYNAMI</button>
         </div>
       </div>
 
-      <div class="result" id="result" style="display:none">
-        <div>
-          <div class="tag">Generated name</div>
-          <div class="output" id="output"></div>
-          <div class="small" id="explain"></div>
+      <div class="gn-result" id="result" hidden>
+        <div class="tape-label">Generated name</div>
+        <div class="gn-out-box">
+          <div class="gn-out" id="output"></div>
         </div>
-        <div class="actions">
-          <button id="copy">Copy</button>
-          <button id="download">Download</button>
+        <div class="gn-explain" id="explain"></div>
+        <div class="gn-actions">
+          <button class="btn" type="button" id="copy">Copy</button>
+          <button class="btn" type="button" id="download">Download</button>
+          <button class="btn" type="button" id="saveimg">Save image</button>
         </div>
-        <!-- New counter display -->
-        <div class="small" id="counter">Names generated: 0</div>
+        <div class="gn-counter" id="counter">Names generated: 0</div>
       </div>
 
-      <div class="note">Rules: <strong>male</strong> =&gt; <code>prefix + "guy" + firstName + suffix</code>; <strong>female</strong> =&gt; <code>prefix + "girl" + firstName + suffix</code>; <strong>other</strong> =&gt; <code>prefix repeated twice + firstName + suffix</code>. Prefix uses first two letters or up to first vowel if no vowel in first two letters. If first name ends in a vowel, suffix is "yami"; otherwise "ami".</div>
-      <footer>Tip: Prefix comes from the <strong>first name</strong>. Short names use full name as prefix.</footer>
+      <!-- Announces new names and copy feedback to screen readers -->
+      <p class="sr-only" id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+
+      <div class="gn-note">Rules: <strong>male</strong> =&gt; <code>prefix + "guy" + firstName + suffix</code>; <strong>female</strong> =&gt; <code>prefix + "girl" + firstName + suffix</code>; <strong>other</strong> =&gt; <code>prefix repeated twice + firstName + suffix</code>. Prefix uses first two letters or up to first vowel if no vowel in first two letters. If first name ends in a vowel, suffix is "yami"; otherwise "ami".</div>
+      <p class="gn-tip">Tip: Prefix comes from the <strong>first name</strong>. Short names use full name as prefix.</p>
     </div>
-  </div>
 
+    <div class="gn-side" id="side" aria-hidden="true">
+      <img class="gn-sun" src="../assets/images/stickers/sun.webp" width="320" height="293" alt="">
+      <div class="gn-dancer">
+        <img class="gn-dancer__still" id="dancer-still" src="../assets/images/dancing_ryanami_still.webp" width="613" height="560" alt="">
+        <img class="gn-dancer__move" id="dancer-move" data-src="../assets/images/dancing_ryanami.webp" width="613" height="560" alt="">
+      </div>
+      <div class="gn-stickers">
+        <img class="sticker" src="../assets/images/stickers/heart.webp" width="62" height="62" alt="">
+        <img class="sticker" src="../assets/images/stickers/dice.webp" width="62" height="62" alt="">
+        <img class="sticker" src="../assets/images/stickers/wine.webp" width="62" height="62" alt="">
+        <img class="sticker" src="../assets/images/stickers/dove.webp" width="62" height="62" alt="">
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/site.js"></script>
   <script>
-    let nameCounter = 0; // Global counter
+  (function () {
+    'use strict';
 
-    function firstTwoWithVowel(name){
-      const cleaned = name.trim();
-      if(!cleaned) return '';
-      const firstTwo = cleaned.slice(0,2);
-      if(/[aeiouAEIOU]/.test(firstTwo)) return firstTwo;
-      const match = cleaned.match(/[aeiouAEIOU]/);
-      return match ? cleaned.slice(0, match.index + 1) : firstTwo;
-    }
+    /* ------------------------------------------------------------------
+       Name logic
+       ------------------------------------------------------------------ */
+    var VOWELS = 'aeiou' + 'аеиоуыэюя' + 'αεηιουω';   // Latin, Cyrillic, Greek
+    var TITLES = ['dr', 'mr', 'mrs', 'ms', 'mx', 'miss', 'prof', 'sir', 'rev', 'fr', 'sr', 'st'];
+    var MAX_PREFIX = 8;
 
-    function makeGuyanami(fullName, gender){
-      const nameTrim = fullName.trim();
-      if(!nameTrim) return '';
-      const firstName = nameTrim.split(/\s+/)[0];
-      const prefix = firstTwoWithVowel(firstName);
-      const lastChar = firstName.slice(-1).toLowerCase();
-      const suffix = /[aeiou]/.test(lastChar) ? 'yami' : 'ami';
-      switch(gender){
-        case 'male':
-          return prefix + 'guy' + firstName + suffix;
-        case 'female':
-          return prefix + 'girl' + firstName + suffix;
-        default:
-          return prefix + prefix + firstName + suffix;
+    // Split into user-perceived characters, so accents and emoji stay whole.
+    function chars(str) {
+      if (window.Intl && Intl.Segmenter) {
+        var out = [];
+        var it = new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(str);
+        for (var s of it) out.push(s.segment);
+        return out;
       }
+      return Array.from(str);
     }
 
-    const genBtn = document.getElementById('generate');
-    const outWrap = document.getElementById('result');
-    const out = document.getElementById('output');
-    const explain = document.getElementById('explain');
-    const copyBtn = document.getElementById('copy');
-    const downloadBtn = document.getElementById('download');
-    const counterDisplay = document.getElementById('counter');
+    // The plain lower-case letter behind a character: "É" -> "e", "ï" -> "i".
+    function base(ch) {
+      var lower = ch.toLowerCase();
+      if (lower === 'й') return lower;                       // a consonant, not "и"
+      return lower.normalize('NFD').replace(/\p{M}/gu, '');
+    }
+    function isVowel(ch, withY) {
+      var b = base(ch);
+      if (b.length !== 1) return false;
+      return VOWELS.indexOf(b) !== -1 || (withY && b === 'y');
+    }
 
-    genBtn.addEventListener('click', ()=>{
-      const nameInput = document.getElementById('fullname');
-      const name = nameInput.value.trim();
-      if(!name){ alert('Please enter a full name.'); return; }
-      const gender = document.getElementById('gender').value;
-      const generated = makeGuyanami(name, gender);
-      
-      out.textContent = generated;
-      explain.textContent = `(prefix: "${firstTwoWithVowel(name.split(/\s+/)[0])}" — rule: ${gender})`;
-      outWrap.style.display = 'flex';
+    // The first word that has letters in it, with everything that is not a
+    // letter removed ("Dr. Ryan" -> "Ryan", "123 Ana" -> "Ana").
+    function firstNameOf(fullName) {
+      var words = String(fullName).normalize('NFC').split(/\s+/)
+        .map(function (w) { return w.replace(/[^\p{L}\p{M}]/gu, '').replace(/^\p{M}+/u, ''); })
+        .filter(Boolean);
+      while (words.length > 1 && TITLES.indexOf(words[0].toLowerCase()) !== -1) words.shift();
+      return words[0] || '';
+    }
 
-      // Increment global counter
+    // First two letters, or up to the first vowel when those two have none.
+    // "y" counts as a vowel here, which is how Ryan becomes "Ry".
+    function firstTwoWithVowel(name) {
+      var cs = chars(name);
+      if (!cs.length) return '';
+      var firstTwo = cs.slice(0, 2);
+      if (firstTwo.some(function (c) { return isVowel(c, true); })) return firstTwo.join('');
+      for (var i = 2; i < cs.length && i < MAX_PREFIX; i++) {
+        if (isVowel(cs[i], true)) return cs.slice(0, i + 1).join('');
+      }
+      return firstTwo.join('');
+    }
+
+    function makeGuynami(fullName, gender) {
+      var firstName = firstNameOf(fullName);
+      if (!firstName) return null;
+      var cs = chars(firstName);
+      var prefix = firstTwoWithVowel(firstName);
+      var suffix = isVowel(cs[cs.length - 1], false) ? 'yami' : 'ami';
+      var middle = gender === 'male' ? 'guy' : gender === 'female' ? 'girl' : prefix;
+      var head = prefix + middle;
+      var tail = firstName + suffix;
+      return { text: head + tail, head: head, tail: tail, prefix: prefix };
+    }
+
+    /* ------------------------------------------------------------------
+       Elements
+       ------------------------------------------------------------------ */
+    var $ = function (id) { return document.getElementById(id); };
+    var nameInput = $('fullname');
+    var genBtn = $('generate');
+    var msg = $('msg');
+    var outWrap = $('result');
+    var out = $('output');
+    var explain = $('explain');
+    var copyBtn = $('copy');
+    var downloadBtn = $('download');
+    var imgBtn = $('saveimg');
+    var counterDisplay = $('counter');
+    var statusEl = $('status');
+    var side = $('side');
+    var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+
+    var current = null;        // the name on show
+    var statusTimer, danceTimer;
+
+    function gender() {
+      var r = document.querySelector('input[name="gender"]:checked');
+      return r ? r.value : 'male';
+    }
+
+    /* ---------- counter, kept across visits ---------- */
+    var COUNT_KEY = 'guynami-generator:count';
+    var nameCounter = 0;
+    try {
+      var saved = parseInt(window.localStorage.getItem(COUNT_KEY), 10);
+      if (isFinite(saved) && saved > 0) nameCounter = saved;
+    } catch (e) { /* storage unavailable: count this visit only */ }
+    function showCounter() { counterDisplay.textContent = 'Names generated: ' + nameCounter; }
+    function bumpCounter() {
       nameCounter++;
-      counterDisplay.textContent = `Names generated: ${nameCounter}`;
+      try { window.localStorage.setItem(COUNT_KEY, String(nameCounter)); } catch (e) { /* ignore */ }
+      showCounter();
+    }
+    showCounter();
+
+    /* ---------- messages ---------- */
+    function announce(text) {
+      clearTimeout(statusTimer);
+      statusEl.textContent = '';
+      // a fresh text node on the next tick, so repeats are announced too
+      setTimeout(function () { statusEl.textContent = text; }, 60);
+      statusTimer = setTimeout(function () { statusEl.textContent = ''; }, 4000);
+    }
+    function showError(text) {
+      msg.textContent = text;
+      msg.hidden = false;
+      nameInput.setAttribute('aria-invalid', 'true');
+      announce(text);
+    }
+    function clearError() {
+      msg.hidden = true;
+      msg.textContent = '';
+      nameInput.removeAttribute('aria-invalid');
+    }
+    function hideResult() {
+      current = null;
+      outWrap.hidden = true;
+      out.textContent = '';
+      explain.textContent = '';
+    }
+
+    /* ---------- cut-out letter tiles (same markup site.js makes) ---------- */
+    function renderTiles(result) {
+      var words = [result.head, result.tail].map(chars);
+      var longest = Math.max(words[0].length, words[1].length);
+      var total = words[0].length + words[1].length;
+      var step = Math.min(55, 1100 / total);
+      var i = 0;
+
+      out.textContent = '';
+      out.style.setProperty('--n', Math.max(5, Math.min(longest, 20)));
+
+      var label = document.createElement('span');
+      label.className = 'sr-only';
+      label.textContent = result.text;
+      out.appendChild(label);
+
+      words.forEach(function (word) {
+        var w = document.createElement('span');
+        w.className = 'cutout__word';
+        w.setAttribute('aria-hidden', 'true');
+        word.forEach(function (ch) {
+          var l = document.createElement('span');
+          l.className = 'cutout__l';
+          l.textContent = ch;
+          l.style.setProperty('--d', Math.round(i++ * step) + 'ms');
+          w.appendChild(l);
+        });
+        out.appendChild(w);
+      });
+    }
+
+    function celebrate() {
+      if (reduceMotion.matches) return;
+      var move = $('dancer-move');
+      if (!move.getAttribute('src')) move.src = move.getAttribute('data-src');
+      clearTimeout(danceTimer);
+      side.classList.remove('is-dancing');
+      void side.offsetWidth;                 // restart the sticker hop
+      side.classList.add('is-dancing');
+      danceTimer = setTimeout(function () { side.classList.remove('is-dancing'); }, 4200);
+    }
+
+    /* ---------- generate ---------- */
+    function generate(fromGenderChange) {
+      var raw = nameInput.value;
+      if (!raw.trim()) {
+        if (fromGenderChange && !current) return;
+        hideResult();
+        showError('Please enter a full name.');
+        if (!fromGenderChange) nameInput.focus();
+        return;
+      }
+      var g = gender();
+      var result = makeGuynami(raw, g);
+      if (!result) {
+        hideResult();
+        showError('Please enter a name with at least one letter.');
+        if (!fromGenderChange) nameInput.focus();
+        return;
+      }
+      clearError();
+      current = result;
+      renderTiles(result);
+      explain.textContent = '(prefix: "' + result.prefix + '" — rule: ' + g + ')';
+      outWrap.hidden = false;
+      bumpCounter();
+      announce('Generated name: ' + result.text);
+      celebrate();
+    }
+
+    genBtn.addEventListener('click', function () { generate(false); });
+    nameInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); generate(false); }
+    });
+    nameInput.addEventListener('input', function () { if (!msg.hidden) clearError(); });
+    document.querySelectorAll('input[name="gender"]').forEach(function (r) {
+      r.addEventListener('change', function () { if (current) generate(true); });
     });
 
-    copyBtn.addEventListener('click', ()=>{
-      const text = out.textContent;
-      if(!text) return;
-      navigator.clipboard.writeText(text).then(()=>{
-        copyBtn.textContent='Copied!';
-        setTimeout(()=>copyBtn.textContent='Copy',1200);
-      }).catch(()=>{ alert('Copy failed — select and copy manually.'); });
+    /* ---------- copy ---------- */
+    function flash(btn, text, restore) {
+      btn.textContent = text;
+      btn.classList.add('is-done');
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function () { btn.textContent = restore; btn.classList.remove('is-done'); }, 1400);
+    }
+    function legacyCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove();
+      copyBtn.focus();
+      return ok;
+    }
+    copyBtn.addEventListener('click', function () {
+      if (!current) return;
+      var text = current.text;
+      var done = function () { flash(copyBtn, 'Copied!', 'Copy'); announce('Copied!'); };
+      var failed = function () {
+        if (legacyCopy(text)) done();
+        else showError('Copy failed — select and copy manually.');
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, failed);
+      } else {
+        failed();
+      }
     });
 
-    downloadBtn.addEventListener('click', ()=>{
-      const text = out.textContent;
-      if(!text) return;
-      const blob = new Blob([text], {type:'text/plain'});
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href=url; a.download=text+'.txt'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    /* ---------- downloads ---------- */
+    // A short, safe file name: letters and digits only, at most 60 characters.
+    function fileBase(text) {
+      var safe = chars(text.replace(/[^\p{L}\p{M}\p{N}_-]/gu, '')).slice(0, 60).join('');
+      return safe || 'guynami';
+    }
+    function saveBlob(blob, filename) {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    }
+    downloadBtn.addEventListener('click', function () {
+      if (!current) return;
+      saveBlob(new Blob([current.text], { type: 'text/plain;charset=utf-8' }), fileBase(current.text) + '.txt');
     });
 
-    document.getElementById('fullname').addEventListener('keydown', (e)=>{ if(e.key==='Enter') genBtn.click(); });
+    /* ---------- the name as a picture, in cut-out letters ---------- */
+    var TILE = [
+      { bg: '#33503f', fg: '#ffe5c3', rot: -3,  font: 'd' },
+      { bg: '#dfd294', fg: '#26221c', rot: 2,   font: 'b' },
+      { bg: '#ffa13e', fg: '#26221c', rot: -1,  font: 'd' },
+      { bg: '#ffe5c3', fg: '#7b3e17', rot: 3,   font: 'd' },
+      { bg: '#26221c', fg: '#ffe5c3', rot: -2,  font: 'b' },
+      { bg: '#d3dca7', fg: '#26221c', rot: 1.5, font: 'd' }
+    ];
+    var TILE_EVEN = { 0: { bg: '#ffa13e', fg: '#26221c' }, 2: { bg: '#33503f', fg: '#ffe5c3' }, 3: { bg: '#7b3e17', fg: '#ffe5c3' } };
+
+    function drawCard(result, dancer) {
+      var S = 1080, F = 34, PAD = 96;
+      var c = document.createElement('canvas');
+      c.width = c.height = S;
+      var x = c.getContext('2d');
+      var cs = getComputedStyle(document.documentElement);
+      var fontD = cs.getPropertyValue('--font-display').trim() || 'Georgia, serif';
+      var fontB = cs.getPropertyValue('--font-body').trim() || 'sans-serif';
+
+      var grad = x.createLinearGradient(0, 0, S, S * 0.2);
+      grad.addColorStop(0, '#dff2f4');
+      grad.addColorStop(1, '#eef9ea');
+      x.fillStyle = grad;
+      x.fillRect(0, 0, S, S);
+
+      // lay the letters out in rows that fit the top part of the card
+      var words = [chars(result.head), chars(result.tail)];
+      var availW = S - PAD * 2;
+      var availH = dancer ? 470 : S - PAD * 2;
+      var size, cols, rows;
+      for (size = 132; size >= 14; size -= 2) {
+        cols = Math.max(1, Math.floor(availW / (size * 1.2)));
+        rows = [];
+        words.forEach(function (w, wi) {
+          for (var k = 0; k < w.length; k += cols) rows.push({ letters: w.slice(k, k + cols), even: wi % 2 === 1, start: k });
+        });
+        if (rows.length * size * 1.5 <= availH) break;
+      }
+      if (rows.length * size * 1.5 > availH) { dancer = null; availH = S - PAD * 2; }
+      var blockH = rows.length * size * 1.5;
+      var top = dancer ? PAD + (availH - blockH) / 2 : (S - blockH) / 2;
+
+      if (dancer) {
+        var dw = 560, dh = dw * dancer.naturalHeight / dancer.naturalWidth;
+        x.globalCompositeOperation = 'multiply';
+        x.drawImage(dancer, (S - dw) / 2, S - F - dh - 6, dw, dh);
+        x.globalCompositeOperation = 'source-over';
+      }
+
+      x.textAlign = 'center';
+      x.textBaseline = 'middle';
+      rows.forEach(function (row, r) {
+        var tw = size * 1.08, gap = size * 0.12, th = size * 1.28;
+        var rowW = row.letters.length * tw + (row.letters.length - 1) * gap;
+        var cy = top + r * size * 1.5 + size * 0.75;
+        row.letters.forEach(function (ch, k) {
+          var idx = (row.start + k) % 6;
+          var t = TILE[idx];
+          var bg = t.bg, fg = t.fg;
+          if (row.even && TILE_EVEN[idx]) { bg = TILE_EVEN[idx].bg; fg = TILE_EVEN[idx].fg; }
+          var cx = (S - rowW) / 2 + k * (tw + gap) + tw / 2;
+          x.save();
+          x.translate(cx, cy);
+          x.rotate(t.rot * Math.PI / 180);
+          x.fillStyle = 'rgba(38,34,28,0.28)';
+          x.fillRect(-tw / 2 + size * 0.05, -th / 2 + size * 0.06, tw, th);
+          x.fillStyle = bg;
+          x.fillRect(-tw / 2, -th / 2, tw, th);
+          x.fillStyle = fg;
+          x.font = (t.font === 'd' ? '900 ' + size + 'px ' + fontD : '800 ' + size + 'px ' + fontB);
+          x.fillText(ch, 0, size * 0.04, tw * 0.94);
+          x.restore();
+        });
+      });
+
+      x.lineWidth = F;
+      x.strokeStyle = '#ff914d';
+      x.strokeRect(F / 2, F / 2, S - F, S - F);
+      return c;
+    }
+
+    imgBtn.addEventListener('click', function () {
+      if (!current) return;
+      var result = current;
+      var still = $('dancer-still');
+      var dancer = (still.complete && still.naturalWidth) ? still : null;
+      var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+      Promise.resolve(fontsReady).catch(function () {}).then(function () {
+        var canvas = drawCard(result, dancer);
+        if (!canvas.toBlob) throw new Error('no toBlob');
+        canvas.toBlob(function (blob) {
+          if (!blob) { showError('Could not save the image.'); return; }
+          saveBlob(blob, fileBase(result.text) + '.png');
+          flash(imgBtn, 'Saved!', 'Save image');
+        }, 'image/png');
+      }).catch(function () { showError('Could not save the image.'); });
+    });
+  })();
   </script>
 </body>
 </html>
