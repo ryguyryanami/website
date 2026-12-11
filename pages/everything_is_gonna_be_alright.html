@@ -10,7 +10,7 @@
     <link rel="icon" type="image/png" href="../assets/images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cookie&family=Figtree:ital,wght@0,400..800;1,400..800&family=Fraunces:wght@500..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cookie&family=Figtree:ital,wght@0,400..800;1,400..800&family=Fraunces:opsz,wght@9..144,500..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/site.css">
     <style>
         /* ==================================================================
@@ -32,7 +32,7 @@
             --tense: #ffa13e;
             --high: #e8532b;
             --sun-line: #eda548;
-            --script-ink: #b3470a;
+            --script-ink: #9c3d09;
         }
         .sim {
             width: 100%;
@@ -83,6 +83,7 @@
         /* ---------- the sky: the cover's sun as the mood ---------- */
         .sky {
             --s: 0;                                   /* stress, 0 to 1 */
+            --d: 0;                                   /* how grey the day is: eased stress, 0 to 1 */
             --sun-w: 60px;
             grid-area: sky;
             position: relative;
@@ -102,7 +103,7 @@
             content: "";
             position: absolute; inset: 0;
             background: linear-gradient(180deg, #6c7c8d 0%, #a4a69f 100%);
-            opacity: calc(var(--s) * 0.78);
+            opacity: calc(var(--d) * 0.8);
             transition: opacity 0.9s ease;
             z-index: 0;
         }
@@ -160,16 +161,16 @@
             right: 2%;
             bottom: 30%;
             width: calc(var(--sun-w) * 1.25);
-            transform: translateX(calc((1 - var(--s)) * 125%));
+            transform: translateX(calc((1 - var(--s)) * 165%));
         }
         .cloud--b {                                   /* drifts in from the left */
             right: calc(9% + var(--sun-w) * 0.42);
             bottom: 42%;
             width: calc(var(--sun-w) * 1.05);
-            transform: translateX(calc((1 - var(--s)) * -100vw));
+            transform: translateX(calc((1 - var(--s)) * -125vw));
         }
         @supports (width: 1cqw) {
-            .cloud--b { transform: translateX(calc((1 - var(--s)) * -100cqw)); }
+            .cloud--b { transform: translateX(calc((1 - var(--s)) * -125cqw)); }
         }
         .sim[data-level="high"] .cloud { fill: #e3ebe6; }
         .sky__dove {
@@ -179,7 +180,7 @@
             height: 50%;
             width: auto;
             z-index: 1;
-            opacity: calc(1 - var(--s) * 2.4);
+            opacity: calc(1 - var(--d) * 2.6);
             transform: translateX(calc(var(--s) * -60%)) rotate(-4deg);
             transition: opacity 0.9s ease, transform 1.2s ease;
         }
@@ -657,7 +658,7 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .sim *, .win, .win * { animation: none !important; transition: none !important; }
+            .sim *, .sim *::before, .sim *::after, .win, .win *, .win *::before { animation: none !important; transition: none !important; }
         }
     </style>
 </head>
@@ -1008,7 +1009,9 @@
             stressValueEl.textContent = currentStress + '%';
             stressBarEl.setAttribute('aria-valuenow', String(currentStress));
             stressBarEl.setAttribute('aria-valuetext', currentStress + '%');
-            sky.style.setProperty('--s', (currentStress / MAX_STRESS).toFixed(3));
+            var s = currentStress / MAX_STRESS;
+            sky.style.setProperty('--s', s.toFixed(3));
+            sky.style.setProperty('--d', Math.pow(s, 1.7).toFixed(3));
         }
 
         function renderTimer() {
