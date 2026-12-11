@@ -57,6 +57,9 @@
         .site-bar a:focus-visible { outline: 3px solid var(--accent-ink, #a8440a); outline-offset: 3px; }
         .game .scene--ending .scene__head :focus-visible { outline-color: #ffa13e; }
 
+        /* the shared bar's link, made a full 44px target on this page */
+        .site-bar a { min-height: 44px; }
+
         /* ---------- masthead ---------- */
         .mast {
             position: relative;
@@ -312,6 +315,7 @@
             color: var(--ink-soft);
         }
         .foot__status { font-style: italic; }
+        .foot__found { display: none; font-weight: 700; }
         .foot__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-left: auto; }
         .linkbtn {
             min-height: 44px;
@@ -442,30 +446,34 @@
         /* ---------- small screens ---------- */
         @media (max-width: 640px) {
             .game { padding: 0 12px 48px; }
-            .mast { margin-bottom: 22px; }
+            .mast { margin-bottom: 20px; }
             .mast__sub { font-size: 1.6rem; }
-            .mast__found { margin-top: 2px; }
+            .mast__found { display: none; }
+            .foot__found { display: block; flex-basis: 100%; }
+            #restart-confirm { flex-basis: 100%; margin-left: -10px; }
+            #restart-confirm .foot__ask { flex-basis: 100%; margin-left: 10px; }
             .mast__dice, .mast__sun { display: none; }
             .mast__found { font-size: 0.74rem; }
-            .page { padding: 24px 18px 14px 20px; background: var(--page); box-shadow: 5px 6px 0 var(--ink); }
+            .page { padding: 22px 18px 12px 20px; background: var(--page); box-shadow: 5px 6px 0 var(--ink); }
             .page::before { left: 20px; width: 78px; height: 24px; top: -12px; }
             .page::after { right: 20px; width: 78px; height: 24px; top: -12px; }
-            .scene__head { margin-bottom: 20px; }
+            .scene__head { margin-bottom: 16px; }
+            .scene__text p + p { margin-top: 0.7em; }
             .snap { height: 86px; }
             .snap__mark { right: 84px; top: 8px; width: 96px; }
             .snap__icon { right: 12px; top: -12px; font-size: 3.5rem; }
             .scene__chapter.tape-label { left: 10px; top: -11px; max-width: calc(100% - 92px); font-size: 0.72rem; padding: 5px 14px; letter-spacing: 0.13em; }
             .scene__title { margin: -22px 0 0 10px; padding: 6px 14px 7px; box-shadow: 3px 3px 0 var(--ink); }
-            .scene__text { font-size: 1.125rem; line-height: 1.58; }
-            .choices__label { margin: 24px 0 12px; font-size: 1.7rem; }
+            .scene__text { font-size: 1.125rem; line-height: 1.55; }
+            .choices__label { margin: 20px 0 10px; font-size: 1.7rem; }
             .choices { gap: 12px; }
             .choice { gap: 11px; padding: 10px 12px 10px 10px; font-size: 1rem; line-height: 1.38; box-shadow: 3px 3px 0 var(--ink); }
             .choice__key { width: 30px; height: 34px; font-size: 1.02rem; }
             .choice:not(.choice--final) { grid-template-columns: auto 1fr; }
             .choice__go { display: none; }
             .choice--final { padding: 13px 28px; }
-            .foot { margin-top: 24px; }
-            .scene--ending .scene__head { margin: -24px -18px 24px -20px; padding: 34px 14px 28px; }
+            .foot { margin-top: 22px; }
+            .scene--ending .scene__head { margin: -22px -18px 22px -20px; padding: 34px 14px 28px; }
             .scene--ending .snap { width: 108px; height: 108px; }
             .scene--ending .snap__icon { font-size: 3.5rem; }
             .ending__kicker { font-size: 1.8rem; }
@@ -542,6 +550,7 @@
             </section>
 
             <footer class="foot" id="foot">
+                <p class="foot__found" id="endings-count-foot"></p>
                 <p class="foot__status" id="status-bar"></p>
                 <div class="foot__actions">
                     <button type="button" class="linkbtn" id="restart-btn" hidden>Start over</button>
@@ -1421,7 +1430,7 @@
             }
 
             function foundText(n) { return n + ' of ' + endings.length + ' endings found'; }
-            function renderMastCount() { mastFound.textContent = foundText(readFound().length); }
+            function renderMastCount() { mastFound.textContent = $('endings-count-foot').textContent = foundText(readFound().length); }
 
             function renderFound(currentId, isNew) {
                 var found = readFound();
